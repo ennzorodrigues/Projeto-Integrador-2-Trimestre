@@ -1,39 +1,39 @@
-document.addEventListener("DOMContentLoaded", function () {
+(function () {
   "use strict";
 
-  var body = document.body;
-  var announcer = document.getElementById("live-announcer");
-  var introScreen = document.getElementById("intro-screen");
-  var enterButton = document.getElementById("enter-site");
-  var introBgImg = document.getElementById("intro-bg-img");
+  const body = document.body;
+  const announcer = document.getElementById("live-announcer");
+  const introScreen = document.getElementById("intro-screen");
+  const enterButton = document.getElementById("enter-site");
+  const coverBgImage = document.getElementById("cover-bg-image");
 
-  var fontDecrease = document.getElementById("font-decrease");
-  var fontIncrease = document.getElementById("font-increase");
-  var contrastToggle = document.getElementById("contrast-toggle");
-  var themeToggle = document.getElementById("theme-toggle");
-  var heroThemeBtn = document.getElementById("hero-theme-btn");
-  var ttsToggle = document.getElementById("tts-toggle");
+  const fontDecrease = document.getElementById("font-decrease");
+  const fontIncrease = document.getElementById("font-increase");
+  const contrastToggle = document.getElementById("contrast-toggle");
+  const themeToggle = document.getElementById("theme-toggle");
+  const heroThemeBtn = document.getElementById("hero-theme-btn");
+  const ttsToggle = document.getElementById("tts-toggle");
 
-  var hudMode = document.getElementById("hud-mode");
-  var characterImage = document.getElementById("character-image");
-  var characterCaption = document.getElementById("character-caption");
+  const brandTitle = document.getElementById("brand-title");
+  const brandSubtitle = document.getElementById("brand-subtitle");
+  const hudMode = document.getElementById("hud-mode");
+  const characterImage = document.getElementById("character-image");
+  const characterCaption = document.getElementById("character-caption");
 
-  var currentFontSize = 18;
-  var isSpeaking = false;
+  let currentFontSize = 18;
+  let isSpeaking = false;
 
-  // Imagens vetoriais de reserva caso a pasta img/ ainda não tenha os arquivos PNG
-  var capaFallbackSVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+  // Ilustrações de reserva automáticas caso os arquivos ainda não estejam na pasta img/
+  const coverFallbackSVG = "data:image/svg+xml;utf8," + encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700">' +
-    '<defs><radialGradient id="cbg" cx="50%" cy="35%" r="70%"><stop offset="0%" stop-color="#142947"/><stop offset="100%" stop-color="#030508"/></radialGradient></defs>' +
-    '<rect width="1200" height="700" fill="url(#cbg)"/>' +
-    '<rect x="60" y="340" width="90" height="360" fill="#09101a"/><rect x="170" y="260" width="110" height="440" fill="#070d16"/>' +
-    '<rect x="300" y="310" width="85" height="390" fill="#0b1320"/><rect x="815" y="290" width="100" height="410" fill="#070d16"/>' +
-    '<rect x="935" y="230" width="120" height="470" fill="#09101a"/><rect x="1070" y="350" width="80" height="350" fill="#060a11"/>' +
-    '<path d="M600 175 L616 218 L636 175 L650 235 C712 228 785 200 885 158 C850 218 860 270 898 308 C815 284 756 301 714 353 C680 315 642 311 600 370 C558 311 520 315 486 353 C444 301 385 284 302 308 C340 270 350 218 315 158 C415 200 488 228 550 235 L564 175 L584 218 Z" fill="#38bdf8" opacity="0.22"/>' +
+    '<defs><radialGradient id="cg" cx="50%" cy="40%" r="65%"><stop offset="0%" stop-color="#172a45"/><stop offset="100%" stop-color="#040508"/></radialGradient></defs>' +
+    '<rect width="1200" height="700" fill="url(#cg)"/>' +
+    '<path d="M0 700 L0 480 L110 480 L110 380 L190 380 L190 450 L290 450 L290 320 L390 320 L390 440 L510 440 L510 290 L690 290 L690 440 L810 440 L810 320 L910 320 L910 450 L1010 450 L1010 380 L1090 380 L1090 480 L1200 480 L1200 700 Z" fill="#090d14"/>' +
+    '<path d="M600 110 L616 155 L638 110 L652 174 C718 166 796 136 902 92 C865 155 876 211 916 252 C828 226 765 245 721 300 C684 259 644 256 600 318 C556 256 516 259 479 300 C435 245 372 226 284 252 C324 211 335 155 298 92 C404 136 482 166 548 174 L562 110 L584 155 Z" fill="#38bdf8" opacity="0.22"/>' +
     '</svg>'
   );
 
-  var batmanFallbackSVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+  const batmanFallbackSVG = "data:image/svg+xml;utf8," + encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 460">' +
     '<defs><radialGradient id="bg" cx="50%" cy="35%" r="65%"><stop offset="0%" stop-color="#172a45"/><stop offset="100%" stop-color="#06090f"/></radialGradient></defs>' +
     '<rect width="420" height="460" fill="url(#bg)"/>' +
@@ -46,7 +46,7 @@ document.addEventListener("DOMContentLoaded", function () {
     '</svg>'
   );
 
-  var robinFallbackSVG = "data:image/svg+xml;utf8," + encodeURIComponent(
+  const robinFallbackSVG = "data:image/svg+xml;utf8," + encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 460">' +
     '<defs><radialGradient id="bgr" cx="50%" cy="35%" r="65%"><stop offset="0%" stop-color="#fee2e2"/><stop offset="100%" stop-color="#e2e8f0"/></radialGradient></defs>' +
     '<rect width="420" height="460" fill="url(#bgr)"/>' +
@@ -61,54 +61,48 @@ document.addEventListener("DOMContentLoaded", function () {
     '</svg>'
   );
 
-  if (introBgImg) {
-    introBgImg.onerror = function () {
-      introBgImg.src = capaFallbackSVG;
-    };
+  if (coverBgImage) {
+    coverBgImage.addEventListener("error", function () {
+      coverBgImage.src = coverFallbackSVG;
+    });
   }
 
   if (characterImage) {
-    characterImage.onerror = function () {
-      var isRobin = body.classList.contains("theme-robin");
+    characterImage.addEventListener("error", function () {
+      const isRobin = body.classList.contains("theme-robin");
       characterImage.src = isRobin ? robinFallbackSVG : batmanFallbackSVG;
-    };
+    });
   }
 
   function announce(msg) {
     if (!announcer) return;
     announcer.textContent = "";
-    setTimeout(function () {
-      announcer.textContent = msg;
-    }, 30);
+    setTimeout(function () { announcer.textContent = msg; }, 30);
   }
 
-  /* 1. Botão ENTER da Capa */
-  function abrirSite() {
-    if (introScreen) {
-      introScreen.remove();
-    }
-    var main = document.getElementById("main-content");
-    if (main) {
-      main.focus();
-    }
+  /* 1. Botão ENTER da capa */
+  function enterSite() {
+    if (introScreen) introScreen.remove();
+    const main = document.getElementById("main-content");
+    if (main) main.focus();
     announce("Bem-vindo ao Projeto Integrador II: Integração e Comunicação.");
   }
 
   if (enterButton) {
     enterButton.focus();
-    enterButton.addEventListener("click", abrirSite);
+    enterButton.addEventListener("click", enterSite);
   }
 
   document.addEventListener("keydown", function (e) {
     if (document.getElementById("intro-screen") && (e.key === "Enter" || e.key === "Escape")) {
       e.preventDefault();
-      abrirSite();
+      enterSite();
     }
   });
 
   /* 2. Alternar Tema: Batman (Modo Escuro) / Robin (Modo Claro) */
   function toggleCharacterTheme() {
-    var isRobin = body.classList.toggle("theme-robin");
+    const isRobin = body.classList.toggle("theme-robin");
     body.classList.toggle("theme-batman", !isRobin);
 
     if (themeToggle) {
@@ -116,24 +110,24 @@ document.addEventListener("DOMContentLoaded", function () {
       themeToggle.setAttribute("aria-pressed", String(isRobin));
     }
 
-    if (hudMode) {
-      hudMode.textContent = isRobin ? "MODO CLARO // ROBIN" : "MODO NOTURNO // BATMAN";
-    }
+    if (brandTitle) brandTitle.textContent = "INTEGRAÇÃO E COMUNICAÇÃO";
+    if (brandSubtitle) brandSubtitle.textContent = isRobin ? "PROJETO INTEGRADOR II // ROBIN" : "PROJETO INTEGRADOR II // BATMAN";
+    if (hudMode) hudMode.textContent = isRobin ? "MODO CLARO // ROBIN" : "MODO NOTURNO // BATMAN";
 
     if (characterImage) {
       characterImage.src = isRobin ? "img/robin.png" : "img/batman.png";
       characterImage.alt = isRobin
-        ? "Ilustração do Robin com uniforme vermelho, verde e amarelo."
-        : "Ilustração do Batman com armadura escura e detalhes em azul holográfico.";
+        ? "Ilustração do Robin em destaque no modo claro com uniforme vermelho, verde e amarelo."
+        : "Ilustração do Batman em destaque no modo escuro com detalhes em azul holográfico.";
     }
 
     if (characterCaption) {
       characterCaption.textContent = isRobin
-        ? "ROBIN — MODO CLARO"
-        : "BATMAN — MODO ESCURO";
+        ? "ROBIN // MODO CLARO"
+        : "BATMAN // MODO ESCURO";
     }
 
-    announce(isRobin ? "Modo claro com tema e imagem do Robin ativado." : "Modo escuro com tema e imagem do Batman ativado.");
+    announce(isRobin ? "Modo claro com tema, cursor e imagem do Robin ativado." : "Modo escuro com tema, cursor e imagem do Batman ativado.");
   }
 
   if (themeToggle) themeToggle.addEventListener("click", toggleCharacterTheme);
@@ -152,7 +146,7 @@ document.addEventListener("DOMContentLoaded", function () {
   /* 4. Alto Contraste */
   if (contrastToggle) {
     contrastToggle.addEventListener("click", function () {
-      var active = body.classList.toggle("high-contrast");
+      const active = body.classList.toggle("high-contrast");
       contrastToggle.setAttribute("aria-pressed", String(active));
       contrastToggle.textContent = active ? "Desativar Contraste" : "Alto Contraste";
       announce(active ? "Alto contraste ativado." : "Alto contraste desativado.");
@@ -161,9 +155,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   /* 5. Leitor de Voz */
   function stopSpeech() {
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     isSpeaking = false;
     if (ttsToggle) {
       ttsToggle.textContent = "Ouvir Página";
@@ -183,10 +175,10 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
       }
       stopSpeech();
-      var activePanel = document.querySelector('[role="tabpanel"]:not([hidden])') || document.getElementById("main-content");
+      const activePanel = document.querySelector('[role="tabpanel"]:not([hidden])') || document.getElementById("main-content");
       if (!activePanel) return;
 
-      var utterance = new SpeechSynthesisUtterance(activePanel.innerText);
+      const utterance = new SpeechSynthesisUtterance(activePanel.innerText);
       utterance.lang = "pt-BR";
       utterance.onend = stopSpeech;
       utterance.onerror = stopSpeech;
@@ -199,13 +191,13 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   /* 6. Controle das 3 Abas */
-  var tabs = Array.from(document.querySelectorAll('[role="tab"]'));
-  var panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+  const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+  const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
 
   function activateTab(selectedTab, moveFocus) {
     stopSpeech();
     tabs.forEach(function (tab) {
-      var active = tab === selectedTab;
+      const active = tab === selectedTab;
       tab.setAttribute("aria-selected", String(active));
       tab.tabIndex = active ? 0 : -1;
       tab.classList.toggle("is-active", active);
@@ -220,7 +212,7 @@ document.addEventListener("DOMContentLoaded", function () {
   tabs.forEach(function (tab, idx) {
     tab.addEventListener("click", function () { activateTab(tab, false); });
     tab.addEventListener("keydown", function (e) {
-      var next = null;
+      let next = null;
       if (e.key === "ArrowRight") next = (idx + 1) % tabs.length;
       if (e.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
       if (e.key === "Home") next = 0;
@@ -233,26 +225,26 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   /* 7. Simulador Interativo do Disco de Newton */
-  var newtonDisc = document.getElementById("newton-disc");
-  var newtonWhiteBlend = document.getElementById("newton-white-blend");
-  var newtonSpeedInput = document.getElementById("newton-speed");
-  var newtonSpeedValue = document.getElementById("newton-speed-value");
-  var newtonReadout = document.getElementById("newton-readout");
-  var newtonSpinFast = document.getElementById("newton-spin-fast");
-  var newtonSpinSlow = document.getElementById("newton-spin-slow");
-  var newtonStop = document.getElementById("newton-stop");
+  const newtonDisc = document.getElementById("newton-disc");
+  const newtonWhiteBlend = document.getElementById("newton-white-blend");
+  const newtonSpeedInput = document.getElementById("newton-speed");
+  const newtonSpeedValue = document.getElementById("newton-speed-value");
+  const newtonReadout = document.getElementById("newton-readout");
+  const newtonSpinFast = document.getElementById("newton-spin-fast");
+  const newtonSpinSlow = document.getElementById("newton-spin-slow");
+  const newtonStop = document.getElementById("newton-stop");
 
-  var discAngle = 0;
-  var discSpeed = 0;
-  var lastTime = null;
+  let discAngle = 0;
+  let discSpeed = 0;
+  let lastTime = null;
 
   function updateNewtonUI(val) {
     discSpeed = Math.max(0, Math.min(100, Number(val)));
     if (newtonSpeedInput) newtonSpeedInput.value = String(discSpeed);
     if (newtonSpeedValue) newtonSpeedValue.textContent = discSpeed + "%";
 
-    var rpm = Math.round(discSpeed * 18);
-    var whiteOpacity = discSpeed > 45 ? Math.min(0.88, ((discSpeed - 45) / 55) * 0.88) : 0;
+    const rpm = Math.round(discSpeed * 18);
+    const whiteOpacity = discSpeed > 45 ? Math.min(0.88, ((discSpeed - 45) / 55) * 0.88) : 0;
     if (newtonWhiteBlend) newtonWhiteBlend.style.opacity = whiteOpacity.toFixed(2);
 
     if (newtonReadout) {
@@ -268,7 +260,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function animateDisc(timestamp) {
     if (lastTime === null) lastTime = timestamp;
-    var dt = (timestamp - lastTime) / 1000;
+    const dt = (timestamp - lastTime) / 1000;
     lastTime = timestamp;
 
     if (discSpeed > 0 && newtonDisc) {
@@ -283,4 +275,4 @@ document.addEventListener("DOMContentLoaded", function () {
   if (newtonSpinFast) newtonSpinFast.addEventListener("click", function () { updateNewtonUI(100); });
   if (newtonSpinSlow) newtonSpinSlow.addEventListener("click", function () { updateNewtonUI(25); });
   if (newtonStop) newtonStop.addEventListener("click", function () { updateNewtonUI(0); });
-});
+})();

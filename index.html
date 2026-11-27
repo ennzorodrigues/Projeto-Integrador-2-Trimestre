@@ -3,29 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Projeto Integrador II: Integração e Comunicação — Portal Educacional Acessível.">
+  <meta name="description" content="Projeto Integrador II: Integração e Comunicação — Central de Estudos Acessível com temas Batman e Robin.">
   <meta name="theme-color" content="#05070b">
   <title>Projeto Integrador II: Integração e Comunicação</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
 </head>
 
 <body class="theme-batman">
   <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
 
-  <!-- CAPA TEMÁTICA COM IMAGEM DO BATMAN NO FUNDO -->
+  <!-- CAPA INICIAL TEMÁTICA (SEM NOME DE JOGO) -->
   <div class="intro-screen" id="intro-screen" role="dialog" aria-modal="true" aria-labelledby="intro-title">
-    <img class="intro-bg-img" id="intro-bg-img" src="img/capa-batman.png" alt="">
+    <div class="intro-bg-layer" aria-hidden="true">
+      <img id="cover-bg-image" src="img/capa-batman.png" alt="">
+    </div>
     <div class="intro-overlay" aria-hidden="true"></div>
+
     <div class="intro-card">
-      <svg width="170" height="68" viewBox="0 0 360 144" fill="none" aria-hidden="true">
+      <svg class="intro-emblem" width="180" height="72" viewBox="0 0 360 144" fill="none" aria-label="Emblema do Batman">
         <path d="M180 20L188 44L200 20L208 54C244 50 286 34 344 10C324 44 330 74 352 96C304 82 270 92 246 122C226 100 204 98 180 132C156 98 134 100 114 122C90 92 56 82 8 96C30 74 36 44 16 10C74 34 116 50 152 54L160 20L172 44L180 20Z" fill="#38bdf8"/>
       </svg>
-      <p class="intro-tag">SISTEMA EDUCACIONAL ACESSÍVEL</p>
-      <h1 id="intro-title">PROJETO INTEGRADOR II: INTEGRAÇÃO E COMUNICAÇÃO</h1>
+
+      <h1 id="intro-title">PROJETO INTEGRADOR II:<br><span>INTEGRAÇÃO E COMUNICAÇÃO</span></h1>
+
       <button class="button button-primary button-enter" id="enter-site" type="button">ENTER</button>
     </div>
   </div>
@@ -34,11 +37,11 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="#main-content" aria-label="Projeto Integrador II — Início">
-        <svg class="logo-batman" width="82" height="33" viewBox="0 0 360 144" fill="none" aria-hidden="true">
+        <svg class="logo-batman" width="84" height="34" viewBox="0 0 360 144" fill="none" aria-hidden="true">
           <path d="M180 20L188 44L200 20L208 54C244 50 286 34 344 10C324 44 330 74 352 96C304 82 270 92 246 122C226 100 204 98 180 132C156 98 134 100 114 122C90 92 56 82 8 96C30 74 36 44 16 10C74 34 116 50 152 54L160 20L172 44L180 20Z" fill="currentColor"/>
         </svg>
 
-        <svg class="logo-robin" width="42" height="42" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <svg class="logo-robin" width="44" height="44" viewBox="0 0 100 100" fill="none" aria-hidden="true">
           <circle cx="50" cy="50" r="44" fill="#15803d" stroke="#0f172a" stroke-width="5"/>
           <path d="M34 26H56C65 26 70 31 70 39C70 46 66 50 59 52L71 74H58L48 54H44V74H34V26ZM44 35V46H54C58 46 60 44 60 40.5C60 37 58 35 54 35H44Z" fill="#facc15"/>
         </svg>
@@ -60,17 +63,17 @@
   </header>
 
   <main class="section-shell" id="main-content" tabindex="-1">
-    <!-- INTRODUÇÃO COM IMAGEM DO BATMAN / ROBIN -->
+    <!-- INTRODUÇÃO DO SITE COM IMAGEM DO BATMAN (ESCURO) / ROBIN (CLARO) -->
     <section class="hero-intro" aria-labelledby="intro-section-title">
       <div class="hero-copy">
         <span class="hud-badge"><span class="hud-dot" aria-hidden="true"></span> <span id="hud-mode">MODO NOTURNO // BATMAN</span></span>
         <p class="eyebrow">INTRODUÇÃO AO PROJETO</p>
         <h1 id="intro-section-title">Projeto Integrador II: Integração e Comunicação</h1>
         <p class="lead">
-          Este ambiente educacional une <strong>ciência, robótica e acessibilidade digital</strong> para promover inclusão e autonomia para pessoas com baixa visão ou cegueira.
+          Este portal foi desenvolvido para conectar conhecimento científico, tecnologia assistiva e acessibilidade digital em uma interface inspirada nos símbolos do <strong>Batman</strong> (modo escuro) e do <strong>Robin</strong> (modo claro).
         </p>
         <p class="lead">
-          Explore as três áreas abaixo — <strong>Física e Tecnociência</strong>, <strong>Robótica</strong> (com simulador interativo do Disco de Newton) e <strong>Programação</strong> — e utilize os recursos de acessibilidade no topo para ajustar tamanho de fonte, contraste, leitura por voz e alternar entre os temas visuais <strong>Batman</strong> e <strong>Robin</strong>.
+          Explore as três áreas integradas do trimestre — <strong>Física e Tecnociência</strong>, <strong>Robótica</strong> (com simulador giratório do Disco de Newton) e <strong>Programação</strong> — utilizando os recursos de acessibilidade na barra superior para ajustar fonte, contraste, leitura por voz e tema visual.
         </p>
         <div class="hero-actions">
           <a class="button button-primary" href="#materias">Explorar Matérias</a>
@@ -83,9 +86,9 @@
           class="hero-character-img"
           id="character-image"
           src="img/batman.png"
-          alt="Ilustração do Batman com armadura escura e detalhes em azul holográfico."
+          alt="Ilustração do Batman em destaque no modo escuro com detalhes em azul holográfico."
         >
-        <figcaption id="character-caption">BATMAN — MODO ESCURO</figcaption>
+        <figcaption id="character-caption">BATMAN // MODO ESCURO</figcaption>
       </figure>
     </section>
 
@@ -388,11 +391,10 @@
   </main>
 
   <footer class="site-footer">
-    <p>PROJETO INTEGRADOR II: INTEGRAÇÃO E COMUNICAÇÃO // PORTAL ACESSÍVEL</p>
+    <p>PROJETO INTEGRADOR II: INTEGRAÇÃO E COMUNICAÇÃO // CENTRAL DE ESTUDOS ACESSÍVEL</p>
     <p id="live-announcer" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
   </footer>
 
-  <!-- WIDGET OFICIAL VLIBRAS -->
   <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
   <script>
     window.addEventListener("load", function () {
@@ -401,5 +403,6 @@
       }
     });
   </script>
+  <script src="script.js"></script>
 </body>
 </html>
