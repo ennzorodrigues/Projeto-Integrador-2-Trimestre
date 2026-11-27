@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Batcaverna do Conhecimento: um espaço de estudos acessível sobre Física e Tecnociência, Robótica e Programação.">
-  <meta name="theme-color" content="#101010">
+  <meta name="description" content="Batcaverna do Conhecimento: plataforma de estudos acessível sobre Física e Tecnociência, Robótica e Programação.">
+  <meta name="theme-color" content="#0d0f13">
   <title>Batcaverna do Conhecimento</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,8 @@
 <body class="theme-batman">
   <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
 
-  <div class="intro-screen" id="intro-screen" aria-labelledby="intro-title">
+  <!-- CAPA INICIAL COM SELEÇÃO DE TEMA -->
+  <div class="intro-screen" id="intro-screen" role="dialog" aria-modal="true" aria-labelledby="intro-title">
     <div class="intro-backdrop" aria-hidden="true"></div>
     <div class="intro-content">
       <img
@@ -26,25 +27,38 @@
         data-robin-src="https://commons.wikimedia.org/wiki/Special:FilePath/Robin_logo_%281990s%29.svg"
         alt=""
         aria-hidden="true">
-      <p class="eyebrow">GOTHAM CITY • CENTRAL DE ESTUDOS</p>
+      <p class="eyebrow">GOTHAM CITY • CENTRAL DE ESTUDOS ACESSÍVEL</p>
       <h1 id="intro-title">A cidade precisa de conhecimento.</h1>
-      <p class="intro-description">Entre na Batcaverna e explore ciência, tecnologia e programação.</p>
+      <p class="intro-description">
+        Escolha o modo visual de sua preferência para entrar na central de estudos sobre ciência, tecnologia, robótica e acessibilidade digital.
+      </p>
+
+      <div class="cover-theme-selector" role="group" aria-label="Escolha o tema visual da capa">
+        <button class="button cover-theme-btn is-selected" id="cover-select-batman" type="button" aria-pressed="true">
+          Modo Escuro • Tema Batman
+        </button>
+        <button class="button cover-theme-btn" id="cover-select-robin" type="button" aria-pressed="false">
+          Modo Claro • Tema Robin
+        </button>
+      </div>
+
       <button class="button button-primary button-large" id="enter-site" type="button">
-        Entrar na central
+        Entrar na central de estudos
       </button>
-      <p class="intro-hint">A introdução pode ser pulada. Use Tab para navegar pelos controles.</p>
+      <p class="intro-hint">Pressione Enter para entrar ou Esc para pular a capa. Use Tab para navegar pelos controles.</p>
     </div>
   </div>
 
+  <!-- CABEÇALHO E BARRA DE ACESSIBILIDADE -->
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="#inicio" aria-label="Batcaverna do Conhecimento — início">
+      <a class="brand" href="#inicio" aria-label="Batcaverna do Conhecimento — voltar ao início">
         <img
           class="brand-symbol theme-image"
           src="https://commons.wikimedia.org/wiki/Special:FilePath/Batman_symbol.svg"
           data-batman-src="https://commons.wikimedia.org/wiki/Special:FilePath/Batman_symbol.svg"
           data-robin-src="https://commons.wikimedia.org/wiki/Special:FilePath/Robin_logo_%281990s%29.svg"
-          alt="">
+          alt="Emblema da central de estudos">
         <span class="brand-copy">
           <span class="eyebrow">CENTRAL DE ESTUDOS</span>
           <span class="brand-title" id="brand-title">BATCAVERNA</span>
@@ -57,7 +71,7 @@
       </button>
 
       <nav class="accessibility-tools" id="accessibility-tools" aria-label="Ferramentas de acessibilidade">
-        <div class="tool-group" aria-label="Tamanho do texto">
+        <div class="tool-group" role="group" aria-label="Tamanho do texto">
           <button class="button button-small" id="font-decrease" type="button" aria-label="Diminuir tamanho do texto">A−</button>
           <button class="button button-small" id="font-increase" type="button" aria-label="Aumentar tamanho do texto">A+</button>
         </div>
@@ -65,7 +79,10 @@
           Alto contraste
         </button>
         <button class="button button-small" id="theme-toggle" type="button" aria-pressed="false">
-          Ativar tema Robin
+          Tema Claro (Robin)
+        </button>
+        <button class="button button-small" id="tts-toggle" type="button" aria-pressed="false">
+          Ouvir página
         </button>
         <button class="button button-small" id="sound-toggle" type="button" aria-pressed="false">
           Ativar vinheta
@@ -75,31 +92,35 @@
   </header>
 
   <main id="main-content">
+    <!-- HERO -->
     <section class="hero section-shell" id="inicio" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> ARQUIVOS DESBLOQUEADOS</p>
         <h1 id="hero-title">Conhecimento é a sua maior ferramenta.</h1>
         <p class="hero-lead">
-          Um espaço para aprender, experimentar e descobrir. Escolha uma das áreas
-          abaixo para acessar os materiais de estudo.
+          Um espaço inclusivo para aprender, experimentar e descobrir. Navegue pelas matérias abaixo usando o mouse, o teclado ou seu leitor de tela.
         </p>
-        <a class="button button-primary" href="#materias">Explorar matérias</a>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#materias">Explorar matérias</a>
+          <a class="button" href="#acessibilidade">Recursos assistivos</a>
+        </div>
       </div>
       <figure class="hero-image-wrap">
         <img
           class="hero-image"
           src="https://commons.wikimedia.org/wiki/Special:FilePath/Gotham_City_%28128878277%29.jpeg"
-          alt="Vista noturna de uma cidade com prédios iluminados, usada como cenário inspirado em Gotham."
+          alt="Vista panorâmica urbana com edifícios iluminados ao anoitecer, representando o cenário de Gotham City."
           loading="eager">
-        <figcaption>Uma cidade. Muitas possibilidades.</figcaption>
+        <figcaption>Uma cidade. Muitas possibilidades de aprendizado acessível.</figcaption>
       </figure>
     </section>
 
+    <!-- ÁREAS DE CONHECIMENTO (ABAS) -->
     <section class="section-shell subjects-section" id="materias" aria-labelledby="subjects-title">
       <div class="section-heading">
         <p class="eyebrow">SELECIONE UM ARQUIVO</p>
         <h2 id="subjects-title">Áreas de conhecimento</h2>
-        <p>As matérias abrem nesta mesma página. Você também pode alternar entre elas usando as setas do teclado.</p>
+        <p>As matérias abrem nesta mesma página. Você também pode alternar entre as abas usando as setas esquerda e direita do teclado.</p>
       </div>
 
       <div class="tabs" role="tablist" aria-label="Matérias de estudo">
@@ -116,10 +137,11 @@
         <button class="tab-button" id="tab-programming" type="button" role="tab"
                 aria-selected="false" aria-controls="panel-programming" tabindex="-1">
           <span class="tab-index" aria-hidden="true">03</span>
-          Programação
+          Programação e Acessibilidade
         </button>
       </div>
 
+      <!-- PAINEL 01: FÍSICA -->
       <section class="tab-panel" id="panel-physics" role="tabpanel"
                aria-labelledby="tab-physics" tabindex="0">
         <div class="panel-heading">
@@ -127,12 +149,15 @@
             <p class="eyebrow">ARQUIVO 01</p>
             <h3>Física e Tecnociência</h3>
           </div>
-          <span class="panel-status">Aguardando material</span>
+          <span class="panel-status">Aguardando envio do PDF</span>
         </div>
-        <p>Esta área está preparada para receber seus textos, explicações, imagens e atividades de Física e Tecnociência.</p>
-        <p class="placeholder-note">Quando você enviar o conteúdo desta matéria, ele será organizado aqui.</p>
+        <p>Esta área está preparada e estruturada de forma acessível para receber o conteúdo do arquivo <strong>Física e tecnociencia.pdf</strong>.</p>
+        <p class="placeholder-note">
+          Nota: O arquivo <code>anexos.zip</code> enviado anteriormente listou apenas o nome deste PDF sem o texto interno. Envie o arquivo PDF avulso ou cole o texto aqui para que esta aba seja preenchida automaticamente.
+        </p>
       </section>
 
+      <!-- PAINEL 02: ROBÓTICA -->
       <section class="tab-panel" id="panel-robotics" role="tabpanel"
                aria-labelledby="tab-robotics" tabindex="0" hidden>
         <div class="panel-heading">
@@ -140,27 +165,84 @@
             <p class="eyebrow">ARQUIVO 02</p>
             <h3>Robótica</h3>
           </div>
-          <span class="panel-status">Aguardando material</span>
+          <span class="panel-status">Aguardando envio do PDF</span>
         </div>
-        <p>Esta área está preparada para receber conceitos, componentes, projetos e atividades de Robótica.</p>
-        <p class="placeholder-note">Quando você enviar o conteúdo desta matéria, ele será organizado aqui.</p>
+        <p>Esta área está preparada e estruturada de forma acessível para receber as orientações do arquivo <strong>Orientaes robótica.pdf</strong>.</p>
+        <p class="placeholder-note">
+          Nota: O arquivo <code>anexos.zip</code> enviado anteriormente listou apenas o nome deste PDF sem o texto interno. Envie o arquivo PDF avulso ou cole o texto aqui para que esta aba seja preenchida automaticamente.
+        </p>
       </section>
 
+      <!-- PAINEL 03: PROGRAMAÇÃO (CONTEÚDO DO PDF INTEGRADO) -->
       <section class="tab-panel" id="panel-programming" role="tabpanel"
                aria-labelledby="tab-programming" tabindex="0" hidden>
         <div class="panel-heading">
           <div>
-            <p class="eyebrow">ARQUIVO 03</p>
-            <h3>Programação</h3>
+            <p class="eyebrow">ARQUIVO 03 • PROJETO INTEGRADOR (2º TRIMESTRE)</p>
+            <h3>Programação: Site com Leitor de Tela e Recursos Assistivos</h3>
           </div>
-          <span class="panel-status">Área reservada</span>
+          <span class="panel-status">Conteúdo integrado</span>
         </div>
-        <p>Esta é a área destinada ao conteúdo de Programação que você já possui.</p>
-        <p class="placeholder-note">O conteúdo ainda não foi inserido. Envie suas anotações, exercícios ou imagens para preencher esta seção sem alterar as outras matérias.</p>
+
+        <p class="panel-intro">
+          <strong>Tema do projeto:</strong> Tecnologia e acessibilidade para pessoas com baixa visão ou cegueira.
+        </p>
+
+        <div class="study-grid">
+          <article class="study-block">
+            <h4>Etapa 1 — Gestão de Projetos e Planejamento Inicial</h4>
+            <ul>
+              <li><strong>1. Identificação do problema:</strong> Pessoas com baixa visão ou cegueira enfrentam barreiras como letras pequenas, pouco contraste, imagens sem descrição e páginas difíceis de navegar pelo teclado ou leitor de tela, limitando o acesso à informação e aos estudos.</li>
+              <li><strong>2. Definição do público-alvo:</strong> Estudantes e adultos com baixa visão ou cegueira, incluindo pessoas idosas, com linguagem simples, textos organizados, botões grandes e opções de leitura.</li>
+              <li><strong>3. Soluções planejadas:</strong> Aumentar e diminuir fonte; ativar alto contraste; descrições nas imagens (<code>alt</code>); organização com títulos semânticos; navegação pelo teclado; botões grandes e layout responsivo.</li>
+            </ul>
+          </article>
+
+          <article class="study-block">
+            <h4>Etapa 2 — Estrutura e Design Inclusivo</h4>
+            <ul>
+              <li><strong>4. Flashcards de estudo:</strong> Cartões objetivos sobre o que é acessibilidade digital, como usar leitor de tela, dicas de navegação e recursos assistivos.</li>
+              <li><strong>5. HTML semântico:</strong> Uso de tags estruturais (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;footer&gt;</code>), hierarquia lógica de títulos (<code>h1</code> a <code>h4</code>) e rótulos claros (<code>aria-label</code>).</li>
+              <li><strong>6. Acessibilidade textual:</strong> Imagens informativas possuem atributo <code>alt</code> descritivo; elementos puramente decorativos usam <code>alt=""</code> para evitar ruído no leitor de tela.</li>
+              <li><strong>7. Estilização com CSS:</strong> Fonte legível, bom espaçamento, alto contraste, bordas visíveis e indicadores de foco claros.</li>
+            </ul>
+          </article>
+
+          <article class="study-block">
+            <h4>Etapa 3 — Interação Humano-Computador (UX) e Validação</h4>
+            <ul>
+              <li><strong>8. Análise comparativa (Desktop vs. Mobile):</strong> No computador, os cartões ficam lado a lado; no celular, empilham-se em coluna única sem necessidade de zoom horizontal.</li>
+              <li><strong>9. Grade responsiva:</strong> Uso de CSS Grid / Bootstrap para reorganizar cartões automaticamente conforme a largura da tela.</li>
+              <li><strong>10. Programação com JavaScript:</strong> Controles interativos para ajuste de fonte, alto contraste e leitura por voz acessíveis via teclado com estados <code>aria-pressed</code>.</li>
+              <li><strong>11 e 12. Protótipo "Acesso Fácil" & Validação:</strong> Estrutura testada com navegação por teclado (<code>Tab</code>, <code>Enter</code>, setas), leitores de tela e diferentes tamanhos de tela.</li>
+            </ul>
+          </article>
+        </div>
+
+        <h4 class="subsection-title">Flashcards de Estudo — Aprenda sobre Acessibilidade</h4>
+        <div class="flashcards-grid">
+          <article class="flashcard">
+            <h5>O que é acessibilidade digital?</h5>
+            <p>É criar sites e aplicativos que possam ser utilizados por todas as pessoas, eliminando barreiras visuais, auditivas ou motoras.</p>
+          </article>
+          <article class="flashcard">
+            <h5>Como usar o leitor de tela?</h5>
+            <p>É um recurso que transforma textos, botões e descrições da tela em áudio sintetizado ou saída em braille.</p>
+          </article>
+          <article class="flashcard">
+            <h5>Boas práticas de código</h5>
+            <p>Use títulos organizados em sequência lógica, bom contraste entre texto e fundo e descrições objetivas nas imagens importantes.</p>
+          </article>
+          <article class="flashcard">
+            <h5>Navegação acessível</h5>
+            <p>Todos os controles devem funcionar pelo teclado (Tab, Enter, Setas) com foco bem visível e nomes fáceis de entender.</p>
+          </article>
+        </div>
       </section>
     </section>
 
-    <section class="section-shell accessibility-section" aria-labelledby="accessibility-title">
+    <!-- SEÇÃO DE ACESSIBILIDADE -->
+    <section class="section-shell accessibility-section" id="acessibilidade" aria-labelledby="accessibility-title">
       <div class="section-heading">
         <p class="eyebrow">INCLUSÃO FAZ PARTE DO PROJETO</p>
         <h2 id="accessibility-title">Acesso para diferentes necessidades</h2>
@@ -170,32 +252,33 @@
       <div class="feature-grid">
         <article class="feature-card">
           <span class="feature-number" aria-hidden="true">01</span>
-          <h3>Leitores de tela</h3>
-          <p>HTML semântico, títulos organizados, textos alternativos e controles com nomes acessíveis ajudam na navegação por leitores de tela.</p>
+          <h3>Pessoas cegas</h3>
+          <p>HTML semântico, regiões ARIA, leitor de voz integrado ("Ouvir página"), textos alternativos e navegação total por teclado.</p>
         </article>
         <article class="feature-card">
           <span class="feature-number" aria-hidden="true">02</span>
           <h3>Baixa visão</h3>
-          <p>Controles para ampliar e reduzir o texto, alto contraste, foco visível e layout adaptável.</p>
+          <p>Controles para ampliar e reduzir o texto (A− / A+), modo de alto contraste, foco visível de 3px e alternância entre tema escuro e claro.</p>
         </article>
         <article class="feature-card">
           <span class="feature-number" aria-hidden="true">03</span>
           <h3>Pessoas surdas</h3>
-          <p>As informações importantes também aparecem por escrito. O site não exige áudio para entender os conteúdos.</p>
+          <p>Todas as informações e alertas sonoros possuem equivalente escrito na tela. O site não exige áudio para compreender os estudos.</p>
         </article>
         <article class="feature-card">
           <span class="feature-number" aria-hidden="true">04</span>
-          <h3>Comunicação acessível</h3>
-          <p>Botões e formulários podem ser usados sem fala. O projeto também oferece acesso ao recurso de tradução para Libras.</p>
+          <h3>Tradução em Libras</h3>
+          <p>Botões acessíveis sem necessidade de comandos de voz e integração oficial com o tradutor automático para Língua Brasileira de Sinais.</p>
         </article>
       </div>
     </section>
 
+    <!-- LIBRAS -->
     <section class="section-shell libras-section" aria-labelledby="libras-title">
       <div>
-        <p class="eyebrow">RECURSO OPCIONAL</p>
+        <p class="eyebrow">RECURSO ASSISTIVO</p>
         <h2 id="libras-title">Tradução para Libras</h2>
-        <p>O widget abaixo pode ajudar a traduzir textos da página para Língua Brasileira de Sinais. A tradução automática pode ter limitações e não substitui um intérprete humano.</p>
+        <p>Use o botão flutuante do VLibras para traduzir textos da página para a Língua Brasileira de Sinais. A tradução automática auxilia na leitura e não substitui um intérprete humano.</p>
       </div>
       <div vw class="enabled">
         <div vw-access-button class="active" aria-label="Abrir tradutor de Libras"></div>

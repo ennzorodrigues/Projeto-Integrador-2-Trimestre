@@ -1,6 +1,6 @@
 /* =========================================================
    BATCAVERNA DO CONHECIMENTO
-   Interações, abas e ferramentas de acessibilidade
+   Interações, temas escuro/claro, leitor de voz e acessibilidade
    ========================================================= */
 
 "use strict";
@@ -11,11 +11,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const intro = document.getElementById("intro-screen");
   const enterButton = document.getElementById("enter-site");
+  const coverSelectBatman = document.getElementById("cover-select-batman");
+  const coverSelectRobin = document.getElementById("cover-select-robin");
 
   const fontDecrease = document.getElementById("font-decrease");
   const fontIncrease = document.getElementById("font-increase");
   const contrastToggle = document.getElementById("contrast-toggle");
   const themeToggle = document.getElementById("theme-toggle");
+  const ttsToggle = document.getElementById("tts-toggle");
   const soundToggle = document.getElementById("sound-toggle");
 
   const mobileMenuButton = document.getElementById("mobile-menu-button");
@@ -31,6 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let audioContext = null;
   let soundOscillators = [];
   let soundActive = false;
+  let isSpeaking = false;
 
   function announce(message) {
     if (announcer) {
@@ -41,53 +45,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  /* Abertura: fecha com botão ou tecla Escape. */
-  function closeIntro() {
-    if (!intro || intro.hidden) return;
-
-    intro.classList.add("is-closing");
-    window.setTimeout(() => {
-      intro.hidden = true;
-      document.getElementById("main-content").setAttribute("tabindex", "-1");
-      document.getElementById("main-content").focus();
-    }, 560);
-  }
-
-  enterButton.addEventListener("click", closeIntro);
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && intro && !intro.hidden) {
-      closeIntro();
-    }
-  });
-
-  /* Aumentar e diminuir a fonte sem alterar o zoom da página. */
-  function changeFontSize(amount) {
-    currentFontSize = Math.max(
-      minFontSize,
-      Math.min(maxFontSize, currentFontSize + amount)
-    );
-
-    document.documentElement.style.setProperty(
-      "--font-base",
-      `${currentFontSize}px`
-    );
-
-    announce(`Tamanho base do texto: ${currentFontSize} pixels.`);
-  }
-
-  fontIncrease.addEventListener("click", () => changeFontSize(2));
-  fontDecrease.addEventListener("click", () => changeFontSize(-2));
-
-  /* Alto contraste pode ser ligado e desligado. */
-  contrastToggle.addEventListener("click", () => {
-    const enabled = body.classList.toggle("high-contrast");
-    contrastToggle.setAttribute("aria-pressed", String(enabled));
-    contrastToggle.textContent = enabled ? "Desativar alto contraste" : "Alto contraste";
-    announce(enabled ? "Alto contraste ativado." : "Alto contraste desativado.");
-  });
-
-  /* Troca completa da identidade Batman / Robin e das imagens. */
+  /* =========================================================
+     1. Troca completa: Tema Escuro (Batman) / Tema Claro (Robin)
+     ========================================================= */
   function setTheme(theme) {
     const robinTheme = theme === "robin";
 
@@ -104,26 +64,176 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    brandTitle.textContent = robinTheme ? "ESCONDERIJO DO ROBIN" : "BATCAVERNA";
-    themeToggle.textContent = robinTheme ? "Ativar tema Batman" : "Ativar tema Robin";
-    themeToggle.setAttribute("aria-pressed", String(robinTheme));
+    if (brandTitle) {
+      brandTitle.textContent = robinTheme ? "ESCONDERIJO DO ROBIN" : "BATCAVERNA";
+    }
 
-    document.querySelector('meta[name="theme-color"]')
-      .setAttribute("content", robinTheme ? "#210b10" : "#101010");
+    if (themeToggle) {
+      themeToggle.textContent = robinTheme ? "Tema Escuro (Batman)" : "Tema Claro (Robin)";
+      themeToggle.setAttribute("aria-pressed", String(robinTheme));
+    }
+
+    if (coverSelectBatman && coverSelectRobin) {
+      coverSelectBatman.classList.toggle("is-selected", !robinTheme);
+      coverSelectBatman.setAttribute("aria-pressed", String(!robinTheme));
+
+      coverSelectRobin.classList.toggle("is-selected", robinTheme);
+      coverSelectRobin.setAttribute("aria-pressed", String(robinTheme));
+    }
+
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute("content", robinTheme ? "#f5f7fa" : "#0d0f13");
+    }
 
     announce(
       robinTheme
-        ? "Tema Robin ativado. A paleta agora é vermelha e branca."
-        : "Tema Batman ativado. A paleta agora é preta e amarela."
+        ? "Modo claro com tema Robin ativado."
+        : "Modo escuro com tema Batman ativado."
     );
   }
 
-  themeToggle.addEventListener("click", () => {
-    setTheme(body.classList.contains("theme-robin") ? "batman" : "robin");
+  if (coverSelectBatman) {
+    coverSelectBatman.addEventListener("click", () => setTheme("batman"));
+  }
+
+  if (coverSelectRobin) {
+    coverSelectRobin.addEventListener("click", () => setTheme("robin"));
+  }
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      setTheme(body.classList.contains("theme-robin") ? "batman" : "robin");
+    });
+  }
+
+  /* =========================================================
+     2. Capa Inicial: fecha com botão ou tecla Escape
+     ========================================================= */
+  function closeIntro() {
+    if (!intro || intro.hidden) return;
+
+    intro.classList.add("is-closing");
+    window.setTimeout(() => {
+      intro.hidden = true;
+      const main = document.getElementById("main-content");
+      if (main) {
+        main.setAttribute("tabindex", "-1");
+        main.focus();
+      }
+      announce("Você entrou na central de estudos.");
+    }, 450);
+  }
+
+  if (enterButton) {
+    enterButton.addEventListener("click", closeIntro);
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && intro && !intro.hidden) {
+      closeIntro();
+    }
   });
 
-  /* Vinheta curta original gerada pelo navegador.
-     Não reproduz a música oficial do Batman. */
+  /* =========================================================
+     3. Aumentar e Diminuir Texto
+     ========================================================= */
+  function changeFontSize(amount) {
+    currentFontSize = Math.max(
+      minFontSize,
+      Math.min(maxFontSize, currentFontSize + amount)
+    );
+
+    document.documentElement.style.setProperty(
+      "--font-base",
+      `${currentFontSize}px`
+    );
+
+    announce(`Tamanho base do texto ajustado para ${currentFontSize} pixels.`);
+  }
+
+  if (fontIncrease) fontIncrease.addEventListener("click", () => changeFontSize(2));
+  if (fontDecrease) fontDecrease.addEventListener("click", () => changeFontSize(-2));
+
+  /* =========================================================
+     4. Alto Contraste
+     ========================================================= */
+  if (contrastToggle) {
+    contrastToggle.addEventListener("click", () => {
+      const enabled = body.classList.toggle("high-contrast");
+      contrastToggle.setAttribute("aria-pressed", String(enabled));
+      contrastToggle.textContent = enabled ? "Desativar alto contraste" : "Alto contraste";
+      announce(enabled ? "Alto contraste ativado." : "Alto contraste desativado.");
+    });
+  }
+
+  /* =========================================================
+     5. Leitor de Voz Nativo (Acessibilidade para Cegos / Baixa Visão)
+     ========================================================= */
+  function stopSpeech() {
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    isSpeaking = false;
+    if (ttsToggle) {
+      ttsToggle.textContent = "Ouvir página";
+      ttsToggle.setAttribute("aria-pressed", "false");
+    }
+  }
+
+  function startSpeech() {
+    if (!("speechSynthesis" in window)) {
+      announce("Seu navegador não oferece suporte à leitura por voz.");
+      return;
+    }
+
+    stopSpeech();
+
+    const mainContent = document.getElementById("main-content");
+    if (!mainContent) return;
+
+    // Coleta apenas o texto visível da página (ignora abas ocultas)
+    const visibleText = mainContent.innerText;
+    const utterance = new SpeechSynthesisUtterance(visibleText);
+    utterance.lang = "pt-BR";
+    utterance.rate = 1.0;
+
+    utterance.onend = () => {
+      isSpeaking = false;
+      if (ttsToggle) {
+        ttsToggle.textContent = "Ouvir página";
+        ttsToggle.setAttribute("aria-pressed", "false");
+      }
+    };
+
+    utterance.onerror = () => {
+      stopSpeech();
+    };
+
+    isSpeaking = true;
+    if (ttsToggle) {
+      ttsToggle.textContent = "Parar leitura";
+      ttsToggle.setAttribute("aria-pressed", "true");
+    }
+
+    window.speechSynthesis.speak(utterance);
+    announce("Iniciando leitura em voz alta do conteúdo.");
+  }
+
+  if (ttsToggle) {
+    ttsToggle.addEventListener("click", () => {
+      if (isSpeaking) {
+        stopSpeech();
+        announce("Leitura em voz alta interrompida.");
+      } else {
+        startSpeech();
+      }
+    });
+  }
+
+  /* =========================================================
+     6. Vinheta Sonora Original (Web Audio API)
+     ========================================================= */
   function stopSound() {
     soundOscillators.forEach((oscillator) => {
       try { oscillator.stop(); } catch (error) {}
@@ -131,8 +241,10 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     soundOscillators = [];
     soundActive = false;
-    soundToggle.textContent = "Ativar vinheta";
-    soundToggle.setAttribute("aria-pressed", "false");
+    if (soundToggle) {
+      soundToggle.textContent = "Ativar vinheta";
+      soundToggle.setAttribute("aria-pressed", "false");
+    }
     announce("Vinheta sonora desativada.");
   }
 
@@ -151,9 +263,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const notes = [
-      { frequency: 110, start: 0, duration: .34 },
-      { frequency: 146.83, start: .38, duration: .34 },
-      { frequency: 164.81, start: .76, duration: .48 }
+      { frequency: 110, start: 0, duration: 0.34 },
+      { frequency: 146.83, start: 0.38, duration: 0.34 },
+      { frequency: 164.81, start: 0.76, duration: 0.48 }
     ];
 
     notes.forEach((note) => {
@@ -164,9 +276,9 @@ document.addEventListener("DOMContentLoaded", () => {
       oscillator.frequency.value = note.frequency;
 
       gainNode.gain.setValueAtTime(0, audioContext.currentTime + note.start);
-      gainNode.gain.linearRampToValueAtTime(.07, audioContext.currentTime + note.start + .04);
+      gainNode.gain.linearRampToValueAtTime(0.07, audioContext.currentTime + note.start + 0.04);
       gainNode.gain.exponentialRampToValueAtTime(
-        .001,
+        0.001,
         audioContext.currentTime + note.start + note.duration
       );
 
@@ -174,44 +286,58 @@ document.addEventListener("DOMContentLoaded", () => {
       gainNode.connect(audioContext.destination);
 
       oscillator.start(audioContext.currentTime + note.start);
-      oscillator.stop(audioContext.currentTime + note.start + note.duration + .02);
+      oscillator.stop(audioContext.currentTime + note.start + note.duration + 0.02);
 
       soundOscillators.push(oscillator);
     });
 
     soundActive = true;
-    soundToggle.textContent = "Desativar vinheta";
-    soundToggle.setAttribute("aria-pressed", "true");
-    announce("Vinheta sonora original reproduzida.");
+    if (soundToggle) {
+      soundToggle.textContent = "Desativar vinheta";
+      soundToggle.setAttribute("aria-pressed", "true");
+    }
+    announce("Vinheta sonora reproduzida.");
 
     window.setTimeout(() => {
       soundOscillators = [];
       soundActive = false;
-      soundToggle.textContent = "Ativar vinheta";
-      soundToggle.setAttribute("aria-pressed", "false");
+      if (soundToggle) {
+        soundToggle.textContent = "Ativar vinheta";
+        soundToggle.setAttribute("aria-pressed", "false");
+      }
     }, 1400);
   }
 
-  soundToggle.addEventListener("click", () => {
-    if (soundActive) {
-      stopSound();
-    } else {
-      startSound().catch(() => announce("Não foi possível iniciar o áudio."));
-    }
-  });
+  if (soundToggle) {
+    soundToggle.addEventListener("click", () => {
+      if (soundActive) {
+        stopSound();
+      } else {
+        startSound().catch(() => announce("Não foi possível iniciar o áudio."));
+      }
+    });
+  }
 
-  /* Menu de acessibilidade para telas estreitas. */
-  mobileMenuButton.addEventListener("click", () => {
-    const isOpen = accessibilityTools.classList.toggle("is-open");
-    mobileMenuButton.setAttribute("aria-expanded", String(isOpen));
-    announce(isOpen ? "Ferramentas de acessibilidade abertas." : "Ferramentas de acessibilidade fechadas.");
-  });
+  /* =========================================================
+     7. Menu Mobile
+     ========================================================= */
+  if (mobileMenuButton && accessibilityTools) {
+    mobileMenuButton.addEventListener("click", () => {
+      const isOpen = accessibilityTools.classList.toggle("is-open");
+      mobileMenuButton.setAttribute("aria-expanded", String(isOpen));
+      announce(isOpen ? "Ferramentas de acessibilidade abertas." : "Ferramentas de acessibilidade fechadas.");
+    });
+  }
 
-  /* Abas acessíveis: clique, setas, Home e End. */
+  /* =========================================================
+     8. Abas Acessíveis (Clique, Setas, Home e End)
+     ========================================================= */
   const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
   const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
 
   function activateTab(selectedTab, moveFocus = false) {
+    stopSpeech();
+
     tabs.forEach((tab) => {
       const selected = tab === selectedTab;
       tab.setAttribute("aria-selected", String(selected));
@@ -246,7 +372,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  /* Se a imagem externa falhar, preserva um fundo visual e o texto alternativo. */
+  /* =========================================================
+     9. Fallback para imagens externas
+     ========================================================= */
   document.querySelectorAll("img").forEach((image) => {
     image.addEventListener("error", () => {
       image.classList.add("image-unavailable");
