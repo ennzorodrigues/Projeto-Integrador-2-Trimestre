@@ -3,15 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Batman: Arkham Knight — Central de Estudos Acessível sobre Física e Tecnociência, Robótica e Programação.">
-  <title>Batman: Arkham Knight • Central de Estudos</title>
+  <meta name="description" content="Batman: Arkham Knight — Batcomputador Educacional Acessível: Física e Tecnociência, Robótica e Programação.">
+  <meta name="theme-color" content="#05070b">
+  <title>Batman: Arkham Knight • Batcomputador Acessível</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     /* =========================================================
-       BATMAN: ARKHAM KNIGHT (ESCURO) & ROBIN DUAL PLAY (CLARO)
+       BATMAN: ARKHAM KNIGHT (MODO ESCURO) & ROBIN (MODO CLARO)
        ========================================================= */
     :root {
       --font-base: 18px;
@@ -19,20 +20,21 @@
       --font-display: "Chakra Petch", "Arial Narrow", sans-serif;
 
       /* Tema Escuro: Batman: Arkham Knight */
-      --page: #050608;
-      --surface: #0c1017;
-      --surface-raised: #131924;
-      --surface-soft: #1b2433;
-      --header-bg: #07090d;
+      --page: #05070b;
+      --surface: #0b1018;
+      --surface-raised: #111926;
+      --surface-soft: #182336;
+      --header-bg: rgba(5, 7, 11, 0.96);
       --text: #f1f5f9;
-      --muted: #b0becd;
-      --accent: #38bdf8;         /* Azul Visão de Detetive */
-      --accent-alert: #f97316;   /* Laranja Cavaleiro de Arkham */
-      --accent-contrast: #050608;
-      --border: #253247;
+      --muted: #b0c0d4;
+      --accent: #38bdf8;         /* Azul holográfico Visão de Detetive */
+      --accent-glow: rgba(56, 189, 248, 0.35);
+      --accent-alert: #f97316;   /* Laranja visor Cavaleiro de Arkham */
+      --accent-contrast: #05070b;
+      --border: #23334d;
       --focus: #facc15;
-      --radius: 8px;
-      --content-width: 1140px;
+      --radius: 6px;
+      --content-width: 1160px;
     }
 
     /* Tema Claro: Robin (Tim Drake / Dual Play Arkham Knight) */
@@ -41,17 +43,18 @@
       --surface: #ffffff;
       --surface-raised: #f8fafc;
       --surface-soft: #e2e8f0;
-      --header-bg: #ffffff;
+      --header-bg: rgba(255, 255, 255, 0.97);
       --text: #0f172a;
       --muted: #334155;
-      --accent: #b91c1c;         /* Vermelho Robin Arkham */
-      --accent-alert: #15803d;   /* Verde tático */
+      --accent: #b91c1c;         /* Vermelho tático Robin */
+      --accent-glow: rgba(185, 28, 28, 0.18);
+      --accent-alert: #15803d;   /* Verde escuro Robin */
       --accent-contrast: #ffffff;
       --border: #94a3b8;
       --focus: #15803d;
     }
 
-    /* Alto Contraste */
+    /* Modo Alto Contraste */
     body.high-contrast {
       --page: #000000 !important;
       --surface: #000000 !important;
@@ -61,6 +64,7 @@
       --text: #ffffff !important;
       --muted: #ffffff !important;
       --accent: #ffff00 !important;
+      --accent-glow: transparent !important;
       --accent-alert: #ffff00 !important;
       --accent-contrast: #000000 !important;
       --border: #ffff00 !important;
@@ -81,9 +85,25 @@
       min-width: 320px;
       color: var(--text);
       background-color: var(--page);
+      /* Grade holográfica sutil estilo Visão de Detetive Arkham Knight */
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+        radial-gradient(circle at 85% 5%, rgba(56, 189, 248, 0.1), transparent 34rem);
+      background-size: 36px 36px, 36px 36px, 100% 100%;
       font-family: var(--font-body);
       font-size: 1rem;
       line-height: 1.65;
+    }
+
+    body.theme-robin {
+      background-image:
+        radial-gradient(circle at 85% 5%, rgba(185, 28, 28, 0.06), transparent 34rem);
+      background-size: 100% 100%;
+    }
+
+    body.high-contrast {
+      background-image: none !important;
     }
 
     :focus-visible {
@@ -96,12 +116,29 @@
     }
 
     .visually-hidden {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+    }
+
+    .skip-link {
+      position: fixed;
+      z-index: 3000;
+      top: -120px;
+      left: 1rem;
+      padding: 0.85rem 1.2rem;
+      border-radius: 6px;
+      background: var(--focus);
+      color: #05070b;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      top: 1rem;
     }
 
     /* =========================================================
@@ -109,28 +146,34 @@
        ========================================================= */
     .intro-screen {
       position: fixed;
-      z-index: 2000;
+      z-index: 2500;
       inset: 0;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 1.5rem;
-      background: #040507;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.12), transparent 28rem),
+        #040508;
       color: #f1f5f9;
       text-align: center;
     }
 
     .intro-card {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1.2rem;
+      gap: 1.25rem;
       width: 100%;
-      max-width: 360px;
-      padding: 2.2rem 1.5rem;
-      border: 1px solid #253247;
-      border-radius: 10px;
-      background: #0c1017;
+      max-width: 390px;
+      padding: 2.4rem 1.6rem;
+      border: 1px solid #23334d;
+      border-top: 3px solid #38bdf8;
+      border-bottom: 3px solid #f97316;
+      border-radius: 8px;
+      background: #0b1018;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.92);
     }
 
     .intro-card h1 {
@@ -138,12 +181,12 @@
       font-family: var(--font-display);
       font-size: 1.15rem;
       font-weight: 700;
-      letter-spacing: 0.14em;
-      color: #b0becd;
+      letter-spacing: 0.16em;
+      color: #b0c0d4;
     }
 
     /* =========================================================
-       BOTÕES ACESSÍVEIS
+       BOTÕES ACESSÍVEIS (ALTURA MÍNIMA 48PX)
        ========================================================= */
     .button {
       display: inline-flex;
@@ -151,9 +194,9 @@
       min-width: 48px;
       align-items: center;
       justify-content: center;
-      padding: 0.6rem 1rem;
+      padding: 0.55rem 1rem;
       border: 2px solid var(--border);
-      border-radius: 6px;
+      border-radius: var(--radius);
       background: var(--surface-raised);
       color: var(--text);
       font-family: var(--font-display);
@@ -162,6 +205,7 @@
       letter-spacing: 0.05em;
       text-transform: uppercase;
       cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     .button:hover {
@@ -171,6 +215,7 @@
 
     .button[aria-pressed="true"] {
       border-color: var(--accent);
+      background: var(--surface-soft);
       box-shadow: inset 0 -3px 0 var(--accent);
     }
 
@@ -178,6 +223,7 @@
       border-color: var(--accent);
       background: var(--accent);
       color: var(--accent-contrast);
+      box-shadow: 0 0 18px var(--accent-glow);
     }
 
     .button-primary:hover {
@@ -187,13 +233,13 @@
     }
 
     .button-enter {
-      min-width: 170px;
+      min-width: 180px;
       font-size: 1.05rem;
-      letter-spacing: 0.15em;
+      letter-spacing: 0.18em;
     }
 
     /* =========================================================
-       CABEÇALHO E BARRA DE ACESSIBILIDADE
+       CABEÇALHO HUD E BARRA DE ACESSIBILIDADE
        ========================================================= */
     .site-header {
       position: sticky;
@@ -201,6 +247,7 @@
       z-index: 100;
       border-bottom: 1px solid var(--border);
       background: var(--header-bg);
+      backdrop-filter: blur(10px);
     }
 
     .header-inner {
@@ -218,7 +265,7 @@
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 0.8rem;
+      gap: 0.85rem;
       color: var(--text);
       text-decoration: none;
     }
@@ -234,13 +281,13 @@
       font-family: var(--font-display);
       font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
     }
 
     .brand-title {
       margin-top: 0.15rem;
-      font: 700 1.3rem/1 var(--font-display);
+      font: 700 1.32rem/1 var(--font-display);
       letter-spacing: 0.08em;
     }
 
@@ -248,17 +295,17 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 0.4rem;
+      gap: 0.45rem;
     }
 
-    /* Símbolos Vetoriais Nativos (Batman Arkham Knight & Robin) */
-    .logo-batman { display: block; color: var(--accent); }
+    /* Alternância de Símbolos Batman Arkham Knight / Robin */
+    .logo-batman { display: block; color: var(--accent); filter: drop-shadow(0 0 8px var(--accent-glow)); }
     .logo-robin { display: none; }
     body.theme-robin .logo-batman { display: none; }
     body.theme-robin .logo-robin { display: block; }
 
     /* =========================================================
-       CONTEÚDO PRINCIPAL E AS 3 ABAS
+       ÁREA PRINCIPAL E AS 3 ABAS
        ========================================================= */
     .section-shell {
       width: min(var(--content-width), calc(100% - 2rem));
@@ -266,26 +313,50 @@
       padding: 2rem 0 3.5rem;
     }
 
-    .page-header {
+    .hud-header-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
       margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
     }
 
-    .page-header h1 {
-      margin: 0.35rem 0 0.5rem;
-      font: 700 clamp(1.8rem, 3.5vw, 2.6rem)/1.1 var(--font-display);
+    .hud-header-bar h1 {
+      margin: 0.35rem 0 0;
+      font: 700 clamp(1.8rem, 3.5vw, 2.5rem)/1.1 var(--font-display);
       text-transform: uppercase;
     }
 
-    .page-header p {
-      margin: 0;
-      color: var(--muted);
+    .hud-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.85rem;
+      border: 1px solid var(--accent-alert);
+      border-radius: 4px;
+      color: var(--accent-alert);
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .hud-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-alert);
     }
 
     .tabs {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 0.75rem;
-      margin-bottom: 1.2rem;
+      margin-bottom: 1.25rem;
     }
 
     .tab-button {
@@ -295,7 +366,7 @@
       min-height: 64px;
       padding: 0.85rem 1.1rem;
       border: 2px solid var(--border);
-      border-radius: 8px;
+      border-radius: var(--radius);
       background: var(--surface);
       color: var(--text);
       font-family: var(--font-display);
@@ -316,6 +387,7 @@
       border-color: var(--accent);
       background: var(--accent);
       color: var(--accent-contrast);
+      box-shadow: 0 0 20px var(--accent-glow);
     }
 
     .tab-index {
@@ -323,8 +395,9 @@
     }
 
     .tab-panel {
-      padding: clamp(1.25rem, 3vw, 2rem);
+      padding: clamp(1.25rem, 3vw, 2.1rem);
       border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
       border-radius: var(--radius);
       background: var(--surface);
     }
@@ -362,7 +435,7 @@
       grid-template-columns: 260px minmax(0, 1fr);
       align-items: center;
       gap: 1.8rem;
-      padding: 1.4rem;
+      padding: 1.5rem;
       margin-bottom: 1.6rem;
       border: 1px solid var(--border);
       border-left: 4px solid var(--accent);
@@ -379,12 +452,13 @@
     }
 
     .newton-disc-wrapper {
-      width: 210px;
-      height: 210px;
+      width: 215px;
+      height: 215px;
       padding: 8px;
       border-radius: 50%;
-      border: 2px solid var(--border);
+      border: 2px solid var(--accent);
       background: var(--page);
+      box-shadow: 0 0 24px var(--accent-glow);
     }
 
     .newton-disc {
@@ -408,7 +482,7 @@
       position: absolute;
       inset: 0;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.96) 15%, rgba(241, 245, 249, 0.92) 75%);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.97) 18%, rgba(241, 245, 249, 0.93) 78%);
       opacity: 0;
       transition: opacity 0.2s ease;
       pointer-events: none;
@@ -541,6 +615,29 @@
       font-size: 0.95rem;
     }
 
+    /* =========================================================
+       RODAPÉ E LIBRAS
+       ========================================================= */
+    .libras-bar {
+      margin-top: 2rem;
+      padding: 1.25rem 1.5rem;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-alert);
+      border-radius: 8px;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .libras-bar p {
+      margin: 0.25rem 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
     .site-footer {
       border-top: 1px solid var(--border);
       padding: 1.5rem 1rem;
@@ -560,29 +657,30 @@
 </head>
 
 <body class="theme-batman">
+  <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
 
-  <!-- CAPA INICIAL MINIMALISTA (APENAS SÍMBOLO, TÍTULO E BOTÃO ENTER) -->
+  <!-- CAPA INICIAL MINIMALISTA (APENAS SÍMBOLO ARKHAM KNIGHT, TÍTULO E ENTER) -->
   <div class="intro-screen" id="intro-screen" role="dialog" aria-modal="true" aria-labelledby="intro-title">
     <div class="intro-card">
-      <!-- Emblema Batman Arkham Knight (SVG Embutido) -->
-      <svg width="160" height="68" viewBox="0 0 300 128" fill="none" aria-label="Emblema Batman: Arkham Knight">
-        <path d="M150 18L158 38L168 18L174 46C198 44 226 32 254 14C244 40 248 64 268 82C236 74 214 82 198 106C184 88 168 86 150 114C132 86 116 88 102 106C86 82 64 74 32 82C52 64 56 40 46 14C74 32 102 44 126 46L132 18L142 38L150 18Z" fill="#38bdf8"/>
+      <!-- Emblema Batman: Arkham Knight (Asas angulares longas) -->
+      <svg width="190" height="76" viewBox="0 0 360 144" fill="none" aria-label="Emblema oficial Batman: Arkham Knight">
+        <path d="M180 20L188 44L200 20L208 54C244 50 286 34 344 10C324 44 330 74 352 96C304 82 270 92 246 122C226 100 204 98 180 132C156 98 134 100 114 122C90 92 56 82 8 96C30 74 36 44 16 10C74 34 116 50 152 54L160 20L172 44L180 20Z" fill="#38bdf8"/>
       </svg>
       <h1 id="intro-title">BATMAN: ARKHAM KNIGHT</h1>
       <button class="button button-primary button-enter" id="enter-site" type="button">ENTER</button>
     </div>
   </div>
 
-  <!-- CABEÇALHO E FERRAMENTAS DE ACESSIBILIDADE -->
+  <!-- CABEÇALHO HUD E FERRAMENTAS DE ACESSIBILIDADE -->
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="#main-content" aria-label="Batman: Arkham Knight — Início">
-        <!-- Emblema Batman Arkham Knight -->
-        <svg class="logo-batman" width="76" height="34" viewBox="0 0 300 128" fill="none" aria-hidden="true">
-          <path d="M150 18L158 38L168 18L174 46C198 44 226 32 254 14C244 40 248 64 268 82C236 74 214 82 198 106C184 88 168 86 150 114C132 86 116 88 102 106C86 82 64 74 32 82C52 64 56 40 46 14C74 32 102 44 126 46L132 18L142 38L150 18Z" fill="currentColor"/>
+        <!-- Emblema Batman: Arkham Knight -->
+        <svg class="logo-batman" width="90" height="36" viewBox="0 0 360 144" fill="none" aria-hidden="true">
+          <path d="M180 20L188 44L200 20L208 54C244 50 286 34 344 10C324 44 330 74 352 96C304 82 270 92 246 122C226 100 204 98 180 132C156 98 134 100 114 122C90 92 56 82 8 96C30 74 36 44 16 10C74 34 116 50 152 54L160 20L172 44L180 20Z" fill="currentColor"/>
         </svg>
 
-        <!-- Emblema Robin Arkham (Dual Play) -->
+        <!-- Emblema Robin (Tim Drake / Dual Play) -->
         <svg class="logo-robin" width="44" height="44" viewBox="0 0 100 100" fill="none" aria-hidden="true">
           <circle cx="50" cy="50" r="44" fill="#15803d" stroke="#0f172a" stroke-width="5"/>
           <path d="M34 26H56C65 26 70 31 70 39C70 46 66 50 59 52L71 74H58L48 54H44V74H34V26ZM44 35V46H54C58 46 60 44 60 40.5C60 37 58 35 54 35H44Z" fill="#facc15"/>
@@ -605,10 +703,12 @@
   </header>
 
   <main class="section-shell" id="main-content" tabindex="-1">
-    <div class="page-header">
-      <p class="eyebrow" id="hud-mode">MODO DETETIVE // ARQUIVOS DE ESTUDO</p>
-      <h1>Central de Estudos Acessível</h1>
-      <p>Selecione uma das três abas abaixo ou use as setas esquerda e direita do teclado.</p>
+    <div class="hud-header-bar">
+      <div>
+        <p class="eyebrow" id="hud-mode">VISÃO DE DETETIVE // GOTHAM CITY</p>
+        <h1>Central de Estudos Acessível</h1>
+      </div>
+      <span class="hud-badge"><span class="hud-dot" aria-hidden="true"></span> PROTOCOLO KNIGHTFALL</span>
     </div>
 
     <!-- AS 3 ABAS DE MATÉRIAS -->
@@ -683,4 +783,463 @@
           <h3>Grupo 4 — Newton e a decomposição da luz branca</h3>
           <ul>
             <li><strong>Contexto histórico:</strong> Anos de 1666 a 1672. Acreditava-se que o prisma "tingia" a luz branca.</li>
-            <li><strong>Cientista
+            <li><strong>Cientista envolvido:</strong> Isaac Newton (1643–1727).</li>
+            <li><strong>Ideia sobre a luz:</strong> A luz branca é formada pela mistura das sete cores do espectro visível: vermelho, laranja, amarelo, verde, azul, anil e violeta.</li>
+            <li><strong>Evidências e importância:</strong> No <em>Experimentum Crucis</em>, passou a luz solar por um prisma, isolou uma cor e mostrou que um segundo prisma invertido recompunha a luz branca.</li>
+            <li><strong>Curiosidade:</strong> Dessa descoberta nasceu o <strong>Disco de Newton</strong> (disponível para girar na aba 02 de Robótica).</li>
+          </ul>
+        </article>
+
+        <article class="study-block">
+          <h3>Grupo 5 — Thomas Young e a evidência do comportamento ondulatório</h3>
+          <ul>
+            <li><strong>Contexto histórico:</strong> Início do século XIX (1801).</li>
+            <li><strong>Cientista envolvido:</strong> Thomas Young (1773–1829), médico e físico britânico.</li>
+            <li><strong>Ideia sobre a luz:</strong> A luz comporta-se como onda, sofrendo difração e interferência construtiva e destrutiva.</li>
+            <li><strong>Evidências e importância:</strong> No <strong>Experimento da Fenda Dupla</strong>, observou franjas claras e escuras (interferência), comprovando o caráter ondulatório da luz.</li>
+            <li><strong>Curiosidade:</strong> Thomas Young também ajudou a decifrar os hieróglifos egípcios na Pedra de Roseta.</li>
+          </ul>
+        </article>
+
+        <article class="study-block">
+          <h3>Grupo 6 — Maxwell e a luz como onda eletromagnética</h3>
+          <ul>
+            <li><strong>Contexto histórico:</strong> Meados do século XIX (1864–1865).</li>
+            <li><strong>Cientista envolvido:</strong> James Clerk Maxwell (1831–1879), físico escocês.</li>
+            <li><strong>Ideia sobre a luz:</strong> A luz é uma onda eletromagnética transversal formada por campos elétricos e magnéticos oscilantes que viajam no vácuo a cerca de 300.000 km/s.</li>
+            <li><strong>Evidências e importância:</strong> Unificou eletricidade, magnetismo e óptica, revelando todo o espectro eletromagnético (rádio, micro-ondas, infravermelho, luz visível, UV, raios X e gama).</li>
+            <li><strong>Curiosidade:</strong> Heinrich Hertz comprovou as ondas de Maxwell em laboratório em 1887, abrindo caminho para o rádio e o Wi-Fi.</li>
+          </ul>
+        </article>
+
+        <article class="study-block">
+          <h3>Grupo 7 — O problema do efeito fotoelétrico</h3>
+          <ul>
+            <li><strong>Contexto histórico:</strong> Final do século XIX (1887–1902).</li>
+            <li><strong>Cientistas envolvidos:</strong> Heinrich Hertz e Philipp Lenard.</li>
+            <li><strong>Problema investigado:</strong> Ao iluminar uma placa metálica, elétrons são arrancados dela. Porém, aumentar o brilho da luz vermelha não arrancava elétrons, enquanto uma luz ultravioleta fraca arrancava imediatamente.</li>
+            <li><strong>Importância para a Física:</strong> Mostrou que a emissão de elétrons depende da <strong>frequência</strong> da luz, e não da intensidade, desafiando a teoria puramente ondulatória.</li>
+            <li><strong>Curiosidade:</strong> Esse efeito é o princípio de funcionamento dos painéis solares fotovoltaicos.</li>
+          </ul>
+        </article>
+
+        <article class="study-block">
+          <h3>Grupo 8 — Einstein e a ideia dos fótons</h3>
+          <ul>
+            <li><strong>Contexto histórico:</strong> Ano de 1905, apoiado nos estudos de Max Planck (1900).</li>
+            <li><strong>Cientista envolvido:</strong> Albert Einstein (1879–1955), físico alemão.</li>
+            <li><strong>Ideia sobre a luz:</strong> A luz transporta energia em pacotes discretos chamados <strong>fótons</strong>, cuja energia é proporcional à frequência (E = h · f).</li>
+            <li><strong>Evidências e importância:</strong> Explicou perfeitamente o efeito fotoelétrico e deu origem à Física Quântica.</li>
+            <li><strong>Curiosidade:</strong> Einstein ganhou o Prêmio Nobel de Física de 1921 justamente por explicar o efeito fotoelétrico.</li>
+          </ul>
+        </article>
+
+        <article class="study-block">
+          <h3>Grupo 9 — De Broglie e a dualidade onda-partícula</h3>
+          <ul>
+            <li><strong>Contexto histórico:</strong> Década de 1920 (1924).</li>
+            <li><strong>Cientista envolvido:</strong> Louis de Broglie (1892–1987), físico francês.</li>
+            <li><strong>Ideia sobre a luz e a matéria:</strong> Assim como a luz apresenta propriedades de onda e de partícula, partículas como os elétrons também possuem comportamento ondulatório.</li>
+            <li><strong>Evidências e importância:</strong> Comprovado em 1927 pela difração de elétrons em cristais, consolidando a <strong>dualidade onda-partícula</strong>.</li>
+            <li><strong>Curiosidade:</strong> Essa descoberta permitiu inventar o microscópio eletrônico.</li>
+          </ul>
+        </article>
+
+        <article class="study-block">
+          <h3>Grupo 10 — Afinal, o que é a luz? (A visão atual)</h3>
+          <ul>
+            <li><strong>Visão atual da Física:</strong> A luz é uma <strong>entidade quântica (fóton)</strong> de natureza dual: propaga-se no espaço como onda eletromagnética (sofrendo interferência e difração) e interage com a matéria (como a retina humana ou sensores) como partícula discreta de energia.</li>
+            <li><strong>Conexão com a Física atual:</strong> Base das fibras ópticas, lasers médicos, câmeras digitais e sensores de visão computacional.</li>
+            <li><strong>Como utilizamos a IA:</strong> Utilizamos ferramentas de IA para organizar a cronologia dos 10 grupos e revisar a clareza dos conceitos, conferindo todas as datas, fórmulas e experimentos em livros didáticos de Física do Ensino Médio antes da publicação.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ABA 02: ROBÓTICA (DISCO DE NEWTON QUE GIRA + 3 ATIVIDADES)
+         ========================================================= -->
+    <section class="tab-panel" id="panel-robotics" role="tabpanel" aria-labelledby="tab-robotics" tabindex="0" hidden>
+      <div class="panel-heading">
+        <p class="eyebrow">ARQUIVO 02 // SIMULADOR ÓPTICO & ROBÓTICA ASSISTIVA</p>
+        <h2>Robótica: Luz, Cores e Tecnologia Assistiva</h2>
+      </div>
+
+      <!-- SIMULADOR INTERATIVO DO DISCO DE NEWTON -->
+      <div class="newton-lab" aria-labelledby="newton-lab-title">
+        <div class="newton-stage">
+          <div class="newton-disc-wrapper">
+            <div class="newton-disc" id="newton-disc" role="img"
+                 aria-label="Disco de Newton dividido em sete cores: vermelho, laranja, amarelo, verde, azul, anil e violeta.">
+              <div class="newton-white-blend" id="newton-white-blend"></div>
+              <div class="newton-hub" aria-hidden="true"></div>
+            </div>
+          </div>
+          <p class="newton-readout" id="newton-readout" aria-live="polite">
+            Rotação: <strong>0 RPM</strong> (Parado — 7 cores visíveis)
+          </p>
+        </div>
+
+        <div class="newton-controls">
+          <p class="eyebrow">EXPERIMENTO INTERATIVO</p>
+          <h3 id="newton-lab-title">Disco de Newton Giratório</h3>
+          <p>
+            Arraste o controle ou clique nos botões para girar o disco e observar a <strong>recomposição da luz branca</strong> pela persistência visual.
+          </p>
+
+          <label class="slider-label" for="newton-speed">
+            Velocidade de rotação: <span id="newton-speed-value">0%</span>
+          </label>
+          <input class="newton-slider" id="newton-speed" type="range" min="0" max="100" value="0">
+
+          <div class="newton-buttons">
+            <button class="button button-primary" id="newton-spin-fast" type="button">Girar Rápido (Branco)</button>
+            <button class="button" id="newton-spin-slow" type="button">Girar Devagar</button>
+            <button class="button" id="newton-stop" type="button">Parar Disco</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="study-grid">
+        <article class="study-block">
+          <h3>Atividade 1 — Disco de Newton e Óptica Assistiva</h3>
+          <ul>
+            <li><strong>Apresentação e resultado:</strong> Construímos o Disco de Newton com as 7 cores do espectro visível (vermelho, laranja, amarelo, verde, azul, anil e violeta) acoplado a um motor. Em alta rotação, as cores se fundem perceptivamente no branco devido à persistência retiniana.</li>
+            <li><strong>Explicação científica:</strong> Isaac Newton demonstrou que a luz branca é a soma das cores do espectro. O olho humano percebe as cores por meio dos <strong>cones</strong> (vermelho, verde e azul) e a luminosidade pelos <strong>bastonetes</strong>.</li>
+            <li><strong>Relação com a deficiência visual:</strong> Pessoas com baixa visão frequentemente têm redução na sensibilidade ao contraste ou fotofobia. Filtros ópticos seletivos (lentes âmbar/amarelas) e alto contraste melhoram a nitidez dos objetos.</li>
+            <li><strong>Tecnologias existentes:</strong> (1) Óculos com filtros seletivos NoIR/Corning; (2) Lupas eletrônicas de vídeo; (3) Softwares ampliadores com inversão de cor (NVDA/ZoomText); (4) Sinalização tátil-visual de alto contraste; (5) Óculos inteligentes OrCam MyEye.</li>
+            <li><strong>Nossa proposta ("Bat-Visor Contrast"):</strong> Óculos assistivos com sensor de luminância, lentes com filtro âmbar ajustável e câmera com IA para identificar cores, degraus e obstáculos com alertas sonoros e táteis.</li>
+            <li><strong>Uso de IA e Conclusão:</strong> A IA apoiou a pesquisa e revisão dos conceitos ópticos, validados em fontes de Física e Oftalmologia. Compreender a luz e as cores é fundamental para criar ferramentas reais de inclusão.</li>
+          </ul>
+        </article>
+
+        <article class="study-block">
+          <h3>Atividade 2 — LED Fade-In e Fade-Out (Controle de Intensidade Luminosa)</h3>
+          <ul>
+            <li><strong>Apresentação e simulação:</strong> No <strong>Tinkercad</strong>, montamos um circuito com Arduino Uno, resistor de 220 Ω e um LED no pino PWM ~9. O código varia gradualmente o brilho de 0 a 255 (<em>fade-in</em>) e de 255 a 0 (<em>fade-out</em>).</li>
+            <li><strong>Explicação científica:</strong> O LED emite luz por eletroluminescência e sua intensidade luminosa é controlada por <strong>PWM (Modulação por Largura de Pulso)</strong>, ajustando o tempo em que o pulso permanece ligado.</li>
+            <li><strong>Relação com a deficiência visual:</strong> Mudanças bruscas entre escuro e luz intensa causam desconforto e cegueira temporária em pessoas com fotofobia, glaucoma ou catarata. A transição suave protege a visão e aumenta a segurança.</li>
+            <li><strong>Tecnologias existentes:</strong> (1) Iluminação inteligente dimerizável Philips Hue; (2) Guias de rodapé em LED com sensor de presença suave; (3) Telas OLED com brilho adaptativo; (4) Bengala inteligente WeWalk; (5) Sistemas de iluminação acessível escolar e hospitalar.</li>
+            <li><strong>Nossa proposta ("GuiaLume PWM"):</strong> Faixa de LED inteligente instalada em corredores e escadas que acende suavemente (<em>fade-in</em>) conforme a aproximação do usuário, calibrada por IA de acordo com a luz do ambiente.</li>
+            <li><strong>Uso de IA e Conclusão:</strong> A IA auxiliou na estruturação do código Arduino e na pesquisa de normas de iluminação acessível (ABNT NBR ISO/CIE 8995-1).</li>
+          </ul>
+        </article>
+
+        <article class="study-block">
+          <h3>Atividade 3 — LED RGB (Síntese Aditiva e Comunicação Visual)</h3>
+          <ul>
+            <li><strong>Apresentação e simulação:</strong> No <strong>Tinkercad</strong>, conectamos um <strong>LED RGB</strong> ao Arduino Uno com três resistores de 220 Ω nos pinos PWM ~9, ~10 e ~11, combinando vermelho, verde e azul para gerar cores secundárias e luz branca.</li>
+            <li><strong>Explicação científica:</strong> O modelo RGB baseia-se na <strong>mistura aditiva das cores</strong> (Vermelho + Verde = Amarelo; Verde + Azul = Ciano; Vermelho + Azul = Magenta; os três juntos = Branco), funcionando de modo semelhante aos cones da retina humana.</li>
+            <li><strong>Relação com a deficiência visual:</strong> Combinações de cores com alto contraste luminoso (amarelo sobre preto ou branco sobre azul escuro) facilitam a orientação em ambientes e a leitura de alertas.</li>
+            <li><strong>Tecnologias existentes:</strong> (1) Leitores de cores portáteis Colorino; (2) Semáforos acessíveis com alto contraste e sinal sonoro; (3) Aplicativo Seeing AI (Microsoft); (4) Teclados ampliados de alto contraste; (5) Alarmes residenciais multisensoriais (luz RGB + som + vibração).</li>
+            <li><strong>Nossa proposta ("Farol Tátil RGB"):</strong> Sinalizador doméstico e escolar com LED RGB e IA que converte sons (campainha, alarmes, avisos) em códigos de cores de alto contraste personalizados para cada perfil visual, além de alerta vibratório.</li>
+            <li><strong>Uso de IA e Conclusão:</strong> A IA auxiliou na organização da tabela de valores RGB (0–255) e revisão final, validada com simulações práticas no Tinkercad.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ABA 03: PROGRAMAÇÃO (PROJETO INTEGRADOR – 2º TRIMESTRE)
+         ========================================================= -->
+    <section class="tab-panel" id="panel-programming" role="tabpanel" aria-labelledby="tab-programming" tabindex="0" hidden>
+      <div class="panel-heading">
+        <p class="eyebrow">ARQUIVO 03 // PROJETO INTEGRADOR — 2º TRIMESTRE</p>
+        <h2>Programação: Site com Leitor de Tela e Recursos Assistivos</h2>
+      </div>
+
+      <div class="study-grid">
+        <article class="study-block">
+          <h3>Etapa 1 — Gestão de Projetos e Planejamento Inicial</h3>
+          <ul>
+            <li><strong>1. Identificação do problema:</strong> Pessoas com baixa visão ou cegueira podem encontrar dificuldades para acessar sites. Entre as barreiras estão letras pequenas, pouco contraste entre texto e fundo, imagens sem descrição e páginas difíceis de navegar pelo teclado ou leitor de tela. Isso pode limitar o acesso à informação, aos estudos e a serviços digitais[cite: 7].</li>
+            <li><strong>2. Definição do público-alvo:</strong> O site será voltado principalmente a estudantes e adultos com baixa visão ou cegueira, incluindo pessoas idosas que tenham dificuldade para enxergar. A página terá linguagem simples, textos organizados, botões grandes e opções para melhorar a leitura[cite: 7].</li>
+            <li><strong>3. Brainstorming com Inteligência Artificial:</strong> Foram pensadas as seguintes soluções: aumentar e diminuir o tamanho da fonte; ativar alto contraste; oferecer descrições nas imagens; organizar o conteúdo com títulos; permitir navegação pelo teclado; usar botões grandes e objetivos; e manter um layout que funcione em celulares e computadores[cite: 7].</li>
+          </ul>
+        </article>
+
+        <article class="study-block">
+          <h3>Etapa 2 — Estrutura e Design Inclusivo</h3>
+          <ul>
+            <li><strong>4. Criação dos flashcards:</strong> A página inicial será organizada em cartões de estudo com os temas: <em>O que é acessibilidade digital?</em>; <em>Como usar o leitor de tela?</em>; <em>Dicas para navegar na internet</em>; e <em>Recursos de acessibilidade</em>. Cada cartão terá um título e uma explicação curta[cite: 7].</li>
+            <li><strong>5. Escrita do HTML semântico:</strong> O código utilizará as tags estruturais (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;footer&gt;</code>) para separar o conteúdo. Também serão usados títulos em ordem lógica, rótulos nos controles e textos claros, facilitando a interpretação por leitores de tela[cite: 7].</li>
+            <li><strong>6. Inclusão de acessibilidade textual:</strong> Todas as imagens informativas terão o atributo <code>alt</code> com uma descrição objetiva. Imagens apenas decorativas poderão usar alt vazio (<code>alt=""</code>), para que o leitor de tela não anuncie informações desnecessárias[cite: 7].</li>
+            <li><strong>7. Estilização com CSS:</strong> O visual terá fonte legível, bom espaçamento, contraste entre texto e fundo, bordas visíveis e botões grandes. O conteúdo será apresentado em cartões separados para facilitar a localização das informações[cite: 7].</li>
+          </ul>
+        </article>
+
+        <article class="study-block">
+          <h3>Etapa 3 — Interação Humano-Computador (UX) e Validação</h3>
+          <ul>
+            <li><strong>8. Análise crítica comparativa:</strong> Ao abrir o site em um computador, os cartões aparecem lado a lado quando há espaço. No celular, eles ficam empilhados, em uma única coluna. Em ambos os dispositivos, os textos continuam legíveis, os botões permanecem acessíveis e não é necessário ampliar a tela para encontrar o conteúdo[cite: 7].</li>
+            <li><strong>9. Integração do Bootstrap / Grade Responsiva:</strong> O sistema de grade e as classes responsivas permitem que os cartões mudem de posição conforme a largura do dispositivo[cite: 7].</li>
+            <li><strong>10. Programação com JavaScript:</strong> A barra de acessibilidade terá controles para aumentar e diminuir a fonte e ativar ou desativar o alto contraste. Os controles terão nomes acessíveis e poderão ser utilizados por teclado[cite: 7].</li>
+            <li><strong>11. Protótipo de Aplicativo Assistivo ("Acesso Fácil"):</strong> Na parte superior haverá o título e os controles "Aumentar texto", "Diminuir texto" e "Alto contraste". Abaixo, haverá cartões com orientações sobre acessibilidade digital. Os botões serão grandes, terão nomes claros e apresentarão foco visível ao serem selecionados pelo teclado[cite: 7].</li>
+            <li><strong>12. Validação da Rubrica (Autoavaliação: Excelente):</strong> O projeto apresenta estrutura organizada, conteúdo dividido em seções, textos objetivos, proposta responsiva e recursos básicos de acessibilidade, testados com navegação pelo teclado, leitor de tela e visualização em diferentes tamanhos de tela[cite: 8].</li>
+          </ul>
+        </article>
+      </div>
+
+      <h3 class="subsection-title">Flashcards de Estudo — Aprenda sobre Acessibilidade</h3>
+      <div class="flashcards-grid">
+        <article class="flashcard">
+          <h4>01. O que é acessibilidade digital?</h4>
+          <p>É criar sites e aplicativos que possam ser utilizados por todas as pessoas, eliminando barreiras visuais, auditivas ou motoras[cite: 7, 9].</p>
+        </article>
+        <article class="flashcard">
+          <h4>02. Como usar o leitor de tela?</h4>
+          <p>É um recurso que transforma textos e informações da tela em áudio sintetizado ou saída em braille[cite: 7, 9].</p>
+        </article>
+        <article class="flashcard">
+          <h4>03. Dicas para navegar na internet</h4>
+          <p>Use títulos organizados em sequência lógica, bom contraste entre texto e fundo e descrições nas imagens importantes[cite: 7, 9].</p>
+        </article>
+        <article class="flashcard">
+          <h4>04. Recursos de acessibilidade</h4>
+          <p>Todos os controles devem funcionar pelo teclado (Tab, Enter, Espaço, Setas) com foco visível e nomes fáceis de entender[cite: 7, 9].</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TRADUTOR VLIBRAS -->
+    <aside class="libras-bar" aria-label="Tradução em Libras">
+      <div>
+        <span class="eyebrow">RECURSO ASSISTIVO</span>
+        <p>Use o botão flutuante do <strong>VLibras</strong> para traduzir o conteúdo da página para Língua Brasileira de Sinais.</p>
+      </div>
+      <div vw class="enabled">
+        <div vw-access-button class="active" aria-label="Abrir tradutor de Libras"></div>
+        <div vw-plugin-wrapper>
+          <div class="vw-plugin-top-wrapper"></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p>BATMAN: ARKHAM KNIGHT // CENTRAL DE ESTUDOS ACESSÍVEL</p>
+    <p id="live-announcer" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
+  </footer>
+
+  <!-- WIDGET OFICIAL VLIBRAS -->
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      if (window.VLibras) {
+        new window.VLibras.Widget("https://vlibras.gov.br/app");
+      }
+    });
+  </script>
+
+  <!-- JAVASCRIPT EMBUTIDO (GARANTE FUNCIONAMENTO IMEDIATO DE TODOS OS CONTROLES) -->
+  <script>
+    (function () {
+      "use strict";
+
+      const body = document.body;
+      const announcer = document.getElementById("live-announcer");
+      const introScreen = document.getElementById("intro-screen");
+      const enterButton = document.getElementById("enter-site");
+
+      const fontDecrease = document.getElementById("font-decrease");
+      const fontIncrease = document.getElementById("font-increase");
+      const contrastToggle = document.getElementById("contrast-toggle");
+      const themeToggle = document.getElementById("theme-toggle");
+      const ttsToggle = document.getElementById("tts-toggle");
+
+      const brandTitle = document.getElementById("brand-title");
+      const brandSubtitle = document.getElementById("brand-subtitle");
+      const hudMode = document.getElementById("hud-mode");
+
+      let currentFontSize = 18;
+      let isSpeaking = false;
+
+      function announce(msg) {
+        if (!announcer) return;
+        announcer.textContent = "";
+        setTimeout(function () { announcer.textContent = msg; }, 30);
+      }
+
+      /* 1. Botão ENTER da capa */
+      function enterSite() {
+        if (introScreen) introScreen.remove();
+        const main = document.getElementById("main-content");
+        if (main) main.focus();
+        announce("Bem-vindo ao Batcomputador Batman: Arkham Knight.");
+      }
+
+      if (enterButton) {
+        enterButton.focus();
+        enterButton.addEventListener("click", enterSite);
+      }
+
+      document.addEventListener("keydown", function (e) {
+        if (document.getElementById("intro-screen") && (e.key === "Enter" || e.key === "Escape")) {
+          e.preventDefault();
+          enterSite();
+        }
+      });
+
+      /* 2. Alternar Tema: Batman: Arkham Knight (Escuro) / Robin (Claro) */
+      if (themeToggle) {
+        themeToggle.addEventListener("click", function () {
+          const isRobin = body.classList.toggle("theme-robin");
+          body.classList.toggle("theme-batman", !isRobin);
+
+          themeToggle.textContent = isRobin ? "Modo Escuro (Batman)" : "Modo Claro (Robin)";
+          themeToggle.setAttribute("aria-pressed", String(isRobin));
+
+          if (brandTitle) brandTitle.textContent = isRobin ? "ROBIN // DUAL PLAY" : "ARKHAM KNIGHT";
+          if (brandSubtitle) brandSubtitle.textContent = isRobin ? "PROTOCOLO TIM DRAKE • HUD" : "WAYNETECH // BATCOMPUTADOR";
+          if (hudMode) hudMode.textContent = isRobin ? "MODO DUAL PLAY // ROBIN" : "VISÃO DE DETETIVE // GOTHAM CITY";
+
+          announce(isRobin ? "Modo claro com tema Robin ativado." : "Modo escuro com tema Batman Arkham Knight ativado.");
+        });
+      }
+
+      /* 3. Aumentar e Diminuir Fonte */
+      function changeFontSize(delta) {
+        currentFontSize = Math.max(14, Math.min(28, currentFontSize + delta));
+        document.documentElement.style.setProperty("--font-base", currentFontSize + "px");
+        announce("Tamanho do texto ajustado para " + currentFontSize + " pixels.");
+      }
+
+      if (fontIncrease) fontIncrease.addEventListener("click", function () { changeFontSize(2); });
+      if (fontDecrease) fontDecrease.addEventListener("click", function () { changeFontSize(-2); });
+
+      /* 4. Alto Contraste */
+      if (contrastToggle) {
+        contrastToggle.addEventListener("click", function () {
+          const active = body.classList.toggle("high-contrast");
+          contrastToggle.setAttribute("aria-pressed", String(active));
+          contrastToggle.textContent = active ? "Desativar Contraste" : "Alto Contraste";
+          announce(active ? "Alto contraste ativado." : "Alto contraste desativado.");
+        });
+      }
+
+      /* 5. Leitor de Voz (Ouvir Página / Aba Ativa) */
+      function stopSpeech() {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        isSpeaking = false;
+        if (ttsToggle) {
+          ttsToggle.textContent = "Ouvir Página";
+          ttsToggle.setAttribute("aria-pressed", "false");
+        }
+      }
+
+      if (ttsToggle) {
+        ttsToggle.addEventListener("click", function () {
+          if (isSpeaking) {
+            stopSpeech();
+            announce("Leitura interrompida.");
+            return;
+          }
+          if (!("speechSynthesis" in window)) {
+            announce("Navegador sem suporte a leitura por voz.");
+            return;
+          }
+          stopSpeech();
+          const activePanel = document.querySelector('[role="tabpanel"]:not([hidden])') || document.getElementById("main-content");
+          if (!activePanel) return;
+
+          const utterance = new SpeechSynthesisUtterance(activePanel.innerText);
+          utterance.lang = "pt-BR";
+          utterance.onend = stopSpeech;
+          utterance.onerror = stopSpeech;
+
+          isSpeaking = true;
+          ttsToggle.textContent = "Parar Leitura";
+          ttsToggle.setAttribute("aria-pressed", "true");
+          window.speechSynthesis.speak(utterance);
+        });
+      }
+
+      /* 6. Controle das 3 Abas */
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+      function activateTab(selectedTab, moveFocus) {
+        stopSpeech();
+        tabs.forEach(function (tab) {
+          const active = tab === selectedTab;
+          tab.setAttribute("aria-selected", String(active));
+          tab.tabIndex = active ? 0 : -1;
+          tab.classList.toggle("is-active", active);
+        });
+        panels.forEach(function (panel) {
+          panel.hidden = panel.id !== selectedTab.getAttribute("aria-controls");
+        });
+        if (moveFocus) selectedTab.focus();
+        announce("Aba " + selectedTab.textContent.trim() + " aberta.");
+      }
+
+      tabs.forEach(function (tab, idx) {
+        tab.addEventListener("click", function () { activateTab(tab, false); });
+        tab.addEventListener("keydown", function (e) {
+          let next = null;
+          if (e.key === "ArrowRight") next = (idx + 1) % tabs.length;
+          if (e.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
+          if (e.key === "Home") next = 0;
+          if (e.key === "End") next = tabs.length - 1;
+          if (next !== null) {
+            e.preventDefault();
+            activateTab(tabs[next], true);
+          }
+        });
+      });
+
+      /* 7. Simulador Interativo do Disco de Newton (Aba 02: Robótica) */
+      const newtonDisc = document.getElementById("newton-disc");
+      const newtonWhiteBlend = document.getElementById("newton-white-blend");
+      const newtonSpeedInput = document.getElementById("newton-speed");
+      const newtonSpeedValue = document.getElementById("newton-speed-value");
+      const newtonReadout = document.getElementById("newton-readout");
+      const newtonSpinFast = document.getElementById("newton-spin-fast");
+      const newtonSpinSlow = document.getElementById("newton-spin-slow");
+      const newtonStop = document.getElementById("newton-stop");
+
+      let discAngle = 0;
+      let discSpeed = 0;
+      let lastTime = null;
+
+      function updateNewtonUI(val) {
+        discSpeed = Math.max(0, Math.min(100, Number(val)));
+        if (newtonSpeedInput) newtonSpeedInput.value = String(discSpeed);
+        if (newtonSpeedValue) newtonSpeedValue.textContent = discSpeed + "%";
+
+        const rpm = Math.round(discSpeed * 18);
+        const whiteOpacity = discSpeed > 45 ? Math.min(0.88, ((discSpeed - 45) / 55) * 0.88) : 0;
+        if (newtonWhiteBlend) newtonWhiteBlend.style.opacity = whiteOpacity.toFixed(2);
+
+        if (newtonReadout) {
+          if (discSpeed === 0) {
+            newtonReadout.innerHTML = "Rotação: <strong>0 RPM</strong> (Parado — 7 cores visíveis)";
+          } else if (discSpeed < 60) {
+            newtonReadout.innerHTML = "Rotação: <strong>" + rpm + " RPM</strong> (Mistura parcial das cores)";
+          } else {
+            newtonReadout.innerHTML = "Rotação: <strong>" + rpm + " RPM</strong> (Alta rotação — fusão em luz branca!)";
+          }
+        }
+      }
+
+      function animateDisc(timestamp) {
+        if (lastTime === null) lastTime = timestamp;
+        const dt = (timestamp - lastTime) / 1000;
+        lastTime = timestamp;
+
+        if (discSpeed > 0 && newtonDisc) {
+          discAngle = (discAngle + discSpeed * 28 * dt) % 360;
+          newtonDisc.style.transform = "rotate(" + discAngle + "deg)";
+        }
+        requestAnimationFrame(animateDisc);
+      }
+
+      if (newtonDisc) requestAnimationFrame(animateDisc);
+      if (newtonSpeedInput) newtonSpeedInput.addEventListener("input", function (e) { updateNewtonUI(e.target.value); });
+      if (newtonSpinFast) newtonSpinFast.addEventListener("click", function () { updateNewtonUI(100); });
+      if (newtonSpinSlow) newtonSpinSlow.addEventListener("click", function () { updateNewtonUI(25); });
+      if (newtonStop) newtonStop.addEventListener("click", function () { updateNewtonUI(0); });
+    })();
+  </script>
+</body>
+</html>
