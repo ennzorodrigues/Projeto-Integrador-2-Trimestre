@@ -1,6 +1,6 @@
 /* =========================================================
-   BATCAVERNA DO CONHECIMENTO
-   Interações, temas escuro/claro, leitor de voz e acessibilidade
+   BATCAVERNA ARKHAM • CENTRAL DE ESTUDOS
+   Correção da entrada na capa, temas Arkham, abas e acessibilidade
    ========================================================= */
 
 "use strict";
@@ -25,7 +25,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const accessibilityTools = document.getElementById("accessibility-tools");
 
   const brandTitle = document.getElementById("brand-title");
-  const themeImages = document.querySelectorAll(".theme-image");
+  const brandSubtitle = document.getElementById("brand-subtitle");
+  const batmanSymbols = document.querySelectorAll(".symbol-batman");
+  const robinSymbols = document.querySelectorAll(".symbol-robin");
 
   let currentFontSize = 18;
   const minFontSize = 14;
@@ -46,83 +48,19 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =========================================================
-     1. Troca completa: Tema Escuro (Batman) / Tema Claro (Robin)
-     ========================================================= */
-  function setTheme(theme) {
-    const robinTheme = theme === "robin";
-
-    body.classList.toggle("theme-robin", robinTheme);
-    body.classList.toggle("theme-batman", !robinTheme);
-
-    themeImages.forEach((image) => {
-      const newSource = robinTheme
-        ? image.dataset.robinSrc
-        : image.dataset.batmanSrc;
-
-      if (newSource) {
-        image.src = newSource;
-      }
-    });
-
-    if (brandTitle) {
-      brandTitle.textContent = robinTheme ? "ESCONDERIJO DO ROBIN" : "BATCAVERNA";
-    }
-
-    if (themeToggle) {
-      themeToggle.textContent = robinTheme ? "Tema Escuro (Batman)" : "Tema Claro (Robin)";
-      themeToggle.setAttribute("aria-pressed", String(robinTheme));
-    }
-
-    if (coverSelectBatman && coverSelectRobin) {
-      coverSelectBatman.classList.toggle("is-selected", !robinTheme);
-      coverSelectBatman.setAttribute("aria-pressed", String(!robinTheme));
-
-      coverSelectRobin.classList.toggle("is-selected", robinTheme);
-      coverSelectRobin.setAttribute("aria-pressed", String(robinTheme));
-    }
-
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) {
-      metaTheme.setAttribute("content", robinTheme ? "#f5f7fa" : "#0d0f13");
-    }
-
-    announce(
-      robinTheme
-        ? "Modo claro com tema Robin ativado."
-        : "Modo escuro com tema Batman ativado."
-    );
-  }
-
-  if (coverSelectBatman) {
-    coverSelectBatman.addEventListener("click", () => setTheme("batman"));
-  }
-
-  if (coverSelectRobin) {
-    coverSelectRobin.addEventListener("click", () => setTheme("robin"));
-  }
-
-  if (themeToggle) {
-    themeToggle.addEventListener("click", () => {
-      setTheme(body.classList.contains("theme-robin") ? "batman" : "robin");
-    });
-  }
-
-  /* =========================================================
-     2. Capa Inicial: fecha com botão ou tecla Escape
+     1. Entrar no site (fecha a capa imediatamente sem travar)
      ========================================================= */
   function closeIntro() {
-    if (!intro || intro.hidden) return;
+    if (!intro) return;
+    intro.classList.add("is-hidden");
+    intro.setAttribute("hidden", "");
 
-    intro.classList.add("is-closing");
-    window.setTimeout(() => {
-      intro.hidden = true;
-      const main = document.getElementById("main-content");
-      if (main) {
-        main.setAttribute("tabindex", "-1");
-        main.focus();
-      }
-      announce("Você entrou na central de estudos.");
-    }, 450);
+    const main = document.getElementById("main-content");
+    if (main) {
+      main.setAttribute("tabindex", "-1");
+      main.focus();
+    }
+    announce("Você entrou na central de estudos.");
   }
 
   if (enterButton) {
@@ -134,6 +72,66 @@ document.addEventListener("DOMContentLoaded", () => {
       closeIntro();
     }
   });
+
+  /* =========================================================
+     2. Troca de Tema: Batman Arkham (Escuro) / Robin Arkham (Claro)
+     ========================================================= */
+  function setTheme(theme) {
+    const isRobin = theme === "robin";
+
+    body.classList.toggle("theme-robin", isRobin);
+    body.classList.toggle("theme-batman", !isRobin);
+
+    batmanSymbols.forEach((el) => {
+      el.hidden = isRobin;
+    });
+    robinSymbols.forEach((el) => {
+      el.hidden = !isRobin;
+    });
+
+    if (brandTitle) {
+      brandTitle.textContent = isRobin ? "CENTRAL ROBIN" : "BATCAVERNA";
+    }
+    if (brandSubtitle) {
+      brandSubtitle.textContent = isRobin ? "PROTOCOLO TIM DRAKE • ARKHAM" : "BATCOMPUTADOR • ARKHAM";
+    }
+
+    if (themeToggle) {
+      themeToggle.textContent = isRobin ? "Tema Escuro (Batman)" : "Tema Claro (Robin)";
+      themeToggle.setAttribute("aria-pressed", String(isRobin));
+    }
+
+    if (coverSelectBatman && coverSelectRobin) {
+      coverSelectBatman.classList.toggle("is-selected", !isRobin);
+      coverSelectBatman.setAttribute("aria-pressed", String(!isRobin));
+
+      coverSelectRobin.classList.toggle("is-selected", isRobin);
+      coverSelectRobin.setAttribute("aria-pressed", String(isRobin));
+    }
+
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute("content", isRobin ? "#f3f5f8" : "#0b0d10");
+    }
+
+    announce(
+      isRobin
+        ? "Modo claro com tema Robin Arkham ativado."
+        : "Modo escuro com tema Batman Arkham ativado."
+    );
+  }
+
+  if (coverSelectBatman) {
+    coverSelectBatman.addEventListener("click", () => setTheme("batman"));
+  }
+  if (coverSelectRobin) {
+    coverSelectRobin.addEventListener("click", () => setTheme("robin"));
+  }
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      setTheme(body.classList.contains("theme-robin") ? "batman" : "robin");
+    });
+  }
 
   /* =========================================================
      3. Aumentar e Diminuir Texto
@@ -168,7 +166,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =========================================================
-     5. Leitor de Voz Nativo (Acessibilidade para Cegos / Baixa Visão)
+     5. Leitor de Voz Nativo (Acessibilidade para Cegos)
      ========================================================= */
   function stopSpeech() {
     if ("speechSynthesis" in window) {
@@ -192,23 +190,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const mainContent = document.getElementById("main-content");
     if (!mainContent) return;
 
-    // Coleta apenas o texto visível da página (ignora abas ocultas)
-    const visibleText = mainContent.innerText;
-    const utterance = new SpeechSynthesisUtterance(visibleText);
+    const utterance = new SpeechSynthesisUtterance(mainContent.innerText);
     utterance.lang = "pt-BR";
     utterance.rate = 1.0;
 
-    utterance.onend = () => {
-      isSpeaking = false;
-      if (ttsToggle) {
-        ttsToggle.textContent = "Ouvir página";
-        ttsToggle.setAttribute("aria-pressed", "false");
-      }
-    };
-
-    utterance.onerror = () => {
-      stopSpeech();
-    };
+    utterance.onend = () => stopSpeech();
+    utterance.onerror = () => stopSpeech();
 
     isSpeaking = true;
     if (ttsToggle) {
@@ -330,7 +317,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =========================================================
-     8. Abas Acessíveis (Clique, Setas, Home e End)
+     8. As 3 Abas Acessíveis (Clique, Setas, Home e End)
      ========================================================= */
   const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
   const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
@@ -369,16 +356,6 @@ document.addEventListener("DOMContentLoaded", () => {
         event.preventDefault();
         activateTab(tabs[nextIndex], true);
       }
-    });
-  });
-
-  /* =========================================================
-     9. Fallback para imagens externas
-     ========================================================= */
-  document.querySelectorAll("img").forEach((image) => {
-    image.addEventListener("error", () => {
-      image.classList.add("image-unavailable");
-      announce("Uma imagem externa não carregou. O restante do site continua disponível.");
     });
   });
 });

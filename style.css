@@ -1,6 +1,6 @@
 /* =========================================================
-   BATCAVERNA DO CONHECIMENTO
-   Tema Escuro (Batman) & Tema Claro (Robin) + Acessibilidade
+   BATCAVERNA ARKHAM • CENTRAL DE ESTUDOS
+   Tema Escuro (Batman Arkham) & Tema Claro (Robin Arkham)
    ========================================================= */
 
 :root {
@@ -8,43 +8,47 @@
   --font-body: "Inter", Arial, sans-serif;
   --font-display: "Barlow Condensed", Impact, sans-serif;
 
-  /* Tema Escuro Padrão: Batman */
-  --page: #0d0f13;
-  --surface: #161920;
-  --surface-raised: #1f242e;
-  --surface-soft: #272d3a;
-  --header-bg: rgba(13, 15, 19, 0.95);
-  --footer-bg: #08090c;
-  --text: #f7f8fa;
-  --muted: #c9d1dc;
-  --accent: #ffd52a;
-  --accent-strong: #ffbf00;
-  --accent-contrast: #0d0f13;
-  --border: #5c4e18;
-  --focus: #62d8ff;
-  --shadow: rgba(0, 0, 0, 0.45);
-  --symbol-filter: drop-shadow(0 0 18px rgba(255, 213, 42, 0.35));
-  --radius: 14px;
+  /* Tema Escuro Padrão: Batman Arkham (Grafite blindado + Ciano Detetive + Amarelo Tático) */
+  --page: #0b0d10;
+  --surface: #13171f;
+  --surface-raised: #1a202c;
+  --surface-soft: #222938;
+  --header-bg: rgba(11, 13, 16, 0.95);
+  --footer-bg: #07090b;
+  --text: #f3f6fa;
+  --muted: #b8c4d4;
+  --accent: #38bdf8;          /* Azul holográfico Modo Detetive */
+  --accent-secondary: #facc15;/* Amarelo tático */
+  --accent-strong: #7dd3fc;
+  --accent-contrast: #07090b;
+  --border: #2c3a4f;
+  --focus: #facc15;
+  --shadow: rgba(0, 0, 0, 0.55);
+  --symbol-color: #e2e8f0;
+  --symbol-glow: drop-shadow(0 0 16px rgba(56, 189, 248, 0.45));
+  --radius: 12px;
   --content-width: 1180px;
 }
 
-/* Tema Claro: Robin (fundo claro, vermelho vibrante e detalhes em verde/escuro) */
+/* Tema Claro: Robin Arkham (Tim Drake - Base clara + Vermelho tático + Verde escuro + Ouro) */
 body.theme-robin {
-  --page: #f5f7fa;
+  --page: #f3f5f8;
   --surface: #ffffff;
   --surface-raised: #ffffff;
-  --surface-soft: #eef2f6;
+  --surface-soft: #e9edf3;
   --header-bg: rgba(255, 255, 255, 0.96);
-  --footer-bg: #e9edf3;
-  --text: #14181f;
-  --muted: #3c4654;
-  --accent: #c81d25;
-  --accent-strong: #a3141b;
+  --footer-bg: #e2e7ef;
+  --text: #111827;
+  --muted: #374151;
+  --accent: #b91c1c;          /* Vermelho uniforme Robin Arkham */
+  --accent-secondary: #15803d;/* Verde tático */
+  --accent-strong: #991b1b;
   --accent-contrast: #ffffff;
-  --border: #c81d25;
-  --focus: #005fcc;
-  --shadow: rgba(20, 24, 31, 0.1);
-  --symbol-filter: drop-shadow(0 4px 12px rgba(200, 29, 37, 0.25));
+  --border: #cbd5e1;
+  --focus: #15803d;
+  --shadow: rgba(17, 24, 39, 0.1);
+  --symbol-color: #b91c1c;
+  --symbol-glow: drop-shadow(0 4px 12px rgba(185, 28, 28, 0.25));
 }
 
 * {
@@ -62,34 +66,34 @@ body {
   min-width: 320px;
   color: var(--text);
   background:
-    radial-gradient(ellipse at 80% 0%, rgba(255, 213, 42, 0.08), transparent 36rem),
+    radial-gradient(ellipse at 80% 0%, rgba(56, 189, 248, 0.09), transparent 38rem),
     var(--page);
   font-family: var(--font-body);
   font-size: 1rem;
   line-height: 1.65;
-  transition: color 0.25s ease, background-color 0.25s ease;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
 body.theme-robin {
   background:
-    radial-gradient(ellipse at 80% 0%, rgba(200, 29, 37, 0.08), transparent 36rem),
+    radial-gradient(ellipse at 80% 0%, rgba(185, 28, 28, 0.08), transparent 38rem),
     var(--page);
 }
 
-/* Cursores temáticos em SVG */
+/* Cursores temáticos Arkham em SVG */
 body.theme-batman,
 body.theme-batman button,
 body.theme-batman a {
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 36 36'%3E%3Cpath fill='%23ffd52a' stroke='%23101010' stroke-width='1.5' d='M3 10 L10 13 L12 5 L18 11 L24 5 L26 13 L33 10 L30 23 L18 32 L6 23 Z'/%3E%3C/svg%3E") 16 16, auto;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='24' viewBox='0 0 120 60'%3E%3Cpath fill='%2338bdf8' stroke='%230b0d10' stroke-width='3' d='M60 8 L64 20 L70 10 L73 22 C86 20 102 12 118 4 C109 18 103 28 104 38 C93 32 83 33 77 40 C72 34 65 37 60 52 C55 37 48 34 43 40 C37 33 27 32 16 38 C17 28 11 18 2 4 C18 12 34 20 47 22 L50 10 L56 20 Z'/%3E%3C/svg%3E") 17 12, auto;
 }
 
 body.theme-robin,
 body.theme-robin button,
 body.theme-robin a {
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 36 36'%3E%3Cpath fill='%23c81d25' stroke='%23ffffff' stroke-width='1.5' d='M18 2 L32 9 L29 27 L18 34 L7 27 L4 9 Z'/%3E%3Ctext x='18' y='24' font-size='17' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'%3ER%3C/text%3E%3C/svg%3E") 16 16, auto;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 36 36'%3E%3Cpolygon points='18,2 33,9 30,27 18,34 6,27 3,9' fill='%23b91c1c' stroke='%23eab308' stroke-width='2'/%3E%3Ctext x='18' y='24' font-size='17' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'%3ER%3C/text%3E%3C/svg%3E") 15 15, auto;
 }
 
-img {
+img, svg {
   max-width: 100%;
   display: block;
 }
@@ -116,7 +120,8 @@ button {
   outline-offset: 3px;
 }
 
-[hidden] {
+[hidden],
+.is-hidden {
   display: none !important;
 }
 
@@ -150,7 +155,7 @@ button {
 }
 
 /* =========================================================
-   CAPA INICIAL (ABERTURA COM SELEÇÃO DE TEMA)
+   CAPA INICIAL (BATCOMPUTADOR ARKHAM)
    ========================================================= */
 .intro-screen {
   position: fixed;
@@ -159,50 +164,49 @@ button {
   display: grid;
   place-items: center;
   overflow-y: auto;
-  padding: 2rem 1rem;
+  padding: 1.5rem 1rem;
   background: var(--page);
   color: var(--text);
   text-align: center;
-  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .intro-backdrop {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(13, 15, 19, 0.88), rgba(13, 15, 19, 0.94)),
-    url("https://commons.wikimedia.org/wiki/Special:FilePath/Gotham_City_%28128878277%29.jpeg") center / cover;
+    radial-gradient(circle at center, rgba(56, 189, 248, 0.14), transparent 65%),
+    linear-gradient(180deg, rgba(11, 13, 16, 0.92), rgba(11, 13, 16, 0.97));
   pointer-events: none;
 }
 
 body.theme-robin .intro-backdrop {
   background:
-    linear-gradient(180deg, rgba(245, 247, 250, 0.9), rgba(245, 247, 250, 0.96)),
-    url("https://commons.wikimedia.org/wiki/Special:FilePath/Gotham_City_%28128878277%29.jpeg") center / cover;
+    radial-gradient(circle at center, rgba(185, 28, 28, 0.12), transparent 65%),
+    linear-gradient(180deg, rgba(243, 245, 248, 0.94), rgba(243, 245, 248, 0.98));
 }
 
 .intro-content {
   position: relative;
   width: min(760px, 100%);
   padding: clamp(1.5rem, 4vw, 3rem);
-  border: 2px solid var(--border);
+  border: 2px solid var(--accent);
   border-radius: var(--radius);
   background: var(--surface);
   box-shadow: 0 24px 60px var(--shadow);
 }
 
 .intro-symbol {
-  width: clamp(100px, 16vw, 160px);
-  height: 95px;
-  object-fit: contain;
+  width: clamp(130px, 22vw, 210px);
+  height: 92px;
   margin: 0 auto 1.2rem;
-  filter: var(--symbol-filter);
+  color: var(--symbol-color);
+  filter: var(--symbol-glow);
 }
 
 .intro-content h1 {
   max-width: 16ch;
   margin: 0.4rem auto 0.9rem;
-  font: 800 clamp(2.4rem, 6vw, 4.4rem)/0.98 var(--font-display);
+  font: 800 clamp(2.3rem, 5.5vw, 4.2rem)/0.98 var(--font-display);
   text-transform: uppercase;
   letter-spacing: 0.02em;
 }
@@ -224,30 +228,18 @@ body.theme-robin .intro-backdrop {
 .cover-theme-btn.is-selected {
   border-width: 2px;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent);
 }
 
 .intro-hint {
-  margin-top: 1.25rem;
+  margin-top: 1.2rem;
   margin-bottom: 0;
   color: var(--muted);
   font-size: 0.85rem;
 }
 
-.intro-screen.is-closing {
-  animation: introFade 0.45s ease forwards;
-  pointer-events: none;
-}
-
-@keyframes introFade {
-  to {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-
 /* =========================================================
-   CABEÇALHO E BARRA DE ACESSIBILIDADE
+   CABEÇALHO E FERRAMENTAS DE ACESSIBILIDADE
    ========================================================= */
 .site-header {
   position: sticky;
@@ -278,10 +270,10 @@ body.theme-robin .intro-backdrop {
 }
 
 .brand-symbol {
-  width: 56px;
-  height: 38px;
-  object-fit: contain;
-  filter: var(--symbol-filter);
+  width: 68px;
+  height: 36px;
+  color: var(--symbol-color);
+  filter: var(--symbol-glow);
 }
 
 .brand-copy {
@@ -437,7 +429,7 @@ body.theme-robin .intro-backdrop {
   content: "";
   position: absolute;
   inset: 50% 0 0;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
   pointer-events: none;
 }
 
@@ -458,7 +450,7 @@ body.theme-robin .intro-backdrop {
 }
 
 /* =========================================================
-   MATÉRIAS, ABAS E CONTEÚDO DE ESTUDO
+   AS 3 ABAS DE MATÉRIAS
    ========================================================= */
 .subjects-section,
 .accessibility-section {
@@ -560,16 +552,6 @@ body.theme-robin .intro-backdrop {
   margin-top: 0;
 }
 
-.placeholder-note {
-  margin-top: 1.2rem;
-  padding: 1rem 1.15rem;
-  border-left: 4px solid var(--accent);
-  border-radius: 6px;
-  background: var(--surface-soft);
-  color: var(--muted);
-}
-
-/* Blocos de estudo do Projeto Integrador */
 .study-grid {
   display: grid;
   gap: 1rem;
@@ -710,22 +692,6 @@ body.theme-robin .intro-backdrop {
   letter-spacing: 0.08em;
 }
 
-.image-credits {
-  font-size: 0.78rem;
-}
-
-img.image-unavailable {
-  min-height: 120px;
-  padding: 1rem;
-  border: 1px dashed var(--border);
-  background: var(--surface-soft);
-  color: var(--muted);
-  display: grid;
-  place-items: center;
-  text-align: center;
-  font-size: 0.9rem;
-}
-
 /* =========================================================
    MODO ALTO CONTRASTE (INDEPENDENTE DOS TEMAS)
    ========================================================= */
@@ -806,14 +772,5 @@ body.theme-robin.high-contrast {
   .libras-section {
     flex-direction: column;
     align-items: flex-start;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
   }
 }
