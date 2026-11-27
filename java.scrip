@@ -1,327 +1,256 @@
+/* =========================================================
+   BATCAVERNA DO CONHECIMENTO
+   Interações, abas e ferramentas de acessibilidade
+   ========================================================= */
 
-(() => {
-    "use strict";
+"use strict";
 
-    const corpo = document.body;
+document.addEventListener("DOMContentLoaded", () => {
+  const body = document.body;
+  const announcer = document.getElementById("live-announcer");
 
-    const status =
-        document.getElementById("aviso-status");
+  const intro = document.getElementById("intro-screen");
+  const enterButton = document.getElementById("enter-site");
 
-    const abertura =
-        document.getElementById("abertura");
+  const fontDecrease = document.getElementById("font-decrease");
+  const fontIncrease = document.getElementById("font-increase");
+  const contrastToggle = document.getElementById("contrast-toggle");
+  const themeToggle = document.getElementById("theme-toggle");
+  const soundToggle = document.getElementById("sound-toggle");
 
-    const botaoTema =
-        document.getElementById("alternar-tema");
+  const mobileMenuButton = document.getElementById("mobile-menu-button");
+  const accessibilityTools = document.getElementById("accessibility-tools");
 
-    const botaoSom =
-        document.getElementById("alternar-som");
+  const brandTitle = document.getElementById("brand-title");
+  const themeImages = document.querySelectorAll(".theme-image");
 
-    let tamanhoFonte = 18;
+  let currentFontSize = 18;
+  const minFontSize = 14;
+  const maxFontSize = 30;
 
-    let audioContexto = null;
-    let oscilador = null;
-    let ganho = null;
-    let somAtivo = false;
+  let audioContext = null;
+  let soundOscillators = [];
+  let soundActive = false;
 
-    // AVISOS PARA LEITORES DE TELA
-
-    function anunciar(mensagem) {
-        status.textContent = mensagem;
+  function announce(message) {
+    if (announcer) {
+      announcer.textContent = "";
+      window.setTimeout(() => {
+        announcer.textContent = message;
+      }, 30);
     }
+  }
 
-    // AUMENTAR E DIMINUIR TEXTO
+  /* Abertura: fecha com botão ou tecla Escape. */
+  function closeIntro() {
+    if (!intro || intro.hidden) return;
 
-    function mudarFonte(valor) {
+    intro.classList.add("is-closing");
+    window.setTimeout(() => {
+      intro.hidden = true;
+      document.getElementById("main-content").setAttribute("tabindex", "-1");
+      document.getElementById("main-content").focus();
+    }, 560);
+  }
 
-        tamanhoFonte += valor;
+  enterButton.addEventListener("click", closeIntro);
 
-        tamanhoFonte = Math.max(
-            14,
-            Math.min(32, tamanhoFonte)
-        );
-
-        document.documentElement.style.fontSize =
-            tamanhoFonte + "px";
-
-        anunciar(
-            `Tamanho do texto: ${tamanhoFonte} pixels.`
-        );
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && intro && !intro.hidden) {
+      closeIntro();
     }
+  });
 
-    document
-        .getElementById("aumentar-texto")
-        .addEventListener("click", () => mudarFonte(2));
-
-    document
-        .getElementById("diminuir-texto")
-        .addEventListener("click", () => mudarFonte(-2));
-
-
-    // TROCAR BATMAN E ROBIN
-
-    function alternarTema() {
-
-        const robinAtivo =
-            corpo.classList.toggle("tema-robin");
-
-        corpo.classList.toggle(
-            "tema-batman",
-            !robinAtivo
-        );
-
-        botaoTema.textContent =
-            robinAtivo ? "Tema Batman" : "Tema Robin";
-
-        botaoTema.setAttribute(
-            "aria-pressed",
-            String(robinAtivo)
-        );
-
-        document.getElementById("nome-site").textContent =
-            robinAtivo
-                ? "Esconderijo do Robin"
-                : "Batcaverna do Conhecimento";
-
-        document.querySelector(".emblema").textContent =
-            robinAtivo ? "🟥" : "🦇";
-
-        document.querySelector(".sinal").textContent =
-            robinAtivo ? "🟥" : "🦇";
-
-        document.querySelector(
-            'meta[name="theme-color"]'
-        )?.setAttribute(
-            "content",
-            robinAtivo ? "#24090d" : "#111111"
-        );
-
-        anunciar(
-            robinAtivo
-                ? "Tema Robin ativado."
-                : "Tema Batman ativado."
-        );
-    }
-
-    botaoTema.addEventListener(
-        "click",
-        alternarTema
+  /* Aumentar e diminuir a fonte sem alterar o zoom da página. */
+  function changeFontSize(amount) {
+    currentFontSize = Math.max(
+      minFontSize,
+      Math.min(maxFontSize, currentFontSize + amount)
     );
 
-
-    // VINHETA SONORA ORIGINAL
-
-    function iniciarSom() {
-
-        const AudioCtx =
-            window.AudioContext ||
-            window.webkitAudioContext;
-
-        if (!AudioCtx) {
-            anunciar("Áudio não disponível neste navegador.");
-            return;
-        }
-
-        audioContexto =
-            audioContexto || new AudioCtx();
-
-        if (audioContexto.state === "suspended") {
-            audioContexto.resume();
-        }
-
-        ganho = audioContexto.createGain();
-
-        ganho.gain.value = 0.035;
-
-        ganho.connect(audioContexto.destination);
-
-        oscilador = audioContexto.createOscillator();
-
-        oscilador.type = "triangle";
-
-        oscilador.frequency.setValueAtTime(
-            110,
-            audioContexto.currentTime
-        );
-
-        oscilador.frequency.exponentialRampToValueAtTime(
-            165,
-            audioContexto.currentTime + 1.1
-        );
-
-        oscilador.connect(ganho);
-
-        oscilador.start();
-
-        somAtivo = true;
-
-        botaoSom.textContent = "Desativar som";
-
-        botaoSom.setAttribute(
-            "aria-pressed",
-            "true"
-        );
-
-        anunciar("Som ativado.");
-    }
-
-    function pararSom() {
-
-        if (oscilador) {
-            try {
-                oscilador.stop();
-            } catch (erro) {}
-
-            oscilador.disconnect();
-            oscilador = null;
-        }
-
-        if (ganho) {
-            ganho.disconnect();
-            ganho = null;
-        }
-
-        somAtivo = false;
-
-        botaoSom.textContent = "Ativar som";
-
-        botaoSom.setAttribute(
-            "aria-pressed",
-            "false"
-        );
-
-        anunciar("Som desativado.");
-    }
-
-    botaoSom.addEventListener("click", () => {
-
-        if (somAtivo) {
-            pararSom();
-        } else {
-            iniciarSom();
-        }
-
-    });
-
-
-    // SISTEMA DE ABAS
-
-    const abas = Array.from(
-        document.querySelectorAll('[role="tab"]')
+    document.documentElement.style.setProperty(
+      "--font-base",
+      `${currentFontSize}px`
     );
 
-    const paineis = Array.from(
-        document.querySelectorAll('[role="tabpanel"]')
+    announce(`Tamanho base do texto: ${currentFontSize} pixels.`);
+  }
+
+  fontIncrease.addEventListener("click", () => changeFontSize(2));
+  fontDecrease.addEventListener("click", () => changeFontSize(-2));
+
+  /* Alto contraste pode ser ligado e desligado. */
+  contrastToggle.addEventListener("click", () => {
+    const enabled = body.classList.toggle("high-contrast");
+    contrastToggle.setAttribute("aria-pressed", String(enabled));
+    contrastToggle.textContent = enabled ? "Desativar alto contraste" : "Alto contraste";
+    announce(enabled ? "Alto contraste ativado." : "Alto contraste desativado.");
+  });
+
+  /* Troca completa da identidade Batman / Robin e das imagens. */
+  function setTheme(theme) {
+    const robinTheme = theme === "robin";
+
+    body.classList.toggle("theme-robin", robinTheme);
+    body.classList.toggle("theme-batman", !robinTheme);
+
+    themeImages.forEach((image) => {
+      const newSource = robinTheme
+        ? image.dataset.robinSrc
+        : image.dataset.batmanSrc;
+
+      if (newSource) {
+        image.src = newSource;
+      }
+    });
+
+    brandTitle.textContent = robinTheme ? "ESCONDERIJO DO ROBIN" : "BATCAVERNA";
+    themeToggle.textContent = robinTheme ? "Ativar tema Batman" : "Ativar tema Robin";
+    themeToggle.setAttribute("aria-pressed", String(robinTheme));
+
+    document.querySelector('meta[name="theme-color"]')
+      .setAttribute("content", robinTheme ? "#210b10" : "#101010");
+
+    announce(
+      robinTheme
+        ? "Tema Robin ativado. A paleta agora é vermelha e branca."
+        : "Tema Batman ativado. A paleta agora é preta e amarela."
     );
+  }
 
-    function ativarAba(aba, moverFoco = false) {
+  themeToggle.addEventListener("click", () => {
+    setTheme(body.classList.contains("theme-robin") ? "batman" : "robin");
+  });
 
-        abas.forEach(item => {
+  /* Vinheta curta original gerada pelo navegador.
+     Não reproduz a música oficial do Batman. */
+  function stopSound() {
+    soundOscillators.forEach((oscillator) => {
+      try { oscillator.stop(); } catch (error) {}
+      oscillator.disconnect();
+    });
+    soundOscillators = [];
+    soundActive = false;
+    soundToggle.textContent = "Ativar vinheta";
+    soundToggle.setAttribute("aria-pressed", "false");
+    announce("Vinheta sonora desativada.");
+  }
 
-            const selecionada = item === aba;
+  async function startSound() {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
 
-            item.setAttribute(
-                "aria-selected",
-                String(selecionada)
-            );
-
-            item.tabIndex = selecionada ? 0 : -1;
-
-            item.classList.toggle(
-                "ativa",
-                selecionada
-            );
-
-        });
-
-        paineis.forEach(painel => {
-
-            painel.hidden =
-                painel.id !== aba.getAttribute(
-                    "aria-controls"
-                );
-
-        });
-
-        if (moverFoco) {
-            aba.focus();
-        }
-
-        anunciar(
-            `Aba ${aba.textContent.trim()} aberta.`
-        );
+    if (!AudioContextClass) {
+      announce("Este navegador não oferece suporte ao áudio.");
+      return;
     }
 
-    abas.forEach((aba, indice) => {
+    audioContext = audioContext || new AudioContextClass();
 
-        aba.addEventListener("click", () => {
-            ativarAba(aba);
-        });
-
-        aba.addEventListener("keydown", evento => {
-
-            let proximo = null;
-
-            if (evento.key === "ArrowRight") {
-                proximo = (indice + 1) % abas.length;
-            }
-
-            if (evento.key === "ArrowLeft") {
-                proximo =
-                    (indice - 1 + abas.length) % abas.length;
-            }
-
-            if (evento.key === "Home") {
-                proximo = 0;
-            }
-
-            if (evento.key === "End") {
-                proximo = abas.length - 1;
-            }
-
-            if (proximo !== null) {
-
-                evento.preventDefault();
-
-                ativarAba(abas[proximo], true);
-            }
-
-        });
-
-    });
-
-
-    // ABERTURA DO SITE
-
-    function fecharAbertura() {
-
-        abertura.classList.add("saindo");
-
-        window.setTimeout(() => {
-
-            abertura.hidden = true;
-
-            document.getElementById("conteudo").focus();
-
-        }, 650);
+    if (audioContext.state === "suspended") {
+      await audioContext.resume();
     }
 
-    document
-        .getElementById("entrar")
-        .addEventListener("click", fecharAbertura);
+    const notes = [
+      { frequency: 110, start: 0, duration: .34 },
+      { frequency: 146.83, start: .38, duration: .34 },
+      { frequency: 164.81, start: .76, duration: .48 }
+    ];
 
-    // ESCAPE TAMBÉM FECHA A ABERTURA
+    notes.forEach((note) => {
+      const oscillator = audioContext.createOscillator();
+      const gainNode = audioContext.createGain();
 
-    document.addEventListener("keydown", evento => {
+      oscillator.type = "triangle";
+      oscillator.frequency.value = note.frequency;
 
-        if (
-            evento.key === "Escape" &&
-            !abertura.hidden
-        ) {
-            fecharAbertura();
-        }
+      gainNode.gain.setValueAtTime(0, audioContext.currentTime + note.start);
+      gainNode.gain.linearRampToValueAtTime(.07, audioContext.currentTime + note.start + .04);
+      gainNode.gain.exponentialRampToValueAtTime(
+        .001,
+        audioContext.currentTime + note.start + note.duration
+      );
 
+      oscillator.connect(gainNode);
+      gainNode.connect(audioContext.destination);
+
+      oscillator.start(audioContext.currentTime + note.start);
+      oscillator.stop(audioContext.currentTime + note.start + note.duration + .02);
+
+      soundOscillators.push(oscillator);
     });
 
-})();
+    soundActive = true;
+    soundToggle.textContent = "Desativar vinheta";
+    soundToggle.setAttribute("aria-pressed", "true");
+    announce("Vinheta sonora original reproduzida.");
 
+    window.setTimeout(() => {
+      soundOscillators = [];
+      soundActive = false;
+      soundToggle.textContent = "Ativar vinheta";
+      soundToggle.setAttribute("aria-pressed", "false");
+    }, 1400);
+  }
 
+  soundToggle.addEventListener("click", () => {
+    if (soundActive) {
+      stopSound();
+    } else {
+      startSound().catch(() => announce("Não foi possível iniciar o áudio."));
+    }
+  });
+
+  /* Menu de acessibilidade para telas estreitas. */
+  mobileMenuButton.addEventListener("click", () => {
+    const isOpen = accessibilityTools.classList.toggle("is-open");
+    mobileMenuButton.setAttribute("aria-expanded", String(isOpen));
+    announce(isOpen ? "Ferramentas de acessibilidade abertas." : "Ferramentas de acessibilidade fechadas.");
+  });
+
+  /* Abas acessíveis: clique, setas, Home e End. */
+  const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+  const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+  function activateTab(selectedTab, moveFocus = false) {
+    tabs.forEach((tab) => {
+      const selected = tab === selectedTab;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      tab.classList.toggle("is-active", selected);
+    });
+
+    panels.forEach((panel) => {
+      panel.hidden = panel.id !== selectedTab.getAttribute("aria-controls");
+    });
+
+    if (moveFocus) selectedTab.focus();
+
+    announce(`Aba ${selectedTab.textContent.trim()} aberta.`);
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => activateTab(tab));
+
+    tab.addEventListener("keydown", (event) => {
+      let nextIndex = null;
+
+      if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+      if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+      if (event.key === "Home") nextIndex = 0;
+      if (event.key === "End") nextIndex = tabs.length - 1;
+
+      if (nextIndex !== null) {
+        event.preventDefault();
+        activateTab(tabs[nextIndex], true);
+      }
+    });
+  });
+
+  /* Se a imagem externa falhar, preserva um fundo visual e o texto alternativo. */
+  document.querySelectorAll("img").forEach((image) => {
+    image.addEventListener("error", () => {
+      image.classList.add("image-unavailable");
+      announce("Uma imagem externa não carregou. O restante do site continua disponível.");
+    });
+  });
+});

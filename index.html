@@ -1,240 +1,232 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Batcaverna do Conhecimento</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Batcaverna do Conhecimento: um espaço de estudos acessível sobre Física e Tecnociência, Robótica e Programação.">
+  <meta name="theme-color" content="#101010">
+  <title>Batcaverna do Conhecimento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 
-<body class="tema-batman">
+<body class="theme-batman">
+  <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
 
-    <a class="pular-link" href="#conteudo">
-        Pular para o conteúdo principal
-    </a>
-
-    <!-- ABERTURA -->
-    <div class="abertura" id="abertura">
-        <div class="sinal" aria-hidden="true">🦇</div>
-
-        <p class="sobretitulo">GOTHAM • CENTRAL DE CONHECIMENTO</p>
-
-        <h1> A Batcaverna está chamando</h1>
-
-        <p>
-            Prepare-se para explorar ciência,
-            tecnologia e programação.
-        </p>
-
-        <button class="botao botao-destaque" id="entrar">
-            Entrar na Batcaverna
-        </button>
-
-        <p class="dica-abertura">
-            Dica: use a tecla Tab para navegar.
-        </p>
+  <div class="intro-screen" id="intro-screen" aria-labelledby="intro-title">
+    <div class="intro-backdrop" aria-hidden="true"></div>
+    <div class="intro-content">
+      <img
+        class="intro-symbol theme-image"
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/Batman_symbol.svg"
+        data-batman-src="https://commons.wikimedia.org/wiki/Special:FilePath/Batman_symbol.svg"
+        data-robin-src="https://commons.wikimedia.org/wiki/Special:FilePath/Robin_logo_%281990s%29.svg"
+        alt=""
+        aria-hidden="true">
+      <p class="eyebrow">GOTHAM CITY • CENTRAL DE ESTUDOS</p>
+      <h1 id="intro-title">A cidade precisa de conhecimento.</h1>
+      <p class="intro-description">Entre na Batcaverna e explore ciência, tecnologia e programação.</p>
+      <button class="button button-primary button-large" id="enter-site" type="button">
+        Entrar na central
+      </button>
+      <p class="intro-hint">A introdução pode ser pulada. Use Tab para navegar pelos controles.</p>
     </div>
+  </div>
 
-    <!-- CABEÇALHO -->
-    <header class="topo">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#inicio" aria-label="Batcaverna do Conhecimento — início">
+        <img
+          class="brand-symbol theme-image"
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Batman_symbol.svg"
+          data-batman-src="https://commons.wikimedia.org/wiki/Special:FilePath/Batman_symbol.svg"
+          data-robin-src="https://commons.wikimedia.org/wiki/Special:FilePath/Robin_logo_%281990s%29.svg"
+          alt="">
+        <span class="brand-copy">
+          <span class="eyebrow">CENTRAL DE ESTUDOS</span>
+          <span class="brand-title" id="brand-title">BATCAVERNA</span>
+        </span>
+      </a>
 
-        <div class="marca">
-            <div class="emblema" aria-hidden="true">🦇</div>
+      <button class="mobile-menu-button" id="mobile-menu-button" type="button"
+              aria-expanded="false" aria-controls="accessibility-tools">
+        Ferramentas de acessibilidade
+      </button>
 
-            <div>
-                <p class="sobretitulo">CENTRAL DE ESTUDOS</p>
-                <h1 id="nome-site">
-                    Batcaverna do Conhecimento
-                </h1>
-            </div>
+      <nav class="accessibility-tools" id="accessibility-tools" aria-label="Ferramentas de acessibilidade">
+        <div class="tool-group" aria-label="Tamanho do texto">
+          <button class="button button-small" id="font-decrease" type="button" aria-label="Diminuir tamanho do texto">A−</button>
+          <button class="button button-small" id="font-increase" type="button" aria-label="Aumentar tamanho do texto">A+</button>
         </div>
+        <button class="button button-small" id="contrast-toggle" type="button" aria-pressed="false">
+          Alto contraste
+        </button>
+        <button class="button button-small" id="theme-toggle" type="button" aria-pressed="false">
+          Ativar tema Robin
+        </button>
+        <button class="button button-small" id="sound-toggle" type="button" aria-pressed="false">
+          Ativar vinheta
+        </button>
+      </nav>
+    </div>
+  </header>
 
-        <!-- ACESSIBILIDADE -->
-        <nav class="acessibilidade"
-             aria-label="Ferramentas de acessibilidade">
+  <main id="main-content">
+    <section class="hero section-shell" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> ARQUIVOS DESBLOQUEADOS</p>
+        <h1 id="hero-title">Conhecimento é a sua maior ferramenta.</h1>
+        <p class="hero-lead">
+          Um espaço para aprender, experimentar e descobrir. Escolha uma das áreas
+          abaixo para acessar os materiais de estudo.
+        </p>
+        <a class="button button-primary" href="#materias">Explorar matérias</a>
+      </div>
+      <figure class="hero-image-wrap">
+        <img
+          class="hero-image"
+          src="https://commons.wikimedia.org/wiki/Special:FilePath/Gotham_City_%28128878277%29.jpeg"
+          alt="Vista noturna de uma cidade com prédios iluminados, usada como cenário inspirado em Gotham."
+          loading="eager">
+        <figcaption>Uma cidade. Muitas possibilidades.</figcaption>
+      </figure>
+    </section>
 
-            <button class="botao" id="diminuir-texto">
-                A− Diminuir texto
-            </button>
+    <section class="section-shell subjects-section" id="materias" aria-labelledby="subjects-title">
+      <div class="section-heading">
+        <p class="eyebrow">SELECIONE UM ARQUIVO</p>
+        <h2 id="subjects-title">Áreas de conhecimento</h2>
+        <p>As matérias abrem nesta mesma página. Você também pode alternar entre elas usando as setas do teclado.</p>
+      </div>
 
-            <button class="botao" id="aumentar-texto">
-                A+ Aumentar texto
-            </button>
+      <div class="tabs" role="tablist" aria-label="Matérias de estudo">
+        <button class="tab-button is-active" id="tab-physics" type="button" role="tab"
+                aria-selected="true" aria-controls="panel-physics" tabindex="0">
+          <span class="tab-index" aria-hidden="true">01</span>
+          Física e Tecnociência
+        </button>
+        <button class="tab-button" id="tab-robotics" type="button" role="tab"
+                aria-selected="false" aria-controls="panel-robotics" tabindex="-1">
+          <span class="tab-index" aria-hidden="true">02</span>
+          Robótica
+        </button>
+        <button class="tab-button" id="tab-programming" type="button" role="tab"
+                aria-selected="false" aria-controls="panel-programming" tabindex="-1">
+          <span class="tab-index" aria-hidden="true">03</span>
+          Programação
+        </button>
+      </div>
 
-            <button class="botao" id="alternar-tema"
-                    aria-pressed="false">
-                Tema Robin
-            </button>
+      <section class="tab-panel" id="panel-physics" role="tabpanel"
+               aria-labelledby="tab-physics" tabindex="0">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">ARQUIVO 01</p>
+            <h3>Física e Tecnociência</h3>
+          </div>
+          <span class="panel-status">Aguardando material</span>
+        </div>
+        <p>Esta área está preparada para receber seus textos, explicações, imagens e atividades de Física e Tecnociência.</p>
+        <p class="placeholder-note">Quando você enviar o conteúdo desta matéria, ele será organizado aqui.</p>
+      </section>
 
-            <button class="botao" id="alternar-som"
-                    aria-pressed="false">
-                Ativar som
-            </button>
+      <section class="tab-panel" id="panel-robotics" role="tabpanel"
+               aria-labelledby="tab-robotics" tabindex="0" hidden>
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">ARQUIVO 02</p>
+            <h3>Robótica</h3>
+          </div>
+          <span class="panel-status">Aguardando material</span>
+        </div>
+        <p>Esta área está preparada para receber conceitos, componentes, projetos e atividades de Robótica.</p>
+        <p class="placeholder-note">Quando você enviar o conteúdo desta matéria, ele será organizado aqui.</p>
+      </section>
 
-        </nav>
+      <section class="tab-panel" id="panel-programming" role="tabpanel"
+               aria-labelledby="tab-programming" tabindex="0" hidden>
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">ARQUIVO 03</p>
+            <h3>Programação</h3>
+          </div>
+          <span class="panel-status">Área reservada</span>
+        </div>
+        <p>Esta é a área destinada ao conteúdo de Programação que você já possui.</p>
+        <p class="placeholder-note">O conteúdo ainda não foi inserido. Envie suas anotações, exercícios ou imagens para preencher esta seção sem alterar as outras matérias.</p>
+      </section>
+    </section>
 
-    </header>
+    <section class="section-shell accessibility-section" aria-labelledby="accessibility-title">
+      <div class="section-heading">
+        <p class="eyebrow">INCLUSÃO FAZ PARTE DO PROJETO</p>
+        <h2 id="accessibility-title">Acesso para diferentes necessidades</h2>
+        <p>O conteúdo não depende apenas de cor, imagem ou som para transmitir informações.</p>
+      </div>
 
-    <!-- CONTEÚDO PRINCIPAL -->
-    <main id="conteudo" class="conteudo" tabindex="-1">
+      <div class="feature-grid">
+        <article class="feature-card">
+          <span class="feature-number" aria-hidden="true">01</span>
+          <h3>Leitores de tela</h3>
+          <p>HTML semântico, títulos organizados, textos alternativos e controles com nomes acessíveis ajudam na navegação por leitores de tela.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-number" aria-hidden="true">02</span>
+          <h3>Baixa visão</h3>
+          <p>Controles para ampliar e reduzir o texto, alto contraste, foco visível e layout adaptável.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-number" aria-hidden="true">03</span>
+          <h3>Pessoas surdas</h3>
+          <p>As informações importantes também aparecem por escrito. O site não exige áudio para entender os conteúdos.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-number" aria-hidden="true">04</span>
+          <h3>Comunicação acessível</h3>
+          <p>Botões e formulários podem ser usados sem fala. O projeto também oferece acesso ao recurso de tradução para Libras.</p>
+        </article>
+      </div>
+    </section>
 
-        <section class="boas-vindas">
+    <section class="section-shell libras-section" aria-labelledby="libras-title">
+      <div>
+        <p class="eyebrow">RECURSO OPCIONAL</p>
+        <h2 id="libras-title">Tradução para Libras</h2>
+        <p>O widget abaixo pode ajudar a traduzir textos da página para Língua Brasileira de Sinais. A tradução automática pode ter limitações e não substitui um intérprete humano.</p>
+      </div>
+      <div vw class="enabled">
+        <div vw-access-button class="active" aria-label="Abrir tradutor de Libras"></div>
+        <div vw-plugin-wrapper>
+          <div class="vw-plugin-top-wrapper"></div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-            <p class="sobretitulo">
-                ARQUIVOS SECRETOS • ACESSO LIBERADO
-            </p>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-title">BATCAVERNA DO CONHECIMENTO</p>
+      <p>Projeto educacional • Tecnologia, ciência e acessibilidade</p>
+      <p class="image-credits">
+        Imagens: Wikimedia Commons —
+        <a href="https://commons.wikimedia.org/wiki/File:Batman_symbol.svg" target="_blank" rel="noopener noreferrer">símbolo Batman</a>,
+        <a href="https://commons.wikimedia.org/wiki/File:Robin_logo_(1990s).svg" target="_blank" rel="noopener noreferrer">símbolo Robin</a> e
+        <a href="https://commons.wikimedia.org/wiki/File:Gotham_City_(128878277).jpeg" target="_blank" rel="noopener noreferrer">fotografia urbana</a>.
+      </p>
+      <p id="live-announcer" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
+    </div>
+  </footer>
 
-            <h2>Conhecimento é poder.</h2>
-
-            <p>
-                Escolha uma área para abrir seus arquivos
-                de estudo. Explore os conteúdos disponíveis
-                na nossa central de conhecimento.
-            </p>
-
-        </section>
-
-        <!-- ABAS -->
-        <nav class="abas" role="tablist"
-             aria-label="Matérias de estudo">
-
-            <button class="aba ativa"
-                    id="tab-fisica"
-                    role="tab"
-                    aria-selected="true"
-                    aria-controls="painel-fisica">
-                Física e Tecnociência
-            </button>
-
-            <button class="aba"
-                    id="tab-robotica"
-                    role="tab"
-                    aria-selected="false"
-                    aria-controls="painel-robotica"
-                    tabindex="-1">
-                Robótica
-            </button>
-
-            <button class="aba"
-                    id="tab-programacao"
-                    role="tab"
-                    aria-selected="false"
-                    aria-controls="painel-programacao"
-                    tabindex="-1">
-                Programação
-            </button>
-
-        </nav>
-
-        <!-- FÍSICA -->
-        <section class="painel"
-                 id="painel-fisica"
-                 role="tabpanel"
-                 aria-labelledby="tab-fisica"
-                 tabindex="0">
-
-            <h2>Física e Tecnociência</h2>
-
-            <p class="aviso">
-                Arquivo em construção.
-                Em breve teremos os conteúdos desta matéria!
-            </p>
-
-        </section>
-
-        <!-- ROBÓTICA -->
-        <section class="painel"
-                 id="painel-robotica"
-                 role="tabpanel"
-                 aria-labelledby="tab-robotica"
-                 tabindex="0"
-                 hidden>
-
-            <h2>Robótica</h2>
-
-            <p class="aviso">
-                Arquivo em construção.
-                Em breve teremos os conteúdos de Robótica!
-            </p>
-
-        </section>
-
-        <!-- PROGRAMAÇÃO -->
-        <section class="painel"
-                 id="painel-programacao"
-                 role="tabpanel"
-                 aria-labelledby="tab-programacao"
-                 tabindex="0"
-                 hidden>
-
-            <h2>Programação</h2>
-
-            <p>
-                Esta área está reservada para suas
-                informações de Programação.
-            </p>
-
-            <p class="aviso">
-                Ainda não há anotações inseridas.
-                Quando você enviar o material,
-                vamos preencher esta aba!
-            </p>
-
-        </section>
-
-        <!-- ACESSIBILIDADE -->
-        <section class="cartoes-acesso">
-
-            <h2>Recursos para todo mundo</h2>
-
-            <div class="grade-cartoes">
-
-                <article class="cartao">
-                    <h3>Leitor de tela</h3>
-                    <p>
-                        O site possui estrutura preparada
-                        para leitores de tela.
-                    </p>
-                </article>
-
-                <article class="cartao">
-                    <h3>Leitura confortável</h3>
-                    <p>
-                        Aumente ou diminua o tamanho
-                        dos textos.
-                    </p>
-                </article>
-
-                <article class="cartao">
-                    <h3>Acessibilidade</h3>
-                    <p>
-                        As informações importantes
-                        aparecem também em texto.
-                    </p>
-                </article>
-
-                <article class="cartao">
-                    <h3>Navegação</h3>
-                    <p>
-                        Utilize o teclado para navegar
-                        pelo site.
-                    </p>
-                </article>
-
-            </div>
-
-        </section>
-
-    </main>
-
-    <footer class="rodape">
-        <p>Projeto de estudos acessível</p>
-        <p>Batcaverna do Conhecimento</p>
-        <p id="aviso-status" role="status"
-           aria-live="polite"></p>
-    </footer>
-
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      if (window.VLibras) {
+        new window.VLibras.Widget("https://vlibras.gov.br/app");
+      }
+    });
+  </script>
 </body>
 </html>
