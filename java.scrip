@@ -1,273 +1,327 @@
 
-// =====================================
-// GOTHAM TECH - SISTEMA PRINCIPAL
-// =====================================
+(() => {
+    "use strict";
 
-// ELEMENTOS DAS ABAS
+    const corpo = document.body;
 
-const abas = document.querySelectorAll(".aba");
-const paineis = document.querySelectorAll(".conteudo-aba");
+    const status =
+        document.getElementById("aviso-status");
 
-const aviso = document.getElementById("anuncioAcessivel");
+    const abertura =
+        document.getElementById("abertura");
 
-// TROCA DE ABAS
+    const botaoTema =
+        document.getElementById("alternar-tema");
 
-function abrirAba(abaSelecionada) {
+    const botaoSom =
+        document.getElementById("alternar-som");
 
-    abas.forEach((aba) => {
+    let tamanhoFonte = 18;
 
-        const selecionada = aba === abaSelecionada;
+    let audioContexto = null;
+    let oscilador = null;
+    let ganho = null;
+    let somAtivo = false;
 
-        aba.classList.toggle("ativa", selecionada);
+    // AVISOS PARA LEITORES DE TELA
 
-        aba.setAttribute("aria-selected", selecionada);
+    function anunciar(mensagem) {
+        status.textContent = mensagem;
+    }
 
-        aba.tabIndex = selecionada ? 0 : -1;
+    // AUMENTAR E DIMINUIR TEXTO
 
-    });
+    function mudarFonte(valor) {
 
-    paineis.forEach((painel) => {
+        tamanhoFonte += valor;
 
-        painel.hidden =
-            painel.id !== abaSelecionada.getAttribute("aria-controls");
+        tamanhoFonte = Math.max(
+            14,
+            Math.min(32, tamanhoFonte)
+        );
 
-    });
+        document.documentElement.style.fontSize =
+            tamanhoFonte + "px";
 
-    const titulo = abaSelecionada.textContent.trim();
+        anunciar(
+            `Tamanho do texto: ${tamanhoFonte} pixels.`
+        );
+    }
 
-    avisar("Você está na aba " + titulo);
+    document
+        .getElementById("aumentar-texto")
+        .addEventListener("click", () => mudarFonte(2));
 
-    pararLeitura();
+    document
+        .getElementById("diminuir-texto")
+        .addEventListener("click", () => mudarFonte(-2));
 
-}
 
-abas.forEach((aba) => {
+    // TROCAR BATMAN E ROBIN
 
-    aba.addEventListener("click", () => {
-        abrirAba(aba);
-    });
+    function alternarTema() {
 
-});
+        const robinAtivo =
+            corpo.classList.toggle("tema-robin");
 
-// NAVEGAÇÃO POR TECLADO
+        corpo.classList.toggle(
+            "tema-batman",
+            !robinAtivo
+        );
 
-abas.forEach((aba, indice) => {
+        botaoTema.textContent =
+            robinAtivo ? "Tema Batman" : "Tema Robin";
 
-    aba.addEventListener("keydown", (evento) => {
+        botaoTema.setAttribute(
+            "aria-pressed",
+            String(robinAtivo)
+        );
 
-        let proximoIndice = indice;
+        document.getElementById("nome-site").textContent =
+            robinAtivo
+                ? "Esconderijo do Robin"
+                : "Batcaverna do Conhecimento";
 
-        if (evento.key === "ArrowRight") {
-            proximoIndice = (indice + 1) % abas.length;
-        }
+        document.querySelector(".emblema").textContent =
+            robinAtivo ? "🟥" : "🦇";
 
-        else if (evento.key === "ArrowLeft") {
-            proximoIndice = (indice - 1 + abas.length) % abas.length;
-        }
+        document.querySelector(".sinal").textContent =
+            robinAtivo ? "🟥" : "🦇";
 
-        else if (evento.key === "Home") {
-            proximoIndice = 0;
-        }
+        document.querySelector(
+            'meta[name="theme-color"]'
+        )?.setAttribute(
+            "content",
+            robinAtivo ? "#24090d" : "#111111"
+        );
 
-        else if (evento.key === "End") {
-            proximoIndice = abas.length - 1;
-        }
+        anunciar(
+            robinAtivo
+                ? "Tema Robin ativado."
+                : "Tema Batman ativado."
+        );
+    }
 
-        else {
-            return;
-        }
-
-        evento.preventDefault();
-
-        abas[proximoIndice].focus();
-
-        abrirAba(abas[proximoIndice]);
-
-    });
-
-});
-
-// =====================================
-// TAMANHO DA FONTE
-// =====================================
-
-let tamanhoFonte = 18;
-
-const tamanhoMinimo = 14;
-const tamanhoMaximo = 30;
-
-document.getElementById("aumentarFonte")
-    .addEventListener("click", () => {
-
-        if (tamanhoFonte < tamanhoMaximo) {
-
-            tamanhoFonte += 2;
-
-            document.body.style.fontSize =
-                tamanhoFonte + "px";
-
-            avisar("Fonte aumentada");
-
-        } else {
-
-            avisar("Tamanho máximo da fonte atingido");
-
-        }
-
-    });
-
-document.getElementById("diminuirFonte")
-    .addEventListener("click", () => {
-
-        if (tamanhoFonte > tamanhoMinimo) {
-
-            tamanhoFonte -= 2;
-
-            document.body.style.fontSize =
-                tamanhoFonte + "px";
-
-            avisar("Fonte diminuída");
-
-        } else {
-
-            avisar("Tamanho mínimo da fonte atingido");
-
-        }
-
-    });
-
-// =====================================
-// SISTEMA DE TEMAS
-// =====================================
-
-const corpo = document.body;
-
-function alterarTema(tema) {
-
-    corpo.classList.remove(
-        "tema-claro",
-        "tema-contraste"
+    botaoTema.addEventListener(
+        "click",
+        alternarTema
     );
 
-    if (tema === "claro") {
-        corpo.classList.add("tema-claro");
-    }
 
-    if (tema === "contraste") {
-        corpo.classList.add("tema-contraste");
-    }
+    // VINHETA SONORA ORIGINAL
 
-    avisar("Tema alterado para " + tema);
+    function iniciarSom() {
 
-}
+        const AudioCtx =
+            window.AudioContext ||
+            window.webkitAudioContext;
 
-document.getElementById("temaEscuro")
-    .addEventListener("click", () => {
-
-        alterarTema("escuro");
-
-    });
-
-document.getElementById("temaClaro")
-    .addEventListener("click", () => {
-
-        alterarTema("claro");
-
-    });
-
-document.getElementById("temaContraste")
-    .addEventListener("click", () => {
-
-        alterarTema("contraste");
-
-    });
-
-// =====================================
-// LEITURA AUTOMÁTICA POR VOZ
-// =====================================
-
-function pararLeitura() {
-
-    if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-    }
-
-}
-
-document.getElementById("lerPagina")
-    .addEventListener("click", () => {
-
-        if (!("speechSynthesis" in window)) {
-
-            avisar("Leitura por voz não disponível neste navegador");
-
+        if (!AudioCtx) {
+            anunciar("Áudio não disponível neste navegador.");
             return;
-
         }
 
-        pararLeitura();
+        audioContexto =
+            audioContexto || new AudioCtx();
 
-        const painelAtivo =
-            document.querySelector(".conteudo-aba:not([hidden])");
+        if (audioContexto.state === "suspended") {
+            audioContexto.resume();
+        }
 
-        const texto =
-            painelAtivo.innerText;
+        ganho = audioContexto.createGain();
 
-        const leitura =
-            new SpeechSynthesisUtterance(texto);
+        ganho.gain.value = 0.035;
 
-        leitura.lang = "pt-BR";
+        ganho.connect(audioContexto.destination);
 
-        leitura.rate = 0.9;
+        oscilador = audioContexto.createOscillator();
 
-        leitura.pitch = 1;
+        oscilador.type = "triangle";
 
-        leitura.onstart = () => {
-            avisar("Leitura iniciada");
-        };
+        oscilador.frequency.setValueAtTime(
+            110,
+            audioContexto.currentTime
+        );
 
-        leitura.onend = () => {
-            avisar("Leitura finalizada");
-        };
+        oscilador.frequency.exponentialRampToValueAtTime(
+            165,
+            audioContexto.currentTime + 1.1
+        );
 
-        leitura.onerror = () => {
-            avisar("Não foi possível realizar a leitura");
-        };
+        oscilador.connect(ganho);
 
-        window.speechSynthesis.speak(leitura);
+        oscilador.start();
+
+        somAtivo = true;
+
+        botaoSom.textContent = "Desativar som";
+
+        botaoSom.setAttribute(
+            "aria-pressed",
+            "true"
+        );
+
+        anunciar("Som ativado.");
+    }
+
+    function pararSom() {
+
+        if (oscilador) {
+            try {
+                oscilador.stop();
+            } catch (erro) {}
+
+            oscilador.disconnect();
+            oscilador = null;
+        }
+
+        if (ganho) {
+            ganho.disconnect();
+            ganho = null;
+        }
+
+        somAtivo = false;
+
+        botaoSom.textContent = "Ativar som";
+
+        botaoSom.setAttribute(
+            "aria-pressed",
+            "false"
+        );
+
+        anunciar("Som desativado.");
+    }
+
+    botaoSom.addEventListener("click", () => {
+
+        if (somAtivo) {
+            pararSom();
+        } else {
+            iniciarSom();
+        }
 
     });
 
-// BOTÃO PARA PARAR A LEITURA
 
-document.getElementById("pararLeitura")
-    .addEventListener("click", () => {
+    // SISTEMA DE ABAS
 
-        pararLeitura();
+    const abas = Array.from(
+        document.querySelectorAll('[role="tab"]')
+    );
 
-        avisar("Leitura interrompida");
+    const paineis = Array.from(
+        document.querySelectorAll('[role="tabpanel"]')
+    );
+
+    function ativarAba(aba, moverFoco = false) {
+
+        abas.forEach(item => {
+
+            const selecionada = item === aba;
+
+            item.setAttribute(
+                "aria-selected",
+                String(selecionada)
+            );
+
+            item.tabIndex = selecionada ? 0 : -1;
+
+            item.classList.toggle(
+                "ativa",
+                selecionada
+            );
+
+        });
+
+        paineis.forEach(painel => {
+
+            painel.hidden =
+                painel.id !== aba.getAttribute(
+                    "aria-controls"
+                );
+
+        });
+
+        if (moverFoco) {
+            aba.focus();
+        }
+
+        anunciar(
+            `Aba ${aba.textContent.trim()} aberta.`
+        );
+    }
+
+    abas.forEach((aba, indice) => {
+
+        aba.addEventListener("click", () => {
+            ativarAba(aba);
+        });
+
+        aba.addEventListener("keydown", evento => {
+
+            let proximo = null;
+
+            if (evento.key === "ArrowRight") {
+                proximo = (indice + 1) % abas.length;
+            }
+
+            if (evento.key === "ArrowLeft") {
+                proximo =
+                    (indice - 1 + abas.length) % abas.length;
+            }
+
+            if (evento.key === "Home") {
+                proximo = 0;
+            }
+
+            if (evento.key === "End") {
+                proximo = abas.length - 1;
+            }
+
+            if (proximo !== null) {
+
+                evento.preventDefault();
+
+                ativarAba(abas[proximo], true);
+            }
+
+        });
 
     });
 
-// =====================================
-// AVISOS PARA LEITORES DE TELA
-// =====================================
 
-function avisar(mensagem) {
+    // ABERTURA DO SITE
 
-    aviso.textContent = "";
+    function fecharAbertura() {
 
-    setTimeout(() => {
+        abertura.classList.add("saindo");
 
-        aviso.textContent = mensagem;
+        window.setTimeout(() => {
 
-    }, 50);
+            abertura.hidden = true;
 
-}
+            document.getElementById("conteudo").focus();
 
-// =====================================
-// INICIALIZAÇÃO
-// =====================================
+        }, 650);
+    }
 
-avisar("Bem-vindo ao Gotham Tech");
+    document
+        .getElementById("entrar")
+        .addEventListener("click", fecharAbertura);
+
+    // ESCAPE TAMBÉM FECHA A ABERTURA
+
+    document.addEventListener("keydown", evento => {
+
+        if (
+            evento.key === "Escape" &&
+            !abertura.hidden
+        ) {
+            fecharAbertura();
+        }
+
+    });
+
+})();
+
 

@@ -4,342 +4,237 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description" content="Gotham Tech - Portal educacional de Física, Tecnociência, Robótica e Programação.">
-
-    <title>GOTHAM TECH | Conhecimento nas Sombras</title>
-
+    <title>Batcaverna do Conhecimento</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 
-<body>
+<body class="tema-batman">
 
-    <a href="#conteudo" class="pular-conteudo">
+    <a class="pular-link" href="#conteudo">
         Pular para o conteúdo principal
     </a>
 
-    <header class="cabecalho">
+    <!-- ABERTURA -->
+    <div class="abertura" id="abertura">
+        <div class="sinal" aria-hidden="true">🦇</div>
 
-        <div class="logo">
-            <span class="simbolo">G</span>
+        <p class="sobretitulo">GOTHAM • CENTRAL DE CONHECIMENTO</p>
+
+        <h1> A Batcaverna está chamando</h1>
+
+        <p>
+            Prepare-se para explorar ciência,
+            tecnologia e programação.
+        </p>
+
+        <button class="botao botao-destaque" id="entrar">
+            Entrar na Batcaverna
+        </button>
+
+        <p class="dica-abertura">
+            Dica: use a tecla Tab para navegar.
+        </p>
+    </div>
+
+    <!-- CABEÇALHO -->
+    <header class="topo">
+
+        <div class="marca">
+            <div class="emblema" aria-hidden="true">🦇</div>
+
             <div>
-                <h1>GOTHAM TECH</h1>
-                <p>CONHECIMENTO NAS SOMBRAS</p>
+                <p class="sobretitulo">CENTRAL DE ESTUDOS</p>
+                <h1 id="nome-site">
+                    Batcaverna do Conhecimento
+                </h1>
             </div>
         </div>
 
-        <p class="frase">
-            "A tecnologia é a nossa melhor ferramenta."
-        </p>
+        <!-- ACESSIBILIDADE -->
+        <nav class="acessibilidade"
+             aria-label="Ferramentas de acessibilidade">
+
+            <button class="botao" id="diminuir-texto">
+                A− Diminuir texto
+            </button>
+
+            <button class="botao" id="aumentar-texto">
+                A+ Aumentar texto
+            </button>
+
+            <button class="botao" id="alternar-tema"
+                    aria-pressed="false">
+                Tema Robin
+            </button>
+
+            <button class="botao" id="alternar-som"
+                    aria-pressed="false">
+                Ativar som
+            </button>
+
+        </nav>
 
     </header>
 
-    <!-- FERRAMENTAS DE ACESSIBILIDADE -->
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main id="conteudo" class="conteudo" tabindex="-1">
 
-    <section class="acessibilidade" aria-label="Ferramentas de acessibilidade">
+        <section class="boas-vindas">
 
-        <span class="titulo-acessibilidade">
-            ACESSIBILIDADE
-        </span>
-
-        <button id="diminuirFonte" aria-label="Diminuir tamanho da fonte">
-            A-
-        </button>
-
-        <button id="aumentarFonte" aria-label="Aumentar tamanho da fonte">
-            A+
-        </button>
-
-        <button id="temaEscuro">
-            Escuro
-        </button>
-
-        <button id="temaClaro">
-            Claro
-        </button>
-
-        <button id="temaContraste">
-            Alto contraste
-        </button>
-
-        <button id="lerPagina">
-            🔊 Ler conteúdo
-        </button>
-
-        <button id="pararLeitura">
-            Parar leitura
-        </button>
-
-    </section>
-
-    <nav class="menu" aria-label="Menu principal" role="tablist">
-
-        <button
-            class="aba ativa"
-            id="tab-fisica"
-            role="tab"
-            aria-selected="true"
-            aria-controls="fisica"
-            tabindex="0">
-            Física e Tecnociência
-        </button>
-
-        <button
-            class="aba"
-            id="tab-robotica"
-            role="tab"
-            aria-selected="false"
-            aria-controls="robotica"
-            tabindex="-1">
-            Robótica
-        </button>
-
-        <button
-            class="aba"
-            id="tab-programacao"
-            role="tab"
-            aria-selected="false"
-            aria-controls="programacao"
-            tabindex="-1">
-            Programação
-        </button>
-
-    </nav>
-
-    <main id="conteudo">
-
-        <!-- CAPA -->
-
-        <section class="destaque">
-
-            <p class="identificacao">
-                ARQUIVO CLASSIFICADO // GOTHAM CITY
+            <p class="sobretitulo">
+                ARQUIVOS SECRETOS • ACESSO LIBERADO
             </p>
 
-            <h2>
-                O CONHECIMENTO<br>
-                É PODER.
-            </h2>
+            <h2>Conhecimento é poder.</h2>
 
             <p>
-                Explore o universo da ciência e da tecnologia.
-                Descubra, investigue e transforme o futuro.
+                Escolha uma área para abrir seus arquivos
+                de estudo. Explore os conteúdos disponíveis
+                na nossa central de conhecimento.
             </p>
 
         </section>
 
-        <!-- ABA FISICA -->
+        <!-- ABAS -->
+        <nav class="abas" role="tablist"
+             aria-label="Matérias de estudo">
 
-        <section
-            id="fisica"
-            class="conteudo-aba"
-            role="tabpanel"
-            aria-labelledby="tab-fisica">
+            <button class="aba ativa"
+                    id="tab-fisica"
+                    role="tab"
+                    aria-selected="true"
+                    aria-controls="painel-fisica">
+                Física e Tecnociência
+            </button>
 
-            <h2>01 // FÍSICA E TECNOCIÊNCIA</h2>
+            <button class="aba"
+                    id="tab-robotica"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="painel-robotica"
+                    tabindex="-1">
+                Robótica
+            </button>
 
-            <p class="descricao">
-                A ciência explica o funcionamento do universo.
-                Explore os conceitos que transformam nossa realidade.
+            <button class="aba"
+                    id="tab-programacao"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="painel-programacao"
+                    tabindex="-1">
+                Programação
+            </button>
+
+        </nav>
+
+        <!-- FÍSICA -->
+        <section class="painel"
+                 id="painel-fisica"
+                 role="tabpanel"
+                 aria-labelledby="tab-fisica"
+                 tabindex="0">
+
+            <h2>Física e Tecnociência</h2>
+
+            <p class="aviso">
+                Arquivo em construção.
+                Em breve teremos os conteúdos desta matéria!
             </p>
-
-            <article class="cartao">
-
-                <h3>Física no cotidiano</h3>
-
-                <p>
-                    A Física estuda a matéria, a energia, o movimento
-                    e as forças presentes no universo.
-                </p>
-
-                <p>
-                    Ela está presente nos veículos, na eletricidade,
-                    nos aparelhos eletrônicos e em diversas tecnologias.
-                </p>
-
-            </article>
-
-            <article class="cartao">
-
-                <h3>Tecnociência</h3>
-
-                <p>
-                    A tecnociência representa a integração entre
-                    conhecimento científico e desenvolvimento tecnológico.
-                </p>
-
-                <p>
-                    Seus avanços contribuem para a medicina,
-                    comunicação, transporte e exploração espacial.
-                </p>
-
-            </article>
-
-            <article class="cartao">
-
-                <h3>Energia e inovação</h3>
-
-                <p>
-                    A energia pode ser transformada de diferentes
-                    maneiras, possibilitando o funcionamento de
-                    máquinas e equipamentos tecnológicos.
-                </p>
-
-            </article>
 
         </section>
 
-        <!-- ABA ROBOTICA -->
+        <!-- ROBÓTICA -->
+        <section class="painel"
+                 id="painel-robotica"
+                 role="tabpanel"
+                 aria-labelledby="tab-robotica"
+                 tabindex="0"
+                 hidden>
 
-        <section
-            id="robotica"
-            class="conteudo-aba"
-            role="tabpanel"
-            aria-labelledby="tab-robotica"
-            hidden>
+            <h2>Robótica</h2>
 
-            <h2>02 // ROBÓTICA</h2>
-
-            <p class="descricao">
-                Máquinas inteligentes, automação e o futuro da humanidade.
+            <p class="aviso">
+                Arquivo em construção.
+                Em breve teremos os conteúdos de Robótica!
             </p>
-
-            <article class="cartao">
-
-                <h3>O que é robótica?</h3>
-
-                <p>
-                    Robótica é a área da tecnologia responsável
-                    pelo desenvolvimento, construção e programação
-                    de robôs.
-                </p>
-
-            </article>
-
-            <article class="cartao">
-
-                <h3>Como funciona um robô?</h3>
-
-                <p>
-                    Um robô pode utilizar sensores para perceber
-                    o ambiente, controladores para processar informações
-                    e motores para executar movimentos.
-                </p>
-
-            </article>
-
-            <article class="cartao">
-
-                <h3>Aplicações da robótica</h3>
-
-                <p>
-                    Robôs são utilizados em indústrias, hospitais,
-                    pesquisas científicas, exploração espacial
-                    e atividades domésticas.
-                </p>
-
-            </article>
 
         </section>
 
-        <!-- ABA PROGRAMACAO -->
+        <!-- PROGRAMAÇÃO -->
+        <section class="painel"
+                 id="painel-programacao"
+                 role="tabpanel"
+                 aria-labelledby="tab-programacao"
+                 tabindex="0"
+                 hidden>
 
-        <section
-            id="programacao"
-            class="conteudo-aba"
-            role="tabpanel"
-            aria-labelledby="tab-programacao"
-            hidden>
+            <h2>Programação</h2>
 
-            <h2>03 // PROGRAMAÇÃO</h2>
-
-            <p class="descricao">
-                A linguagem por trás das tecnologias que transformam o mundo.
+            <p>
+                Esta área está reservada para suas
+                informações de Programação.
             </p>
 
-            <article class="cartao">
+            <p class="aviso">
+                Ainda não há anotações inseridas.
+                Quando você enviar o material,
+                vamos preencher esta aba!
+            </p>
 
-                <h3>O que é programação?</h3>
+        </section>
 
-                <p>
-                    Programação é o processo de criação de instruções
-                    que permitem aos computadores executar tarefas.
-                </p>
+        <!-- ACESSIBILIDADE -->
+        <section class="cartoes-acesso">
 
-                <p>
-                    Por meio de linguagens como HTML, CSS, JavaScript
-                    e Python, podemos desenvolver sites, aplicativos,
-                    jogos e sistemas.
-                </p>
+            <h2>Recursos para todo mundo</h2>
 
-            </article>
+            <div class="grade-cartoes">
 
-            <article class="cartao">
+                <article class="cartao">
+                    <h3>Leitor de tela</h3>
+                    <p>
+                        O site possui estrutura preparada
+                        para leitores de tela.
+                    </p>
+                </article>
 
-                <h3>HTML</h3>
+                <article class="cartao">
+                    <h3>Leitura confortável</h3>
+                    <p>
+                        Aumente ou diminua o tamanho
+                        dos textos.
+                    </p>
+                </article>
 
-                <p>
-                    HTML é utilizado para estruturar o conteúdo
-                    de páginas da internet.
-                </p>
+                <article class="cartao">
+                    <h3>Acessibilidade</h3>
+                    <p>
+                        As informações importantes
+                        aparecem também em texto.
+                    </p>
+                </article>
 
-                <pre><code>&lt;h1&gt;Olá, Gotham!&lt;/h1&gt;</code></pre>
+                <article class="cartao">
+                    <h3>Navegação</h3>
+                    <p>
+                        Utilize o teclado para navegar
+                        pelo site.
+                    </p>
+                </article>
 
-            </article>
-
-            <article class="cartao">
-
-                <h3>CSS</h3>
-
-                <p>
-                    CSS define a aparência visual de uma página,
-                    incluindo cores, fontes, espaçamentos e layouts.
-                </p>
-
-                <pre><code>body {
-    background: #111;
-    color: white;
-}</code></pre>
-
-            </article>
-
-            <article class="cartao">
-
-                <h3>JavaScript</h3>
-
-                <p>
-                    JavaScript adiciona interatividade aos sites,
-                    permitindo criar botões, animações e sistemas dinâmicos.
-                </p>
-
-                <pre><code>console.log("Bem-vindo a Gotham!");</code></pre>
-
-            </article>
+            </div>
 
         </section>
 
     </main>
 
-    <div
-        id="anuncioAcessivel"
-        class="aviso-acessivel"
-        role="status"
-        aria-live="polite">
-    </div>
-
-    <footer>
-
-        <p>GOTHAM TECH // CENTRAL DE CONHECIMENTO</p>
-
-        <p>
-            Projeto educacional inspirado na estética de The Batman.
-        </p>
-
-        <p>© 2026 - Todos os direitos reservados ao projeto.</p>
-
+    <footer class="rodape">
+        <p>Projeto de estudos acessível</p>
+        <p>Batcaverna do Conhecimento</p>
+        <p id="aviso-status" role="status"
+           aria-live="polite"></p>
     </footer>
-
-    <script src="javascript.js"></script>
 
 </body>
 </html>
