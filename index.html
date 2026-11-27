@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Gotham Tech - Portal educacional de Física, Tecnociência, Robótica e Programação.">
+
+    <title>GOTHAM TECH | Conhecimento nas Sombras</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <a href="#conteudo" class="pular-conteudo">
+        Pular para o conteúdo principal
+    </a>
+
+    <header class="cabecalho">
+
+        <div class="logo">
+            <span class="simbolo">G</span>
+            <div>
+                <h1>GOTHAM TECH</h1>
+                <p>CONHECIMENTO NAS SOMBRAS</p>
+            </div>
+        </div>
+
+        <p class="frase">
+            "A tecnologia é a nossa melhor ferramenta."
+        </p>
+
+    </header>
+
+    <!-- FERRAMENTAS DE ACESSIBILIDADE -->
+
+    <section class="acessibilidade" aria-label="Ferramentas de acessibilidade">
+
+        <span class="titulo-acessibilidade">
+            ACESSIBILIDADE
+        </span>
+
+        <button id="diminuirFonte" aria-label="Diminuir tamanho da fonte">
+            A-
+        </button>
+
+        <button id="aumentarFonte" aria-label="Aumentar tamanho da fonte">
+            A+
+        </button>
+
+        <button id="temaEscuro">
+            Escuro
+        </button>
+
+        <button id="temaClaro">
+            Claro
+        </button>
+
+        <button id="temaContraste">
+            Alto contraste
+        </button>
+
+        <button id="lerPagina">
+            🔊 Ler conteúdo
+        </button>
+
+        <button id="pararLeitura">
+            Parar leitura
+        </button>
+
+    </section>
+
+    <nav class="menu" aria-label="Menu principal" role="tablist">
+
+        <button
+            class="aba ativa"
+            id="tab-fisica"
+            role="tab"
+            aria-selected="true"
+            aria-controls="fisica"
+            tabindex="0">
+            Física e Tecnociência
+        </button>
+
+        <button
+            class="aba"
+            id="tab-robotica"
+            role="tab"
+            aria-selected="false"
+            aria-controls="robotica"
+            tabindex="-1">
+            Robótica
+        </button>
+
+        <button
+            class="aba"
+            id="tab-programacao"
+            role="tab"
+            aria-selected="false"
+            aria-controls="programacao"
+            tabindex="-1">
+            Programação
+        </button>
+
+    </nav>
+
+    <main id="conteudo">
+
+        <!-- CAPA -->
+
+        <section class="destaque">
+
+            <p class="identificacao">
+                ARQUIVO CLASSIFICADO // GOTHAM CITY
+            </p>
+
+            <h2>
+                O CONHECIMENTO<br>
+                É PODER.
+            </h2>
+
+            <p>
+                Explore o universo da ciência e da tecnologia.
+                Descubra, investigue e transforme o futuro.
+            </p>
+
+        </section>
+
+        <!-- ABA FISICA -->
+
+        <section
+            id="fisica"
+            class="conteudo-aba"
+            role="tabpanel"
+            aria-labelledby="tab-fisica">
+
+            <h2>01 // FÍSICA E TECNOCIÊNCIA</h2>
+
+            <p class="descricao">
+                A ciência explica o funcionamento do universo.
+                Explore os conceitos que transformam nossa realidade.
+            </p>
+
+            <article class="cartao">
+
+                <h3>Física no cotidiano</h3>
+
+                <p>
+                    A Física estuda a matéria, a energia, o movimento
+                    e as forças presentes no universo.
+                </p>
+
+                <p>
+                    Ela está presente nos veículos, na eletricidade,
+                    nos aparelhos eletrônicos e em diversas tecnologias.
+                </p>
+
+            </article>
+
+            <article class="cartao">
+
+                <h3>Tecnociência</h3>
+
+                <p>
+                    A tecnociência representa a integração entre
+                    conhecimento científico e desenvolvimento tecnológico.
+                </p>
+
+                <p>
+                    Seus avanços contribuem para a medicina,
+                    comunicação, transporte e exploração espacial.
+                </p>
+
+            </article>
+
+            <article class="cartao">
+
+                <h3>Energia e inovação</h3>
+
+                <p>
+                    A energia pode ser transformada de diferentes
+                    maneiras, possibilitando o funcionamento de
+                    máquinas e equipamentos tecnológicos.
+                </p>
+
+            </article>
+
+        </section>
+
+        <!-- ABA ROBOTICA -->
+
+        <section
+            id="robotica"
+            class="conteudo-aba"
+            role="tabpanel"
+            aria-labelledby="tab-robotica"
+            hidden>
+
+            <h2>02 // ROBÓTICA</h2>
+
+            <p class="descricao">
+                Máquinas inteligentes, automação e o futuro da humanidade.
+            </p>
+
+            <article class="cartao">
+
+                <h3>O que é robótica?</h3>
+
+                <p>
+                    Robótica é a área da tecnologia responsável
+                    pelo desenvolvimento, construção e programação
+                    de robôs.
+                </p>
+
+            </article>
+
+            <article class="cartao">
+
+                <h3>Como funciona um robô?</h3>
+
+                <p>
+                    Um robô pode utilizar sensores para perceber
+                    o ambiente, controladores para processar informações
+                    e motores para executar movimentos.
+                </p>
+
+            </article>
+
+            <article class="cartao">
+
+                <h3>Aplicações da robótica</h3>
+
+                <p>
+                    Robôs são utilizados em indústrias, hospitais,
+                    pesquisas científicas, exploração espacial
+                    e atividades domésticas.
+                </p>
+
+            </article>
+
+        </section>
+
+        <!-- ABA PROGRAMACAO -->
+
+        <section
+            id="programacao"
+            class="conteudo-aba"
+            role="tabpanel"
+            aria-labelledby="tab-programacao"
+            hidden>
+
+            <h2>03 // PROGRAMAÇÃO</h2>
+
+            <p class="descricao">
+                A linguagem por trás das tecnologias que transformam o mundo.
+            </p>
+
+            <article class="cartao">
+
+                <h3>O que é programação?</h3>
+
+                <p>
+                    Programação é o processo de criação de instruções
+                    que permitem aos computadores executar tarefas.
+                </p>
+
+                <p>
+                    Por meio de linguagens como HTML, CSS, JavaScript
+                    e Python, podemos desenvolver sites, aplicativos,
+                    jogos e sistemas.
+                </p>
+
+            </article>
+
+            <article class="cartao">
+
+                <h3>HTML</h3>
+
+                <p>
+                    HTML é utilizado para estruturar o conteúdo
+                    de páginas da internet.
+                </p>
+
+                <pre><code>&lt;h1&gt;Olá, Gotham!&lt;/h1&gt;</code></pre>
+
+            </article>
+
+            <article class="cartao">
+
+                <h3>CSS</h3>
+
+                <p>
+                    CSS define a aparência visual de uma página,
+                    incluindo cores, fontes, espaçamentos e layouts.
+                </p>
+
+                <pre><code>body {
+    background: #111;
+    color: white;
+}</code></pre>
+
+            </article>
+
+            <article class="cartao">
+
+                <h3>JavaScript</h3>
+
+                <p>
+                    JavaScript adiciona interatividade aos sites,
+                    permitindo criar botões, animações e sistemas dinâmicos.
+                </p>
+
+                <pre><code>console.log("Bem-vindo a Gotham!");</code></pre>
+
+            </article>
+
+        </section>
+
+    </main>
+
+    <div
+        id="anuncioAcessivel"
+        class="aviso-acessivel"
+        role="status"
+        aria-live="polite">
+    </div>
+
+    <footer>
+
+        <p>GOTHAM TECH // CENTRAL DE CONHECIMENTO</p>
+
+        <p>
+            Projeto educacional inspirado na estética de The Batman.
+        </p>
+
+        <p>© 2026 - Todos os direitos reservados ao projeto.</p>
+
+    </footer>
+
+    <script src="javascript.js"></script>
+
+</body>
+</html>

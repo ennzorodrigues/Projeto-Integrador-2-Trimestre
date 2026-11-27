@@ -1,0 +1,273 @@
+
+// =====================================
+// GOTHAM TECH - SISTEMA PRINCIPAL
+// =====================================
+
+// ELEMENTOS DAS ABAS
+
+const abas = document.querySelectorAll(".aba");
+const paineis = document.querySelectorAll(".conteudo-aba");
+
+const aviso = document.getElementById("anuncioAcessivel");
+
+// TROCA DE ABAS
+
+function abrirAba(abaSelecionada) {
+
+    abas.forEach((aba) => {
+
+        const selecionada = aba === abaSelecionada;
+
+        aba.classList.toggle("ativa", selecionada);
+
+        aba.setAttribute("aria-selected", selecionada);
+
+        aba.tabIndex = selecionada ? 0 : -1;
+
+    });
+
+    paineis.forEach((painel) => {
+
+        painel.hidden =
+            painel.id !== abaSelecionada.getAttribute("aria-controls");
+
+    });
+
+    const titulo = abaSelecionada.textContent.trim();
+
+    avisar("Você está na aba " + titulo);
+
+    pararLeitura();
+
+}
+
+abas.forEach((aba) => {
+
+    aba.addEventListener("click", () => {
+        abrirAba(aba);
+    });
+
+});
+
+// NAVEGAÇÃO POR TECLADO
+
+abas.forEach((aba, indice) => {
+
+    aba.addEventListener("keydown", (evento) => {
+
+        let proximoIndice = indice;
+
+        if (evento.key === "ArrowRight") {
+            proximoIndice = (indice + 1) % abas.length;
+        }
+
+        else if (evento.key === "ArrowLeft") {
+            proximoIndice = (indice - 1 + abas.length) % abas.length;
+        }
+
+        else if (evento.key === "Home") {
+            proximoIndice = 0;
+        }
+
+        else if (evento.key === "End") {
+            proximoIndice = abas.length - 1;
+        }
+
+        else {
+            return;
+        }
+
+        evento.preventDefault();
+
+        abas[proximoIndice].focus();
+
+        abrirAba(abas[proximoIndice]);
+
+    });
+
+});
+
+// =====================================
+// TAMANHO DA FONTE
+// =====================================
+
+let tamanhoFonte = 18;
+
+const tamanhoMinimo = 14;
+const tamanhoMaximo = 30;
+
+document.getElementById("aumentarFonte")
+    .addEventListener("click", () => {
+
+        if (tamanhoFonte < tamanhoMaximo) {
+
+            tamanhoFonte += 2;
+
+            document.body.style.fontSize =
+                tamanhoFonte + "px";
+
+            avisar("Fonte aumentada");
+
+        } else {
+
+            avisar("Tamanho máximo da fonte atingido");
+
+        }
+
+    });
+
+document.getElementById("diminuirFonte")
+    .addEventListener("click", () => {
+
+        if (tamanhoFonte > tamanhoMinimo) {
+
+            tamanhoFonte -= 2;
+
+            document.body.style.fontSize =
+                tamanhoFonte + "px";
+
+            avisar("Fonte diminuída");
+
+        } else {
+
+            avisar("Tamanho mínimo da fonte atingido");
+
+        }
+
+    });
+
+// =====================================
+// SISTEMA DE TEMAS
+// =====================================
+
+const corpo = document.body;
+
+function alterarTema(tema) {
+
+    corpo.classList.remove(
+        "tema-claro",
+        "tema-contraste"
+    );
+
+    if (tema === "claro") {
+        corpo.classList.add("tema-claro");
+    }
+
+    if (tema === "contraste") {
+        corpo.classList.add("tema-contraste");
+    }
+
+    avisar("Tema alterado para " + tema);
+
+}
+
+document.getElementById("temaEscuro")
+    .addEventListener("click", () => {
+
+        alterarTema("escuro");
+
+    });
+
+document.getElementById("temaClaro")
+    .addEventListener("click", () => {
+
+        alterarTema("claro");
+
+    });
+
+document.getElementById("temaContraste")
+    .addEventListener("click", () => {
+
+        alterarTema("contraste");
+
+    });
+
+// =====================================
+// LEITURA AUTOMÁTICA POR VOZ
+// =====================================
+
+function pararLeitura() {
+
+    if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+    }
+
+}
+
+document.getElementById("lerPagina")
+    .addEventListener("click", () => {
+
+        if (!("speechSynthesis" in window)) {
+
+            avisar("Leitura por voz não disponível neste navegador");
+
+            return;
+
+        }
+
+        pararLeitura();
+
+        const painelAtivo =
+            document.querySelector(".conteudo-aba:not([hidden])");
+
+        const texto =
+            painelAtivo.innerText;
+
+        const leitura =
+            new SpeechSynthesisUtterance(texto);
+
+        leitura.lang = "pt-BR";
+
+        leitura.rate = 0.9;
+
+        leitura.pitch = 1;
+
+        leitura.onstart = () => {
+            avisar("Leitura iniciada");
+        };
+
+        leitura.onend = () => {
+            avisar("Leitura finalizada");
+        };
+
+        leitura.onerror = () => {
+            avisar("Não foi possível realizar a leitura");
+        };
+
+        window.speechSynthesis.speak(leitura);
+
+    });
+
+// BOTÃO PARA PARAR A LEITURA
+
+document.getElementById("pararLeitura")
+    .addEventListener("click", () => {
+
+        pararLeitura();
+
+        avisar("Leitura interrompida");
+
+    });
+
+// =====================================
+// AVISOS PARA LEITORES DE TELA
+// =====================================
+
+function avisar(mensagem) {
+
+    aviso.textContent = "";
+
+    setTimeout(() => {
+
+        aviso.textContent = mensagem;
+
+    }, 50);
+
+}
+
+// =====================================
+// INICIALIZAÇÃO
+// =====================================
+
+avisar("Bem-vindo ao Gotham Tech");
+
