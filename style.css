@@ -148,7 +148,7 @@ body.high-contrast {
    ========================================================= */
 .intro-screen {
   position: fixed;
-  z-index: 2500;
+  z-index: 9999;
   inset: 0;
   display: flex;
   align-items: center;
@@ -164,6 +164,7 @@ body.high-contrast {
   position: absolute;
   inset: 0;
   z-index: 0;
+  pointer-events: none;
 }
 
 .intro-bg-layer img {
@@ -179,6 +180,7 @@ body.high-contrast {
   position: absolute;
   inset: 0;
   z-index: 1;
+  pointer-events: none;
   background:
     linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
@@ -188,7 +190,7 @@ body.high-contrast {
 
 .intro-card {
   position: relative;
-  z-index: 2;
+  z-index: 10;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -272,6 +274,8 @@ body.high-contrast {
 }
 
 .button-enter {
+  position: relative;
+  z-index: 20;
   min-width: 200px;
   font-size: 1.08rem;
   letter-spacing: 0.18em;

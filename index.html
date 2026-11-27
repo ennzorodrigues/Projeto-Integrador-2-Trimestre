@@ -15,7 +15,7 @@
 <body class="theme-batman">
   <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
 
-  <!-- CAPA INICIAL TEMÁTICA (SEM NOME DE JOGO) -->
+  <!-- CAPA INICIAL TEMÁTICA -->
   <div class="intro-screen" id="intro-screen" role="dialog" aria-modal="true" aria-labelledby="intro-title">
     <div class="intro-bg-layer" aria-hidden="true">
       <img id="cover-bg-image" src="img/capa-batman.png" alt="">
@@ -29,7 +29,13 @@
 
       <h1 id="intro-title">PROJETO INTEGRADOR II:<br><span>INTEGRAÇÃO E COMUNICAÇÃO</span></h1>
 
-      <button class="button button-primary button-enter" id="enter-site" type="button">ENTER</button>
+      <button
+        class="button button-primary button-enter"
+        id="enter-site"
+        type="button"
+        onclick="document.getElementById('intro-screen').remove(); document.getElementById('main-content').focus();">
+        ENTER
+      </button>
     </div>
   </div>
 
@@ -47,7 +53,7 @@
         </svg>
 
         <span class="brand-copy">
-          <span class="eyebrow" id="brand-subtitle">PROJETO INTEGRADOR II</span>
+          <span class="eyebrow" id="brand-subtitle">PROJETO INTEGRADOR II // BATMAN</span>
           <span class="brand-title" id="brand-title">INTEGRAÇÃO E COMUNICAÇÃO</span>
         </span>
       </a>
