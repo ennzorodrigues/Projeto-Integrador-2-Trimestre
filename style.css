@@ -1,52 +1,58 @@
-/* =========================================================
-   BATMAN: ARKHAM KNIGHT // CENTRAL DE ESTUDOS
-   Tema Escuro (Arkham Knight) & Tema Claro (Robin Dual Play)
-   ========================================================= */
-
 :root {
   --font-base: 18px;
   --font-body: "Space Grotesk", Arial, sans-serif;
   --font-display: "Chakra Petch", "Arial Narrow", sans-serif;
 
-  /* Tema Escuro: Batman: Arkham Knight (Preto noturno, grafite blindado, azul Visão de Detetive e laranja Arkham) */
-  --page: #050608;
-  --surface: #0b0e14;
-  --surface-raised: #121721;
-  --surface-soft: #1a212e;
-  --header-bg: rgba(5, 6, 8, 0.96);
-  --footer-bg: #030405;
+  /* Tema Escuro: Batman */
+  --page: #05070b;
+  --surface: #0b1018;
+  --surface-raised: #111926;
+  --surface-soft: #182336;
+  --header-bg: rgba(5, 7, 11, 0.96);
   --text: #f1f5f9;
-  --muted: #aebbc9;
-  --accent: #38bdf8;           /* Azul holográfico Visão de Detetive */
-  --accent-alert: #f97316;     /* Laranja tático Cavaleiro de Arkham */
-  --accent-strong: #7dd3fc;
-  --accent-contrast: #050608;
-  --border: #243042;
+  --muted: #b0c0d4;
+  --accent: #38bdf8;
+  --accent-glow: rgba(56, 189, 248, 0.38);
+  --accent-alert: #f97316;
+  --accent-contrast: #05070b;
+  --border: #23334d;
   --focus: #facc15;
-  --shadow: rgba(0, 0, 0, 0.85);
-  --logo-filter: invert(1) drop-shadow(0 0 12px rgba(56, 189, 248, 0.5));
   --radius: 8px;
-  --content-width: 1180px;
+  --content-width: 1160px;
 }
 
-/* Tema Claro: Robin / Dual Play Arkham (Base clara, vermelho tático e verde escuro) */
+/* Tema Claro: Robin */
 body.theme-robin {
-  --page: #f0f3f7;
+  --page: #f2f4f8;
   --surface: #ffffff;
   --surface-raised: #f8fafc;
   --surface-soft: #e2e8f0;
   --header-bg: rgba(255, 255, 255, 0.97);
-  --footer-bg: #dde4ee;
   --text: #0f172a;
   --muted: #334155;
   --accent: #b91c1c;
+  --accent-glow: rgba(185, 28, 28, 0.22);
   --accent-alert: #15803d;
-  --accent-strong: #991b1b;
   --accent-contrast: #ffffff;
   --border: #94a3b8;
   --focus: #15803d;
-  --shadow: rgba(15, 23, 42, 0.12);
-  --logo-filter: drop-shadow(0 3px 8px rgba(185, 28, 28, 0.25));
+}
+
+/* Modo Alto Contraste */
+body.high-contrast {
+  --page: #000000 !important;
+  --surface: #000000 !important;
+  --surface-raised: #000000 !important;
+  --surface-soft: #141414 !important;
+  --header-bg: #000000 !important;
+  --text: #ffffff !important;
+  --muted: #ffffff !important;
+  --accent: #ffff00 !important;
+  --accent-glow: transparent !important;
+  --accent-alert: #ffff00 !important;
+  --accent-contrast: #000000 !important;
+  --border: #ffff00 !important;
+  --focus: #00ffff !important;
 }
 
 * {
@@ -56,7 +62,6 @@ body.theme-robin {
 html {
   font-size: var(--font-base);
   scroll-behavior: smooth;
-  scroll-padding-top: 6rem;
 }
 
 body {
@@ -65,35 +70,42 @@ body {
   color: var(--text);
   background-color: var(--page);
   background-image:
-    radial-gradient(circle at 82% 2%, rgba(56, 189, 248, 0.09), transparent 36rem),
-    radial-gradient(circle at 14% 42%, rgba(249, 115, 22, 0.06), transparent 30rem);
+    linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+    radial-gradient(circle at 85% 5%, rgba(56, 189, 248, 0.1), transparent 34rem);
+  background-size: 36px 36px, 36px 36px, 100% 100%;
   font-family: var(--font-body);
   font-size: 1rem;
   line-height: 1.65;
-  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+/* Cursores Personalizados (Batman no Escuro / Robin no Claro) */
+body.theme-batman {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M16 4L17.5 8L19.5 4L21 10C25 9.5 29 7.5 31 5C29.5 10 30 14 31.5 17C27 15 24 16.5 22 20.5C20 17.5 18 17 16 22C14 17 12 17.5 10 20.5C8 16.5 5 15 0.5 17C2 14 2.5 10 1 5C3 7.5 7 9.5 11 10L12.5 4L14.5 8L16 4Z' fill='%2338bdf8' stroke='%2305070b' stroke-width='1.5'/></svg>") 16 6, auto;
+}
+
+body.theme-batman a,
+body.theme-batman button,
+body.theme-batman [role="tab"],
+body.theme-batman input[type="range"] {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M16 4L17.5 8L19.5 4L21 10C25 9.5 29 7.5 31 5C29.5 10 30 14 31.5 17C27 15 24 16.5 22 20.5C20 17.5 18 17 16 22C14 17 12 17.5 10 20.5C8 16.5 5 15 0.5 17C2 14 2.5 10 1 5C3 7.5 7 9.5 11 10L12.5 4L14.5 8L16 4Z' fill='%23f97316' stroke='%2305070b' stroke-width='1.5'/></svg>") 16 6, pointer;
 }
 
 body.theme-robin {
-  background-image:
-    radial-gradient(circle at 82% 2%, rgba(185, 28, 28, 0.06), transparent 36rem);
+  background-image: radial-gradient(circle at 85% 5%, rgba(185, 28, 28, 0.06), transparent 34rem);
+  background-size: 100% 100%;
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%2315803d' stroke='%230f172a' stroke-width='2'/><text x='16' y='22' font-family='Arial,sans-serif' font-weight='900' font-size='18' fill='%23facc15' text-anchor='middle'>R</text></svg>") 6 6, auto;
 }
 
-img {
-  max-width: 100%;
-  display: block;
+body.theme-robin a,
+body.theme-robin button,
+body.theme-robin [role="tab"],
+body.theme-robin input[type="range"] {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23b91c1c' stroke='%230f172a' stroke-width='2'/><text x='16' y='22' font-family='Arial,sans-serif' font-weight='900' font-size='18' fill='%23facc15' text-anchor='middle'>R</text></svg>") 6 6, pointer;
 }
 
-a {
-  color: var(--accent);
-  text-underline-offset: 0.2em;
-}
-
-button, a {
-  -webkit-tap-highlight-color: transparent;
-}
-
-button {
-  font: inherit;
+body.high-contrast {
+  background-image: none !important;
 }
 
 :focus-visible {
@@ -109,12 +121,9 @@ button {
   position: absolute !important;
   width: 1px !important;
   height: 1px !important;
-  padding: 0 !important;
-  margin: -1px !important;
   overflow: hidden !important;
   clip: rect(0, 0, 0, 0) !important;
   white-space: nowrap !important;
-  border: 0 !important;
 }
 
 .skip-link {
@@ -125,7 +134,7 @@ button {
   padding: 0.85rem 1.2rem;
   border-radius: 6px;
   background: var(--focus);
-  color: #050608;
+  color: #05070b;
   font-weight: 700;
   text-decoration: none;
 }
@@ -135,57 +144,84 @@ button {
 }
 
 /* =========================================================
-   CAPA INICIAL MINIMALISTA (APENAS EMBLEMA + TÍTULO MENOR + ENTER)
+   CAPA INICIAL TEMÁTICA COM IMAGEM DE FUNDO DO BATMAN
    ========================================================= */
 .intro-screen {
   position: fixed;
-  z-index: 1500;
+  z-index: 2500;
   inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
-  background: #040507;
+  background: #040508;
   color: #f1f5f9;
   text-align: center;
+  overflow: hidden;
 }
 
-.intro-content {
+.intro-bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.intro-bg-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  opacity: 0.42;
+  filter: contrast(1.12);
+}
+
+.intro-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+    radial-gradient(circle at 50% 45%, rgba(5, 7, 11, 0.35), rgba(4, 5, 8, 0.94) 75%);
+  background-size: 32px 32px, 32px 32px, 100% 100%;
+}
+
+.intro-card {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.15rem;
-  max-width: 380px;
+  gap: 1.4rem;
   width: 100%;
-  padding: 2rem 1.5rem;
-  border: 1px solid #243042;
+  max-width: 540px;
+  padding: 2.6rem 2rem;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  border-top: 3px solid #38bdf8;
+  border-bottom: 3px solid #f97316;
   border-radius: 10px;
-  background: #0b0e14;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+  background: rgba(11, 16, 24, 0.88);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.95);
 }
 
-.intro-symbol {
-  width: 140px;
-  height: auto;
-  object-fit: contain;
-  filter: invert(1) drop-shadow(0 0 14px rgba(56, 189, 248, 0.5));
+.intro-emblem {
+  filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.55));
 }
 
-.intro-content h1 {
+.intro-card h1 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
   font-weight: 700;
-  letter-spacing: 0.14em;
+  line-height: 1.25;
+  letter-spacing: 0.1em;
+  color: #f8fafc;
   text-transform: uppercase;
-  color: #aebbc9;
 }
 
-.button-enter {
-  min-width: 170px;
-  min-height: 50px;
-  font-size: 1.05rem;
-  letter-spacing: 0.15em;
+.intro-card h1 span {
+  color: #38bdf8;
 }
 
 /* =========================================================
@@ -197,22 +233,18 @@ button {
   min-width: 48px;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
-  padding: 0.65rem 1rem;
+  padding: 0.55rem 1rem;
   border: 2px solid var(--border);
   border-radius: 6px;
   background: var(--surface-raised);
   color: var(--text);
   font-family: var(--font-display);
-  font-size: 0.96rem;
+  font-size: 0.92rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  line-height: 1.2;
-  text-align: center;
   text-decoration: none;
-  cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  transition: background 0.15s ease, border-color 0.15s ease;
 }
 
 .button:hover {
@@ -220,39 +252,33 @@ button {
   background: var(--surface-soft);
 }
 
-.button:active {
-  transform: translateY(1px);
-}
-
 .button[aria-pressed="true"] {
   border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 18%, var(--surface-raised));
+  background: var(--surface-soft);
   box-shadow: inset 0 -3px 0 var(--accent);
-}
-
-.button-small {
-  min-height: 46px;
-  padding: 0.45rem 0.75rem;
-  font-size: 0.86rem;
 }
 
 .button-primary {
   border-color: var(--accent);
   background: var(--accent);
   color: var(--accent-contrast);
+  box-shadow: 0 0 18px var(--accent-glow);
 }
 
 .button-primary:hover {
-  background: var(--accent-strong);
+  opacity: 0.92;
+  background: var(--accent);
   color: var(--accent-contrast);
 }
 
-.mobile-menu-button {
-  display: none;
+.button-enter {
+  min-width: 200px;
+  font-size: 1.08rem;
+  letter-spacing: 0.18em;
 }
 
 /* =========================================================
-   CABEÇALHO E BARRA DE ACESSIBILIDADE
+   CABEÇALHO HUD E BARRA DE ACESSIBILIDADE
    ========================================================= */
 .site-header {
   position: sticky;
@@ -260,34 +286,27 @@ button {
   z-index: 100;
   border-bottom: 1px solid var(--border);
   background: var(--header-bg);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(10px);
 }
 
 .header-inner {
   width: min(var(--content-width), calc(100% - 2rem));
-  min-height: 78px;
+  min-height: 76px;
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 0.45rem 0;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  padding: 0.6rem 0;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: 0.85rem;
   color: var(--text);
   text-decoration: none;
-  flex-shrink: 0;
-}
-
-.brand-symbol {
-  width: 64px;
-  height: 32px;
-  object-fit: contain;
-  filter: var(--logo-filter);
 }
 
 .brand-copy {
@@ -299,200 +318,157 @@ button {
   margin: 0;
   color: var(--accent);
   font-family: var(--font-display);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
 }
 
 .brand-title {
   margin-top: 0.15rem;
-  font: 700 1.32rem/1 var(--font-display);
-  letter-spacing: 0.08em;
+  font: 700 1.25rem/1 var(--font-display);
+  letter-spacing: 0.06em;
 }
 
 .accessibility-tools {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.45rem;
 }
 
-.tool-group {
-  display: flex;
-  gap: 0.3rem;
-}
+.logo-batman { display: block; color: var(--accent); filter: drop-shadow(0 0 8px var(--accent-glow)); }
+.logo-robin { display: none; }
+body.theme-robin .logo-batman { display: none; }
+body.theme-robin .logo-robin { display: block; }
 
 /* =========================================================
-   HERO & TELEMETRIA
+   INTRODUÇÃO COM IMAGEM DO BATMAN / ROBIN
    ========================================================= */
 .section-shell {
   width: min(var(--content-width), calc(100% - 2rem));
-  margin-inline: auto;
+  margin: 0 auto;
+  padding: 2rem 0 3.5rem;
 }
 
-.hero {
+.hero-intro {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
   align-items: center;
-  gap: clamp(2rem, 4vw, 3.5rem);
-  padding-top: clamp(2.2rem, 5vw, 4rem);
-  padding-bottom: clamp(2.2rem, 5vw, 3.8rem);
+  gap: 2rem;
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  margin-bottom: 2rem;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-bottom: 3px solid var(--accent-alert);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+}
+
+body.theme-robin .hero-intro {
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.1);
 }
 
 .hero-copy h1 {
-  margin: 0.6rem 0 1rem;
-  font: 700 clamp(2rem, 4vw, 3rem)/1.08 var(--font-display);
+  margin: 0.4rem 0 0.85rem;
+  font: 700 clamp(1.85rem, 3.6vw, 2.65rem)/1.08 var(--font-display);
   text-transform: uppercase;
-  letter-spacing: 0.02em;
 }
 
-.hero-lead {
-  max-width: 54ch;
+.hero-copy p.lead {
+  margin: 0 0 1rem;
   color: var(--muted);
-  margin: 0 0 1.5rem;
+  font-size: 1.04rem;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-bottom: 1.6rem;
+  gap: 0.7rem;
+  margin-top: 1.35rem;
 }
 
-.status-dot {
-  display: inline-block;
-  width: 0.55rem;
-  height: 0.55rem;
-  margin-right: 0.4rem;
-  border-radius: 50%;
-  background: var(--accent-alert);
-  box-shadow: 0 0 8px var(--accent-alert);
-}
-
-.hud-telemetry {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.65rem;
-  margin: 0;
-}
-
-.telemetry-item {
-  padding: 0.7rem 0.85rem;
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
-  border-radius: 6px;
-  background: var(--surface);
-}
-
-.telemetry-item dt {
+.hud-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--accent-alert);
+  border-radius: 4px;
+  color: var(--accent-alert);
   font-family: var(--font-display);
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
 }
 
-.telemetry-item dd {
-  margin: 0.15rem 0 0;
-  font-family: var(--font-display);
-  font-size: 0.96rem;
-  font-weight: 700;
-  color: var(--accent);
+.hud-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-alert);
 }
 
-.hero-image-wrap {
+.hero-character-frame {
   position: relative;
   margin: 0;
-  border: 1px solid var(--border);
+  border: 2px solid var(--accent);
   border-radius: var(--radius);
   overflow: hidden;
-  background: var(--surface);
-  box-shadow: 0 20px 50px var(--shadow);
+  background: radial-gradient(circle at 50% 35%, var(--accent-glow), var(--surface-raised) 75%);
+  box-shadow: 0 0 28px var(--accent-glow);
 }
 
-.hero-image-wrap::after {
-  content: "";
-  position: absolute;
-  inset: 45% 0 0;
-  background: linear-gradient(transparent, rgba(5, 6, 8, 0.92));
-  pointer-events: none;
-}
-
-.hero-image {
+.hero-character-img {
+  display: block;
   width: 100%;
   height: 360px;
   object-fit: cover;
-  filter: contrast(1.15) brightness(0.8) saturate(0.75);
+  object-position: top center;
 }
 
-body.theme-robin .hero-image {
-  filter: contrast(1.05) brightness(0.95);
-}
-
-.hero-image-wrap figcaption {
-  position: absolute;
-  z-index: 1;
-  left: 1.1rem;
-  bottom: 0.9rem;
+.hero-character-frame figcaption {
+  padding: 0.65rem 1rem;
+  border-top: 1px solid var(--border);
+  background: var(--surface-raised);
   color: var(--accent);
   font-family: var(--font-display);
+  font-size: 0.85rem;
   font-weight: 700;
-  font-size: 0.88rem;
   letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
 }
 
 /* =========================================================
-   AS 3 ABAS DE MATÉRIAS
+   AS 3 ABAS, DISCO DE NEWTON E BLOCOS DE ESTUDO
    ========================================================= */
-.subjects-section,
-.accessibility-section {
-  padding-top: 2rem;
-  padding-bottom: 3.5rem;
-}
-
-.section-heading {
-  max-width: 780px;
-  margin-bottom: 1.5rem;
-}
-
-.section-heading h2,
-.libras-section h2 {
-  margin: 0.35rem 0 0.5rem;
-  font: 700 clamp(1.75rem, 3.4vw, 2.5rem)/1.08 var(--font-display);
-  text-transform: uppercase;
-}
-
-.section-heading > p:last-child {
-  margin: 0;
-  color: var(--muted);
-}
-
 .tabs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem;
-  margin-bottom: 1rem;
+  margin-bottom: 1.25rem;
 }
 
 .tab-button {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
-  min-height: 66px;
+  gap: 0.8rem;
+  min-height: 64px;
   padding: 0.85rem 1.1rem;
   border: 2px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--surface);
   color: var(--text);
   font-family: var(--font-display);
-  font-size: 1.08rem;
+  font-size: 1.05rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   text-align: left;
-  cursor: pointer;
 }
 
 .tab-button:hover {
@@ -504,54 +480,31 @@ body.theme-robin .hero-image {
   border-color: var(--accent);
   background: var(--accent);
   color: var(--accent-contrast);
+  box-shadow: 0 0 20px var(--accent-glow);
 }
 
 .tab-index {
-  font-size: 1.35rem;
-  opacity: 0.9;
+  font-size: 1.3rem;
 }
 
 .tab-panel {
-  padding: clamp(1.3rem, 3vw, 2.2rem);
+  padding: clamp(1.25rem, 3vw, 2.1rem);
   border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
   border-radius: var(--radius);
   background: var(--surface);
-  box-shadow: 0 18px 40px var(--shadow);
 }
 
 .panel-heading {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
   border-bottom: 1px solid var(--border);
-  padding-bottom: 1rem;
+  padding-bottom: 0.9rem;
   margin-bottom: 1.25rem;
 }
 
-.panel-heading h3 {
+.panel-heading h2 {
   margin: 0.25rem 0 0;
-  font: 700 clamp(1.5rem, 3vw, 2.1rem)/1.1 var(--font-display);
+  font: 700 clamp(1.45rem, 2.8vw, 2rem)/1.12 var(--font-display);
   text-transform: uppercase;
-}
-
-.panel-status {
-  display: inline-block;
-  padding: 0.35rem 0.8rem;
-  border: 1px solid var(--accent-alert);
-  border-radius: 4px;
-  color: var(--accent-alert);
-  font-family: var(--font-display);
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.panel-intro {
-  font-size: 1.05rem;
-  margin-top: 0;
 }
 
 .timeline-banner {
@@ -564,23 +517,19 @@ body.theme-robin .hero-image {
   font-family: var(--font-display);
   font-size: 0.92rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
   color: var(--accent);
 }
 
-/* =========================================================
-   SIMULADOR INTERATIVO DO DISCO DE NEWTON (ABA 02)
-   ========================================================= */
 .newton-lab {
   display: grid;
-  grid-template-columns: minmax(250px, 320px) minmax(0, 1fr);
+  grid-template-columns: 260px minmax(0, 1fr);
   align-items: center;
-  gap: 2rem;
+  gap: 1.8rem;
   padding: 1.5rem;
-  margin: 1.25rem 0 1.75rem;
+  margin-bottom: 1.6rem;
   border: 1px solid var(--border);
   border-left: 4px solid var(--accent);
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--surface-raised);
 }
 
@@ -588,18 +537,18 @@ body.theme-robin .hero-image {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.75rem;
   text-align: center;
 }
 
 .newton-disc-wrapper {
-  width: 220px;
-  height: 220px;
+  width: 215px;
+  height: 215px;
   padding: 8px;
   border-radius: 50%;
-  border: 2px solid var(--border);
+  border: 2px solid var(--accent);
   background: var(--page);
-  box-shadow: 0 12px 30px var(--shadow);
+  box-shadow: 0 0 24px var(--accent-glow);
 }
 
 .newton-disc {
@@ -617,16 +566,15 @@ body.theme-robin .hero-image {
     #4f46e5 257deg 308.4deg,
     #9333ea 308.4deg 360deg
   );
-  will-change: transform;
 }
 
 .newton-white-blend {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.96) 10%, rgba(241, 245, 249, 0.9) 70%, rgba(226, 232, 240, 0.94) 100%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.97) 18%, rgba(241, 245, 249, 0.93) 78%);
   opacity: 0;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.2s ease;
   pointer-events: none;
 }
 
@@ -634,8 +582,8 @@ body.theme-robin .hero-image {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   border: 3px solid #0f172a;
@@ -645,55 +593,49 @@ body.theme-robin .hero-image {
 
 .newton-readout {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   color: var(--muted);
 }
 
-.newton-controls h4 {
-  margin: 0.35rem 0 0.65rem;
+.newton-controls h3 {
+  margin: 0.3rem 0 0.6rem;
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: 1.3rem;
   text-transform: uppercase;
   color: var(--accent);
 }
 
-.newton-controls > p {
-  margin: 0 0 1rem;
+.newton-controls p {
+  margin: 0 0 0.9rem;
   color: var(--muted);
 }
 
 .slider-label {
   display: block;
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.4rem;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 0.95rem;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
 .newton-slider {
   width: 100%;
-  max-width: 420px;
+  max-width: 400px;
   height: 36px;
   accent-color: var(--accent);
-  cursor: pointer;
 }
 
 .newton-buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-top: 0.9rem;
+  gap: 0.55rem;
+  margin-top: 0.85rem;
 }
 
-/* =========================================================
-   BLOCOS DE ESTUDO E FLASHCARDS
-   ========================================================= */
 .study-grid {
   display: grid;
   gap: 1rem;
-  margin: 1.5rem 0;
 }
 
 .study-block {
@@ -704,13 +646,12 @@ body.theme-robin .hero-image {
   background: var(--surface-raised);
 }
 
-.study-block h4 {
+.study-block h3 {
   margin: 0 0 0.75rem;
   color: var(--accent);
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: 1.18rem;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .study-block ul {
@@ -719,7 +660,7 @@ body.theme-robin .hero-image {
 }
 
 .study-block li {
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.6rem;
 }
 
 .study-block li:last-child {
@@ -727,29 +668,29 @@ body.theme-robin .hero-image {
 }
 
 .subsection-title {
-  margin: 2rem 0 1rem;
-  font: 700 1.4rem/1.15 var(--font-display);
+  margin: 1.8rem 0 0.9rem;
+  font: 700 1.35rem/1.15 var(--font-display);
   text-transform: uppercase;
 }
 
 .flashcards-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.9rem;
+  gap: 0.85rem;
 }
 
 .flashcard {
-  padding: 1.2rem;
+  padding: 1.15rem;
   border: 1px solid var(--border);
   border-left: 4px solid var(--accent-alert);
   border-radius: 8px;
   background: var(--surface-raised);
 }
 
-.flashcard h5 {
-  margin: 0 0 0.45rem;
+.flashcard h4 {
+  margin: 0 0 0.4rem;
   font-family: var(--font-display);
-  font-size: 1.12rem;
+  font-size: 1.1rem;
   text-transform: uppercase;
   color: var(--accent);
 }
@@ -760,162 +701,42 @@ body.theme-robin .hero-image {
   font-size: 0.95rem;
 }
 
-/* =========================================================
-   CARTÕES DE ACESSIBILIDADE & LIBRAS
-   ========================================================= */
-.feature-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.85rem;
-}
-
-.feature-card {
-  padding: 1.3rem;
+.libras-bar {
+  margin-top: 2rem;
+  padding: 1.25rem 1.5rem;
   border: 1px solid var(--border);
+  border-left: 4px solid var(--accent-alert);
   border-radius: 8px;
   background: var(--surface);
-}
-
-.feature-number {
-  color: var(--accent);
-  font: 700 1.65rem/1 var(--font-display);
-}
-
-.feature-card h3 {
-  margin: 0.75rem 0 0.45rem;
-  font-family: var(--font-display);
-  font-size: 1.18rem;
-  text-transform: uppercase;
-}
-
-.feature-card p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.92rem;
-}
-
-.libras-section {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 2rem;
-  margin-bottom: 3.5rem;
-  padding: clamp(1.5rem, 4vw, 2.3rem);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
+  flex-wrap: wrap;
+  gap: 1rem;
 }
 
-.libras-section > div:first-child {
-  max-width: 760px;
-}
-
-.libras-section p:last-child {
-  margin-bottom: 0;
+.libras-bar p {
+  margin: 0.25rem 0 0;
   color: var(--muted);
+  font-size: 0.95rem;
 }
 
-/* =========================================================
-   RODAPÉ
-   ========================================================= */
 .site-footer {
   border-top: 1px solid var(--border);
-  background: var(--footer-bg);
-}
-
-.footer-inner {
-  width: min(var(--content-width), calc(100% - 2rem));
-  margin: 0 auto;
-  padding: 2rem 0;
-  color: var(--muted);
+  padding: 1.5rem 1rem;
   text-align: center;
-  font-size: 0.88rem;
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
-.footer-title {
-  margin: 0;
-  color: var(--accent);
-  font: 700 1.25rem var(--font-display);
-  letter-spacing: 0.08em;
-}
-
-/* =========================================================
-   MODO ALTO CONTRASTE
-   ========================================================= */
-body.high-contrast {
-  --page: #000000;
-  --surface: #000000;
-  --surface-raised: #000000;
-  --surface-soft: #141414;
-  --header-bg: #000000;
-  --footer-bg: #000000;
-  --text: #ffffff;
-  --muted: #ffffff;
-  --accent: #ffff00;
-  --accent-alert: #ffff00;
-  --accent-strong: #ffff66;
-  --accent-contrast: #000000;
-  --border: #ffff00;
-  --focus: #00ffff;
-  background-image: none;
-}
-
-/* =========================================================
-   RESPONSIVIDADE
-   ========================================================= */
-@media (max-width: 980px) {
-  .header-inner {
-    flex-wrap: wrap;
-    padding: 0.8rem 0;
-  }
-  .accessibility-tools {
-    width: 100%;
-    justify-content: flex-start;
-  }
-  .feature-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 760px) {
-  html {
-    scroll-padding-top: 1rem;
-  }
-  .mobile-menu-button {
-    display: inline-flex;
-    min-height: 46px;
-    padding: 0.5rem 0.9rem;
-    border: 2px solid var(--accent);
-    border-radius: 6px;
-    background: var(--surface);
-    color: var(--text);
-    font-family: var(--font-display);
-    font-weight: 700;
-    text-transform: uppercase;
-  }
-  .accessibility-tools {
-    display: none;
-    padding-bottom: 0.5rem;
-  }
-  .accessibility-tools.is-open {
-    display: flex;
-  }
-  .hero,
-  .newton-lab {
-    grid-template-columns: 1fr;
-  }
-  .hud-telemetry,
+@media (max-width: 820px) {
+  .hero-intro,
   .tabs,
-  .flashcards-grid,
-  .feature-grid {
+  .newton-lab,
+  .flashcards-grid {
     grid-template-columns: 1fr;
   }
-  .hero-image {
-    height: 260px;
-  }
-  .panel-heading,
-  .libras-section {
-    flex-direction: column;
-    align-items: flex-start;
+  .hero-character-img {
+    height: 300px;
   }
 }
