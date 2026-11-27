@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Batcomputador Arkham Knight: central de estudos acessível sobre Física e Tecnociência, Robótica e Programação.">
-  <meta name="theme-color" content="#060709">
-  <title>Batcomputador // Arkham Knight</title>
+  <meta name="description" content="Batman: Arkham Knight — Central de Estudos Acessível sobre Física e Tecnociência, Robótica e Programação.">
+  <meta name="theme-color" content="#050608">
+  <title>Batman: Arkham Knight • Central de Estudos</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
@@ -24,10 +24,10 @@
         src="https://upload.wikimedia.org/wikipedia/commons/b/b9/Batman_Logo.svg"
         data-batman-src="https://upload.wikimedia.org/wikipedia/commons/b/b9/Batman_Logo.svg"
         data-robin-src="https://upload.wikimedia.org/wikipedia/commons/5/53/Robin_logo_%281990s%29.svg"
-        alt="Emblema oficial"
-        width="160"
-        height="72">
-      <h1 id="intro-title">BATCOMPUTADOR • ARKHAM KNIGHT</h1>
+        alt="Emblema oficial Batman: Arkham Knight"
+        width="140"
+        height="64">
+      <h1 id="intro-title">BATMAN: ARKHAM KNIGHT</h1>
       <button class="button button-primary button-enter" id="enter-site" type="button"
               onclick="document.getElementById('intro-screen').remove();">
         ENTER
@@ -35,20 +35,20 @@
     </div>
   </div>
 
-  <!-- CABEÇALHO E FERRAMENTAS DE ACESSIBILIDADE -->
+  <!-- CABEÇALHO HUD E BARRA DE ACESSIBILIDADE -->
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="#inicio" aria-label="Batcomputador Arkham Knight — voltar ao início">
+      <a class="brand" href="#inicio" aria-label="Batman: Arkham Knight — voltar ao início">
         <img
           class="brand-symbol theme-image"
           src="https://upload.wikimedia.org/wikipedia/commons/b/b9/Batman_Logo.svg"
           data-batman-src="https://upload.wikimedia.org/wikipedia/commons/b/b9/Batman_Logo.svg"
           data-robin-src="https://upload.wikimedia.org/wikipedia/commons/5/53/Robin_logo_%281990s%29.svg"
-          alt="Emblema Batman Arkham"
+          alt="Emblema Batman: Arkham Knight"
           width="64"
           height="32">
         <span class="brand-copy">
-          <span class="eyebrow" id="brand-subtitle">WAYNETECH // HUD v8.04</span>
+          <span class="eyebrow" id="brand-subtitle">ROCKSTEADY // WAYNETECH HUD</span>
           <span class="brand-title" id="brand-title">ARKHAM KNIGHT</span>
         </span>
       </a>
@@ -84,18 +84,33 @@
   </header>
 
   <main id="main-content" tabindex="-1">
-    <!-- HERO -->
+    <!-- SEÇÃO PRINCIPAL -->
     <section class="hero section-shell" id="inicio" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> MODO DETETIVE ATIVO // GOTHAM CITY</p>
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> VISÃO DE DETETIVE // PROTOCOLO KNIGHTFALL</p>
         <h1 id="hero-title">Central de Inteligência e Estudos Acessíveis</h1>
         <p class="hero-lead">
-          Explore os arquivos de Física e Tecnociência, Robótica e Programação. Interface projetada com leitura por voz, ajuste de fonte, alto contraste, navegação por teclado e tradução em Libras.
+          Inspirado na tecnologia de <em>Batman: Arkham Knight</em> (Rocksteady Studios), este sistema reúne as pesquisas completas de Física e Tecnociência, Robótica (com simulador interativo do Disco de Newton) e Programação.
         </p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#materias">Acessar as 3 Abas</a>
+          <a class="button button-primary" href="#materias">Explorar as 3 Abas</a>
           <a class="button" href="#acessibilidade">Recursos Assistivos</a>
         </div>
+
+        <dl class="hud-telemetry" aria-label="Status do Batcomputador">
+          <div class="telemetry-item">
+            <dt>BAT-TRAJE V8.03</dt>
+            <dd>SISTEMA ATIVO</dd>
+          </div>
+          <div class="telemetry-item">
+            <dt>MODO DUAL PLAY</dt>
+            <dd>BATMAN / ROBIN</dd>
+          </div>
+          <div class="telemetry-item">
+            <dt>ACESSIBILIDADE</dt>
+            <dd>VOZ + LIBRAS</dd>
+          </div>
+        </dl>
       </div>
 
       <figure class="hero-image-wrap">
@@ -104,16 +119,16 @@
           src="https://commons.wikimedia.org/wiki/Special:FilePath/Gotham_City_%28128878277%29.jpeg"
           alt="Vista noturna sombria de prédios iluminados sob névoa, representando Gotham City em Batman: Arkham Knight."
           loading="eager">
-        <figcaption>SETOR: MIAGANI ISLAND // VIGILÂNCIA NOTURNA</figcaption>
+        <figcaption>GOTHAM CITY // ILHAS BLEAKE, MIAGANI & FOUNDERS</figcaption>
       </figure>
     </section>
 
     <!-- AS 3 ABAS DE MATÉRIAS -->
     <section class="section-shell subjects-section" id="materias" aria-labelledby="subjects-title">
       <div class="section-heading">
-        <p class="eyebrow">BANCO DE DADOS // SELECIONE O ARQUIVO</p>
+        <p class="eyebrow">BANCO DE DADOS WAYNETECH // SELECIONE O ARQUIVO</p>
         <h2 id="subjects-title">Áreas de Conhecimento</h2>
-        <p>Clique em uma das abas abaixo ou utilize as setas esquerda e direita do teclado.</p>
+        <p>Clique em uma das três abas abaixo ou utilize as setas esquerda e direita do teclado.</p>
       </div>
 
       <div class="tabs" role="tablist" aria-label="Matérias de estudo">
@@ -136,57 +151,239 @@
         </button>
       </div>
 
-      <!-- ABA 01: FÍSICA E TECNOCIÊNCIA -->
+      <!-- =========================================================
+           ABA 01: FÍSICA E TECNOCIÊNCIA (AFINAL, O QUE É A LUZ?)
+           ========================================================= -->
       <section class="tab-panel" id="panel-physics" role="tabpanel"
                aria-labelledby="tab-physics" tabindex="0">
         <div class="panel-heading">
           <div>
-            <p class="eyebrow">ARQUIVO 01 // WAYNETECH APPLIED SCIENCES</p>
-            <h3>Física e Tecnociência</h3>
+            <p class="eyebrow">ARQUIVO 01 // PROJETO IA E TECNOLOGIAS</p>
+            <h3>Física e Tecnociência: Afinal, o que é a Luz?</h3>
           </div>
-          <span class="panel-status">Pronto para inserir PDF</span>
+          <span class="panel-status">Linha do Tempo Completa</span>
         </div>
 
         <p class="panel-intro">
-          Espaço dedicado às pesquisas e conceitos do arquivo <strong>Física e tecnociencia.pdf</strong>.
+          <strong>Questão orientadora:</strong> Como as ideias sobre a natureza da luz foram modificadas ao longo da história a partir de novas descobertas e evidências científicas?
         </p>
+
+        <div class="timeline-banner" aria-label="Sequência histórica da natureza da luz">
+          Antiguidade → Huygens → Newton → Prisma → Young → Maxwell → Efeito Fotoelétrico → Einstein → De Broglie → Visão Atual
+        </div>
 
         <div class="study-grid">
           <article class="study-block">
-            <h4>Como preencher esta aba</h4>
-            <p>
-              O arquivo <code>Física e tecnociencia.pdf</code> foi enviado dentro de um arquivo <code>.zip</code> e não pôde ser lido diretamente. Envie o PDF avulso na próxima mensagem (ou cole o texto aqui) para exibir todo o conteúdo nesta aba.
-            </p>
+            <h4>Grupo 1 — As primeiras ideias sobre a luz na Antiguidade</h4>
+            <ul>
+              <li><strong>Contexto histórico:</strong> Grécia Antiga e mundo árabe medieval (século V a.C. ao século XI d.C.). Não havia instrumentos ópticos precisos; os pensadores buscavam entender como o olho humano enxergava os objetos.</li>
+              <li><strong>Cientistas envolvidos:</strong> Empédocles, Euclides, Ptolomeu e Ibn al-Haytham (Alhazen, 965–1040).</li>
+              <li><strong>Ideia sobre a luz:</strong> Os gregos dividiam-se entre a teoria da emissão (raios saíam dos olhos até os objetos) e da intromissão (películas saíam dos objetos até os olhos). Alhazen revolucionou a óptica ao provar que a luz parte das fontes luminosas, reflete nos objetos e entra nos olhos.</li>
+              <li><strong>Evidências e importância:</strong> Experimentos com a <em>câmara escura</em> e espelhos demonstraram a propagação retilínea da luz e as leis da reflexão, fundando a Óptica Geométrica moderna.</li>
+              <li><strong>Curiosidade:</strong> Alhazen escreveu o <em>Livro de Óptica</em> (Kitab al-Manazir) enquanto estava em prisão domiciliar no Cairo, testando feixes de luz por frestas na parede.</li>
+            </ul>
+          </article>
+
+          <article class="study-block">
+            <h4>Grupo 2 — A teoria de Huygens: a luz como onda</h4>
+            <ul>
+              <li><strong>Contexto histórico:</strong> Século XVII (1678–1690), período da Revolução Científica na Europa, quando se buscava explicar como a luz atravessava meios transparentes e sofria refração.</li>
+              <li><strong>Cientista envolvido:</strong> Christiaan Huygens (1629–1695), físico, matemático e astrônomo holandês.</li>
+              <li><strong>Ideia sobre a luz:</strong> Huygens propôs que a luz é uma perturbação ondulatória longitudinal que se propaga em um meio invisível chamado éter luminífero. Segundo o <em>Princípio de Huygens</em>, cada ponto de uma frente de onda funciona como fonte de novas ondas secundárias.</li>
+              <li><strong>Evidências e importância:</strong> Explicou matematicamente a reflexão, a refração e a dupla refração em cristais de calcita, prevendo que a luz diminui sua velocidade ao entrar em meios mais densos (como a água).</li>
+              <li><strong>Curiosidade:</strong> Embora estivesse certo sobre o caráter ondulatório, sua teoria ficou ofuscada por mais de um século devido ao prestígio de Isaac Newton.</li>
+            </ul>
+          </article>
+
+          <article class="study-block">
+            <h4>Grupo 3 — Isaac Newton e a teoria corpuscular da luz</h4>
+            <ul>
+              <li><strong>Contexto histórico:</strong> Final do século XVII e início do século XVIII (obra <em>Opticks</em>, publicada em 1704).</li>
+              <li><strong>Cientista envolvido:</strong> Sir Isaac Newton (1643–1727), físico e matemático inglês.</li>
+              <li><strong>Ideia sobre a luz:</strong> Newton defendia que a luz era formada por diminutos corpúsculos (partículas materiais) emitidos em altíssima velocidade pelas fontes luminosas, obedecendo às leis da Mecânica.</li>
+              <li><strong>Evidências e importância:</strong> A propagação retilínea da luz e a formação de sombras nítidas pareciam confirmar o modelo de partículas, além de explicar o rebote (reflexão) em superfícies polidas.</li>
+              <li><strong>Curiosidade:</strong> Newton inventou o telescópio refletor usando espelhos em vez de lentes justamente para evitar as manchas coloridas causadas pela refração.</li>
+            </ul>
+          </article>
+
+          <article class="study-block">
+            <h4>Grupo 4 — Newton e a decomposição da luz branca</h4>
+            <ul>
+              <li><strong>Contexto histórico:</strong> Anos de 1666 a 1672. Acreditava-se que a luz branca era pura e que o prisma de vidro "tingia" a luz com cores artificiais.</li>
+              <li><strong>Cientista envolvido:</strong> Isaac Newton (1643–1727).</li>
+              <li><strong>Ideia sobre a luz:</strong> A luz branca não é homogênea; ela é a mistura das sete cores do espectro visível (vermelho, laranja, amarelo, verde, azul, anil e violeta). Cada cor possui um grau próprio de refrangibilidade.</li>
+              <li><strong>Evidências e importância:</strong> No <em>Experimentum Crucis</em>, Newton passou a luz solar por um prisma, isolou apenas o feixe vermelho e o passou por um segundo prisma — comprovando que a cor não mudava mais e que um segundo prisma invertido recompunha a luz branca.</li>
+              <li><strong>Curiosidade:</strong> Foi a partir dessa descoberta que nasceu o <strong>Disco de Newton</strong>, demonstrando a síntese aditiva das cores pela persistência visual.</li>
+            </ul>
+          </article>
+
+          <article class="study-block">
+            <h4>Grupo 5 — Thomas Young e a evidência do comportamento ondulatório</h4>
+            <ul>
+              <li><strong>Contexto histórico:</strong> Início do século XIX (1801), quando o modelo corpuscular de Newton ainda dominava a Física.</li>
+              <li><strong>Cientista envolvido:</strong> Thomas Young (1773–1829), médico e físico britânico.</li>
+              <li><strong>Ideia sobre a luz:</strong> A luz comporta-se inequivocamente como onda, sofrendo difração e interferência construtiva e destrutiva, exatamente como ondas na água.</li>
+              <li><strong>Evidências e importância:</strong> No famoso <strong>Experimento da Fenda Dupla</strong>, Young fez um feixe de luz passar por duas fendas muito próximas, observando na tela um padrão alternado de franjas claras e escuras (interferência) — algo impossível para partículas clássicas.</li>
+              <li><strong>Curiosidade:</strong> Além de decifrar a interferência da luz, Thomas Young também ajudou a decifrar os hieróglifos egípcios na Pedra de Roseta.</li>
+            </ul>
+          </article>
+
+          <article class="study-block">
+            <h4>Grupo 6 — Maxwell e a luz como onda eletromagnética</h4>
+            <ul>
+              <li><strong>Contexto histórico:</strong> Meados do século XIX (1864–1865), época da unificação entre eletricidade e magnetismo.</li>
+              <li><strong>Cientista envolvido:</strong> James Clerk Maxwell (1831–1879), físico escocês.</li>
+              <li><strong>Ideia sobre a luz:</strong> A luz é uma onda eletromagnética transversal formada por campos elétricos e magnéticos oscilantes e perpendiculares entre si, capaz de viajar no vácuo sem precisar de meio material.</li>
+              <li><strong>Evidências e importância:</strong> A partir de suas quatro equações do eletromagnetismo, Maxwell calculou a velocidade teórica das ondas eletromagnéticas no vácuo ($c \approx 3 \times 10^8\text{ m/s}$), coincidindo exatamente com a velocidade medida da luz e revelando todo o espectro eletromagnético (rádio, micro-ondas, infravermelho, luz visível, UV, raios X e gama).</li>
+              <li><strong>Curiosidade:</strong> Heinrich Hertz comprovou experimentalmente as ondas de Maxwell em 1887, abrindo caminho para o rádio, Wi-Fi e telecomunicações.</li>
+            </ul>
+          </article>
+
+          <article class="study-block">
+            <h4>Grupo 7 — O problema do efeito fotoelétrico</h4>
+            <ul>
+              <li><strong>Contexto histórico:</strong> Final do século XIX (1887–1902), quando a Física Clássica parecia praticamente concluída.</li>
+              <li><strong>Cientistas envolvidos:</strong> Heinrich Hertz (1857–1894) e Philipp Lenard (1862–1947).</li>
+              <li><strong>Ideia e problema investigado:</strong> Ao incidir luz sobre uma placa metálica, elétrons são arrancados dela (efeito fotoelétrico). Pela teoria ondulatória clássica, aumentar o brilho (intensidade) da luz deveria aumentar a energia dos elétrons ejetados — mas os experimentos mostraram o oposto.</li>
+              <li><strong>Evidências e importância:</strong> Descobriu-se que luz vermelha muito intensa não arranca nenhum elétron de certos metais, enquanto luz ultravioleta bem fraca arranca elétrons imediatamente. A emissão dependia da <strong>frequência</strong> da luz, e não da intensidade, expondo uma crise na física ondulatória pura.</li>
+              <li><strong>Curiosidade:</strong> Esse fenômeno é a base física dos painéis solares fotovoltaicos e dos sensores automáticos de portas e postes de luz.</li>
+            </ul>
+          </article>
+
+          <article class="study-block">
+            <h4>Grupo 8 — Einstein e a ideia dos fótons</h4>
+            <ul>
+              <li><strong>Contexto histórico:</strong> Ano de 1905 ("Ano Miraculoso" de Einstein), apoiado na hipótese dos quanta de energia formulada por Max Planck em 1900.</li>
+              <li><strong>Cientista envolvido:</strong> Albert Einstein (1879–1955), físico teórico alemão.</li>
+              <li><strong>Ideia sobre a luz:</strong> A energia da luz não é distribuída continuamente como uma onda clássica, mas concentrada em pacotes discretos de energia chamados <strong>fótons</strong>, cuja energia é proporcional à frequência ($E = h \cdot f$).</li>
+              <li><strong>Evidências e importância:</strong> Explicou integralmente o efeito fotoelétrico: cada fóton colide individualmente com um elétron; se a frequência for alta o bastante, o elétron absorve o fóton e escapa instantaneamente.</li>
+              <li><strong>Curiosidade:</strong> Foi pela explicação do efeito fotoelétrico — e não pela Teoria da Relatividade — que Albert Einstein recebeu o Prêmio Nobel de Física de 1921.</li>
+            </ul>
+          </article>
+
+          <article class="study-block">
+            <h4>Grupo 9 — De Broglie e a dualidade onda-partícula</h4>
+            <ul>
+              <li><strong>Contexto histórico:</strong> Década de 1920 (1924), nascimento da Mecânica Quântica moderna.</li>
+              <li><strong>Cientista envolvido:</strong> Louis de Broglie (1892–1987), físico francês.</li>
+              <li><strong>Ideia sobre a luz e a matéria:</strong> Se a luz (tradicionalmente vista como onda) apresenta comportamento de partícula (fótons), então partículas materiais como os elétrons também devem apresentar propriedades ondulatórias ($\lambda = h / p$).</li>
+              <li><strong>Evidências e importância:</strong> Em 1927, os experimentos de Davisson e Germer comprovaram a difração de elétrons em cristais, consolidando o princípio da <strong>dualidade onda-partícula</strong> para toda a natureza.</li>
+              <li><strong>Curiosidade:</strong> A descoberta de De Broglie possibilitou a criação do microscópio eletrônico, capaz de ampliar objetos milhares de vezes mais do que microscópios ópticos comuns.</li>
+            </ul>
+          </article>
+
+          <article class="study-block">
+            <h4>Grupo 10 — Afinal, o que é a luz? (A visão atual)</h4>
+            <ul>
+              <li><strong>Contexto histórico:</strong> Século XX e XXI (Eletrodinâmica Quântica — QED).</li>
+              <li><strong>Cientistas envolvidos:</strong> Niels Bohr, Werner Heisenberg, Erwin Schrödinger, Paul Dirac e Richard Feynman.</li>
+              <li><strong>Visão atual da Física:</strong> A luz não é "apenas onda" nem "apenas bolinha clássica": ela é uma <strong>entidade quântica (fóton)</strong> com natureza dual. Quando se propaga pelo espaço, exibe comportamento ondulatório (interferência, difração, polarização); quando interage com a matéria (emitida ou absorvida por átomos, sensores ou pela retina), manifesta-se como partícula discreta (quantum de energia eletromagnética sem massa de repouso).</li>
+              <li><strong>Conexão com tecnologias atuais:</strong> Sustenta lasers cirúrgicos, fibras ópticas de alta velocidade, computação quântica fotônica, câmeras digitais e dispositivos assistivos de visão computacional.</li>
+              <li><strong>Registro — Como utilizamos a IA:</strong> Utilizamos ferramentas de IA para organizar a cronologia dos 10 marcos históricos, revisar a clareza dos conceitos de óptica e mecânica quântica e estruturar os textos em linguagem acessível. Todas as datas, equações ($E = h \cdot f$ e $c \approx 3 \times 10^8\text{ m/s}$) e experimentos foram conferidos em livros didáticos de Física do Ensino Médio e enciclopédias científicas antes da publicação.</li>
+            </ul>
           </article>
         </div>
       </section>
 
-      <!-- ABA 02: ROBÓTICA -->
+      <!-- =========================================================
+           ABA 02: ROBÓTICA (DISCO DE NEWTON INTERATIVO + 3 ATIVIDADES)
+           ========================================================= -->
       <section class="tab-panel" id="panel-robotics" role="tabpanel"
                aria-labelledby="tab-robotics" tabindex="0" hidden>
         <div class="panel-heading">
           <div>
-            <p class="eyebrow">ARQUIVO 02 // BATMOBILE & DRONE ENGINEERING</p>
-            <h3>Robótica</h3>
+            <p class="eyebrow">ARQUIVO 02 // SIMULADOR ÓPTICO & ROBÓTICA ASSISTIVA</p>
+            <h3>Robótica: Luz, Cores e Tecnologia Assistiva</h3>
           </div>
-          <span class="panel-status">Pronto para inserir PDF</span>
+          <span class="panel-status">Simulador + 3 Atividades</span>
         </div>
 
-        <p class="panel-intro">
-          Espaço dedicado às orientações e projetos do arquivo <strong>Orientaes robótica.pdf</strong>.
-        </p>
+        <!-- SIMULADOR INTERATIVO DO DISCO DE NEWTON QUE GIRA -->
+        <div class="newton-lab" aria-labelledby="newton-lab-title">
+          <div class="newton-stage">
+            <div class="newton-disc-wrapper">
+              <div class="newton-disc" id="newton-disc" role="img"
+                   aria-label="Disco de Newton dividido em sete setores coloridos: vermelho, laranja, amarelo, verde, azul, anil e violeta.">
+                <div class="newton-white-blend" id="newton-white-blend"></div>
+                <div class="newton-hub" aria-hidden="true"></div>
+              </div>
+            </div>
+            <p class="newton-readout" id="newton-readout" aria-live="polite">
+              Rotação: <strong>0 RPM</strong> (Parado — 7 cores visíveis)
+            </p>
+          </div>
+
+          <div class="newton-controls">
+            <p class="eyebrow">EXPERIMENTO INTERATIVO // WAYNETECH LAB</p>
+            <h4 id="newton-lab-title">Simulador do Disco de Newton</h4>
+            <p>
+              Ajuste a velocidade de rotação ou clique nos botões abaixo para observar a <strong>recomposição da luz branca</strong>: em alta velocidade, a persistência retiniana do olho humano mistura as sete cores do espectro visível.
+            </p>
+
+            <label class="slider-label" for="newton-speed">
+              Velocidade do motor: <span id="newton-speed-value">0%</span>
+            </label>
+            <input class="newton-slider" id="newton-speed" type="range" min="0" max="100" value="0">
+
+            <div class="newton-buttons">
+              <button class="button button-primary" id="newton-spin-fast" type="button">
+                Girar Rápido (Luz Branca)
+              </button>
+              <button class="button" id="newton-spin-slow" type="button">
+                Rotação Lenta
+              </button>
+              <button class="button" id="newton-stop" type="button">
+                Parar Disco
+              </button>
+            </div>
+          </div>
+        </div>
 
         <div class="study-grid">
+          <!-- ATIVIDADE 1: DISCO DE NEWTON -->
           <article class="study-block">
-            <h4>Como preencher esta aba</h4>
-            <p>
-              O arquivo <code>Orientaes robótica.pdf</code> foi enviado dentro de um arquivo <code>.zip</code> e não pôde ser lido diretamente. Envie o PDF avulso na próxima mensagem (ou cole o texto aqui) para exibir todo o conteúdo nesta aba.
-            </p>
+            <h4>Atividade 1 — Disco de Newton e Óptica Assistiva</h4>
+            <ul>
+              <li><strong>1. Apresentação da atividade:</strong> O objetivo foi demonstrar experimentalmente a composição da luz branca e relacionar o estudo das cores à acessibilidade visual. Construímos o Disco de Newton dividindo um círculo em 7 setores iguais pintados com as cores do espectro visível (vermelho, laranja, amarelo, verde, azul, anil e violeta) acoplado a um eixo giratório/motor DC. Ao acionar a rotação em alta velocidade, observamos a fusão visual das cores em um tom esbranquiçado.</li>
+              <li><strong>2. Explicação científica:</strong> Isaac Newton demonstrou que a luz branca resulta da sobreposição de todas as cores do espectro visível. Quando o disco gira rapidamente, o olho humano não consegue processar cada cor isoladamente devido à <em>persistência retiniana</em> (retenção da imagem na retina por cerca de 1/16 de segundo), somando os estímulos dos cones vermelho, verde e azul e gerando a percepção do branco.</li>
+              <li><strong>3. Relação com a deficiência visual:</strong> Pessoas com baixa visão podem apresentar redução na sensibilidade ao contraste, visão turva ou daltonismo (alteração nos cones). A iluminação adequada e o uso de filtros de cor (como lentes âmbar ou alto contraste amarelo sobre preto) aumentam a definição dos contornos e evitam ofuscamento.</li>
+              <li><strong>4. Tecnologias existentes:</strong> (1) <em>Óculos e filtros seletivos Corning/NoIR</em> (bloqueiam luz azul dispersa para aumentar contraste); (2) <em>Lupas eletrônicas de vídeo</em> (ampliam textos e invertem cores); (3) <em>Softwares ampliadores com inversão cromática</em> (NVDA/ZoomText); (4) <em>Sinalização tátil-visual de alto contraste</em> em estações; (5) <em>Óculos inteligentes OrCam MyEye</em> (câmera óptica que lê textos e identifica cores em voz alta).</li>
+              <li><strong>5. Nossa proposta ("Bat-Visor Contrast"):</strong> Óculos assistivos leves com sensor óptico de luminância, lentes eletrocrômicas com filtro âmbar ajustável e microcâmera com IA (visão computacional) para identificar cores de objetos, semáforos e degraus, transmitindo alertas por áudio ósseo ou vibração.</li>
+              <li><strong>6. Inteligência Artificial e Conclusão:</strong> A IA auxiliou na estruturação dos tópicos e revisão dos conceitos ópticos, verificados em fontes acadêmicas de Física e Oftalmologia. Concluímos que dominar a física da luz e das cores é essencial para projetar interfaces e equipamentos que devolvam autonomia às pessoas com baixa visão.</li>
+            </ul>
+          </article>
+
+          <!-- ATIVIDADE 2: LED FADE-IN E FADE-OUT -->
+          <article class="study-block">
+            <h4>Atividade 2 — LED Fade-In e Fade-Out (Controle de Intensidade Luminosa)</h4>
+            <ul>
+              <li><strong>1. Apresentação da atividade:</strong> Desenvolvemos no <strong>Tinkercad</strong> um circuito com placa Arduino Uno, protoboard, resistor de $220\ \Omega$ e um LED conectado a uma porta PWM (pino digital ~9). Na simulação, programamos um laço progressivo (<code>analogWrite</code> de 0 a 255 e de 255 a 0) que faz o LED acender suavemente (<em>fade-in</em>) e apagar gradualmente (<em>fade-out</em>), evitando mudanças bruscas de brilho.</li>
+              <li><strong>2. Explicação científica:</strong> Um LED (Diodo Emissor de Luz) converte energia elétrica diretamente em luz por eletroluminescência. A intensidade luminosa (medida em candelas/lúmens) é controlada eletronicamente por <strong>PWM (Modulação por Largura de Pulso)</strong>, que liga e desliga o LED centenas de vezes por segundo variando o ciclo de trabalho (<em>duty cycle</em>).</li>
+              <li><strong>3. Relação com a deficiência visual:</strong> Mudanças abruptas entre escuro total e luz forte causam dor ocular e cegueira temporária em pessoas com fotofobia, catarata, glaucoma ou retinose pigmentar, pois a pupila e os fotorreceptores precisam de tempo maior para adaptação. O acendimento gradual (fade-in) proporciona conforto visual e segurança.</li>
+              <li><strong>4. Tecnologias existentes:</strong> (1) <em>Luminárias circadianas inteligentes Philips Hue</em> (transição suave de brilho); (2) <em>Guias de rodapé com LED dimerizável automático</em> para corredores residenciais; (3) <em>Telas OLED/AMOLED com brilho adaptativo</em> (Apple/Samsung); (4) <em>Bengala inteligente WeWalk</em> com sensor ultrassônico e LED de sinalização progressiva; (5) <em>Sistemas de iluminação hospitalar e escolar acessível</em> com sensores de presença suaves.</li>
+              <li><strong>5. Nossa proposta ("GuiaLume PWM"):</strong> Sistema de balizamento residencial inteligente com sensores ultrassônicos, fita LED PWM e Arduino/ESP32 que detecta a aproximação da pessoa com baixa visão e acende o caminho em <em>fade-in</em> suave na intensidade exata calibrada por IA conforme a luminosidade ambiente.</li>
+              <li><strong>6. Inteligência Artificial e Conclusão:</strong> A IA apoiou a lógica do código C++ do Arduino no Tinkercad e a pesquisa de dispositivos reais, conferidos nos manuais oficiais da plataforma Arduino e normas de ergonomia luminosa (ABNT NBR ISO/CIE 8995-1).</li>
+            </ul>
+          </article>
+
+          <!-- ATIVIDADE 3: LED RGB -->
+          <article class="study-block">
+            <h4>Atividade 3 — LED RGB (Síntese Aditiva e Comunicação Visual)</h4>
+            <ul>
+              <li><strong>1. Apresentação da atividade:</strong> Montamos no <strong>Tinkercad</strong> um circuito com Arduino Uno, três resistores de $220\ \Omega$ e um <strong>LED RGB de cátodo comum</strong> conectado a três portas PWM (pinos ~9, ~10 e ~11). Durante a simulação, combinamos diferentes intensidades de Vermelho (Red), Verde (Green) e Azul (Blue) para gerar cores secundárias (amarelo, ciano, magenta) e luz branca.</li>
+              <li><strong>2. Explicação científica:</strong> O LED RGB reúne três diodos emissores em um único encapsulamento. Baseia-se no <strong>modelo de síntese aditiva RGB</strong>: ao somar luz vermelha e verde obtém-se amarelo; verde e azul geram ciano; vermelho e azul formam magenta; e os três no máximo produzem branco. Esse sistema espelha diretamente os três tipos de cones da retina humana.</li>
+              <li><strong>3. Relação com a deficiência visual:</strong> O uso estratégico de cores com alto contraste luminoso (como amarelo sobre preto ou branco sobre azul escuro) facilita a identificação rápida de alertas, portas, degraus e botões por pessoas com baixa visão.</li>
+              <li><strong>4. Tecnologias existentes:</strong> (1) <em>Leitores de cor portáteis Colorino / CareTec</em> (identificam cores de roupas e objetos); (2) <em>Semáforos inteligentes com sinalização luminosa de alto contraste e áudio</em>; (3) <em>Aplicativo Seeing AI (Microsoft)</em> (descreve cores e cenas em tempo real); (4) <em>Teclados ampliados de alto contraste</em> (amarelo/preto); (5) <em>Sinalizadores domésticos multisensoriais</em> (luz RGB + som + vibração para campainhas e alarmes).</li>
+              <li><strong>5. Nossa proposta ("Farol Tátil RGB"):</strong> Dispositivo de sinalização doméstica e escolar com matriz LED RGB, sensor de som/movimento e microcontrolador com IA que traduz eventos do ambiente (campainha, alarme de incêndio, chamada) em códigos de cores de alto contraste personalizados para o perfil visual de cada usuário, acompanhados de alerta sonoro e tátil.</li>
+              <li><strong>6. Inteligência Artificial e Conclusão:</strong> A IA foi usada para revisar a tabela de valores RGB (0–255) e organizar as etapas da pesquisa, validadas com testes práticos no Tinkercad. Compreendemos que unir eletrônica, programação e óptica torna a robótica uma ferramenta poderosa de inclusão social.</li>
+            </ul>
           </article>
         </div>
       </section>
 
-      <!-- ABA 03: PROGRAMAÇÃO (CONTEÚDO INTEGRADO DO PDF) -->
+      <!-- =========================================================
+           ABA 03: PROGRAMAÇÃO (PROJETO INTEGRADOR – 2º TRIMESTRE)
+           ========================================================= -->
       <section class="tab-panel" id="panel-programming" role="tabpanel"
                aria-labelledby="tab-programming" tabindex="0" hidden>
         <div class="panel-heading">
@@ -205,29 +402,30 @@
           <article class="study-block">
             <h4>Etapa 1 — Gestão de Projetos e Planejamento Inicial</h4>
             <ul>
-              <li><strong>1. Identificação do problema:</strong> Pessoas com baixa visão ou cegueira encontram barreiras como letras pequenas, pouco contraste entre texto e fundo, imagens sem descrição e páginas difíceis de navegar pelo teclado ou leitor de tela, limitando o acesso à informação e aos estudos.</li>
-              <li><strong>2. Definição do público-alvo:</strong> Estudantes e adultos com baixa visão ou cegueira, incluindo pessoas idosas, com linguagem simples, textos organizados, botões grandes e opções para melhorar a leitura.</li>
-              <li><strong>3. Soluções planejadas:</strong> Aumentar e diminuir fonte; ativar alto contraste; descrições nas imagens; organizar o conteúdo com títulos; permitir navegação pelo teclado; usar botões grandes e layout responsivo.</li>
+              <li><strong>1. Identificação do problema:</strong> Pessoas com baixa visão ou cegueira podem encontrar dificuldades para acessar sites. Entre as barreiras estão letras pequenas, pouco contraste entre texto e fundo, imagens sem descrição e páginas difíceis de navegar pelo teclado ou leitor de tela. Isso pode limitar o acesso à informação, aos estudos e a serviços digitais[cite: 7].</li>
+              <li><strong>2. Definição do público-alvo:</strong> O site será voltado principalmente a estudantes e adultos com baixa visão ou cegueira, incluindo pessoas idosas que tenham dificuldade para enxergar. A página terá linguagem simples, textos organizados, botões grandes e opções para melhorar a leitura[cite: 7].</li>
+              <li><strong>3. Brainstorming com Inteligência Artificial:</strong> Foram pensadas as seguintes soluções: aumentar e diminuir o tamanho da fonte; ativar alto contraste; oferecer descrições nas imagens; organizar o conteúdo com títulos; permitir navegação pelo teclado; usar botões grandes e objetivos; e manter um layout que funcione em celulares e computadores[cite: 7].</li>
             </ul>
           </article>
 
           <article class="study-block">
             <h4>Etapa 2 — Estrutura e Design Inclusivo</h4>
             <ul>
-              <li><strong>4. Criação dos flashcards:</strong> Organização em cartões sobre acessibilidade digital, uso do leitor de tela, dicas de navegação e recursos assistivos.</li>
-              <li><strong>5. Escrita do HTML semântico:</strong> Uso de tags estruturais (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;footer&gt;</code>), títulos em ordem lógica e rótulos claros nos controles.</li>
-              <li><strong>6. Acessibilidade textual:</strong> Imagens informativas possuem atributo <code>alt</code> descritivo; elementos decorativos usam <code>alt=""</code> para não anunciar informações desnecessárias no leitor de tela.</li>
-              <li><strong>7. Estilização com CSS:</strong> Fonte legível, bom espaçamento, contraste entre texto e fundo, bordas visíveis e botões grandes.</li>
+              <li><strong>4. Criação dos flashcards:</strong> A página inicial será organizada em cartões de estudo com os temas: <em>O que é acessibilidade digital?</em>; <em>Como usar o leitor de tela?</em>; <em>Dicas para navegar na internet</em>; e <em>Recursos de acessibilidade</em>. Cada cartão terá um título e uma explicação curta[cite: 7].</li>
+              <li><strong>5. Escrita do HTML semântico:</strong> O código utilizará as tags estruturais (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;footer&gt;</code>) para separar o conteúdo. Também serão usados títulos em ordem lógica, rótulos nos controles e textos claros, facilitando a interpretação por leitores de tela[cite: 7].</li>
+              <li><strong>6. Inclusão de acessibilidade textual:</strong> Todas as imagens informativas terão o atributo <code>alt</code> com uma descrição objetiva. Imagens apenas decorativas poderão usar alt vazio (<code>alt=""</code>), para que o leitor de tela não anuncie informações desnecessárias[cite: 7].</li>
+              <li><strong>7. Estilização com CSS:</strong> O visual terá fonte legível, bom espaçamento, contraste entre texto e fundo, bordas visíveis e botões grandes. O conteúdo será apresentado em cartões separados para facilitar a localização das informações[cite: 7].</li>
             </ul>
           </article>
 
           <article class="study-block">
             <h4>Etapa 3 — Interação Humano-Computador (UX) e Validação</h4>
             <ul>
-              <li><strong>8. Análise crítica comparativa:</strong> No computador, os cartões aparecem lado a lado; no celular, ficam empilhados em uma única coluna, mantendo legibilidade sem ampliar a tela.</li>
-              <li><strong>9. Grade responsiva:</strong> Uso de CSS Grid / Bootstrap para adaptar automaticamente a posição dos cartões conforme a largura do dispositivo.</li>
-              <li><strong>10. Programação com JavaScript:</strong> Barra de acessibilidade funcional para aumentar/diminuir fonte, alternar alto contraste e leitura por voz via teclado.</li>
-              <li><strong>11 e 12. Protótipo "Acesso Fácil" e Validação:</strong> Estrutura testada com navegação pelo teclado, leitores de tela e diferentes tamanhos de tela.</li>
+              <li><strong>8. Análise crítica comparativa:</strong> Ao abrir o site em um computador, os cartões aparecem lado a lado quando há espaço. No celular, eles ficam empilhados, em uma única coluna. Em ambos os dispositivos, os textos continuam legíveis, os botões permanecem acessíveis e não é necessário ampliar a tela para encontrar o conteúdo[cite: 7].</li>
+              <li><strong>9. Integração do Bootstrap / Grade Responsiva:</strong> O sistema de grade e as classes responsivas permitem que os cartões mudem de posição conforme a largura do dispositivo[cite: 7].</li>
+              <li><strong>10. Programação com JavaScript:</strong> A barra de acessibilidade terá controles para aumentar e diminuir a fonte e ativar ou desativar o alto contraste. Os controles terão nomes acessíveis e poderão ser utilizados por teclado[cite: 7].</li>
+              <li><strong>11. Protótipo de Aplicativo Assistivo ("Acesso Fácil"):</strong> Na parte superior haverá o título e os controles "Aumentar texto", "Diminuir texto" e "Alto contraste". Abaixo, haverá cartões com orientações sobre acessibilidade digital. Os botões serão grandes, terão nomes claros e apresentarão foco visível ao serem selecionados pelo teclado[cite: 7].</li>
+              <li><strong>12. Validação da Rubrica (Autoavaliação: Excelente):</strong> O projeto apresenta estrutura organizada, conteúdo dividido em seções, textos objetivos, proposta responsiva e recursos básicos de acessibilidade, testados com navegação pelo teclado, leitor de tela e visualização em diferentes tamanhos de tela[cite: 8].</li>
             </ul>
           </article>
         </div>
@@ -236,19 +434,19 @@
         <div class="flashcards-grid">
           <article class="flashcard">
             <h5>01. O que é acessibilidade digital?</h5>
-            <p>É criar sites e aplicativos que possam ser utilizados por todas as pessoas, eliminando barreiras visuais, auditivas ou motoras.</p>
+            <p>É criar sites e aplicativos que possam ser utilizados por todas as pessoas, eliminando barreiras visuais, auditivas ou motoras[cite: 7, 9].</p>
           </article>
           <article class="flashcard">
             <h5>02. Como usar o leitor de tela?</h5>
-            <p>É um recurso que transforma textos e informações da tela em áudio sintetizado ou saída em braille.</p>
+            <p>É um recurso que transforma textos e informações da tela em áudio sintetizado ou saída em braille[cite: 7, 9].</p>
           </article>
           <article class="flashcard">
-            <h5>03. Boas práticas de código</h5>
-            <p>Use títulos organizados em sequência lógica, bom contraste entre texto e fundo e descrições nas imagens importantes.</p>
+            <h5>03. Dicas para navegar na internet</h5>
+            <p>Use títulos organizados em sequência lógica, bom contraste entre texto e fundo e descrições nas imagens importantes[cite: 7, 9].</p>
           </article>
           <article class="flashcard">
-            <h5>04. Navegação pelo teclado</h5>
-            <p>Todos os controles devem funcionar pelo teclado (Tab, Enter, Espaço, Setas) com foco visível e nomes fáceis de entender.</p>
+            <h5>04. Recursos de acessibilidade</h5>
+            <p>Todos os controles devem funcionar pelo teclado (Tab, Enter, Espaço, Setas) com foco visível e nomes fáceis de entender[cite: 7, 9].</p>
           </article>
         </div>
       </section>
@@ -257,7 +455,7 @@
     <!-- RECURSOS DE ACESSIBILIDADE -->
     <section class="section-shell accessibility-section" id="acessibilidade" aria-labelledby="accessibility-title">
       <div class="section-heading">
-        <p class="eyebrow">PROTOCOLOS DE INCLUSÃO</p>
+        <p class="eyebrow">PROTOCOLOS DE INCLUSÃO // WAYNETECH</p>
         <h2 id="accessibility-title">Acesso para diferentes necessidades</h2>
         <p>Botões grandes, foco visível e múltiplos formatos de leitura para garantir autonomia total.</p>
       </div>
@@ -304,8 +502,8 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p class="footer-title">BATCOMPUTADOR // ARKHAM KNIGHT</p>
-      <p>Central de Estudos Acessível • Física e Tecnociência, Robótica e Programação</p>
+      <p class="footer-title">BATMAN: ARKHAM KNIGHT // CENTRAL DE ESTUDOS</p>
+      <p>Projeto educacional acessível • Física e Tecnociência, Robótica e Programação</p>
       <p id="live-announcer" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
     </div>
   </footer>

@@ -1,6 +1,6 @@
 /* =========================================================
-   BATCOMPUTADOR // ARKHAM KNIGHT
-   Entrada imediata com ENTER, temas Arkham, 3 abas e acessibilidade
+   BATMAN: ARKHAM KNIGHT // CENTRAL DE ESTUDOS
+   Entrada com ENTER, Temas, 3 Abas, Disco de Newton Interativo e Acessibilidade
    ========================================================= */
 
 "use strict";
@@ -55,7 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (main) {
       main.focus();
     }
-    announce("Bem-vindo ao Batcomputador Arkham Knight.");
+    announce("Bem-vindo à Central de Estudos Batman: Arkham Knight.");
   }
 
   if (enterButton) {
@@ -89,10 +89,10 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     if (brandTitle) {
-      brandTitle.textContent = isRobin ? "ROBIN // ARKHAM" : "ARKHAM KNIGHT";
+      brandTitle.textContent = isRobin ? "ROBIN // DUAL PLAY" : "ARKHAM KNIGHT";
     }
     if (brandSubtitle) {
-      brandSubtitle.textContent = isRobin ? "PROTOCOLO TIM DRAKE • HUD" : "WAYNETECH // HUD v8.04";
+      brandSubtitle.textContent = isRobin ? "PROTOCOLO TIM DRAKE • HUD" : "ROCKSTEADY // WAYNETECH HUD";
     }
 
     if (themeToggle) {
@@ -102,13 +102,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute("content", isRobin ? "#f1f4f8" : "#060709");
+      metaTheme.setAttribute("content", isRobin ? "#f0f3f7" : "#050608");
     }
 
     announce(
       isRobin
-        ? "Modo claro com tema Robin Arkham ativado."
-        : "Modo escuro com tema Batman Arkham Knight ativado."
+        ? "Modo claro com tema Robin Dual Play ativado."
+        : "Modo escuro com tema Batman: Arkham Knight ativado."
     );
   }
 
@@ -343,4 +343,91 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   });
+
+  /* =========================================================
+     9. Simulador Interativo do Disco de Newton (Aba 02: Robótica)
+     ========================================================= */
+  const newtonDisc = document.getElementById("newton-disc");
+  const newtonWhiteBlend = document.getElementById("newton-white-blend");
+  const newtonSpeedInput = document.getElementById("newton-speed");
+  const newtonSpeedValue = document.getElementById("newton-speed-value");
+  const newtonReadout = document.getElementById("newton-readout");
+  const newtonSpinFast = document.getElementById("newton-spin-fast");
+  const newtonSpinSlow = document.getElementById("newton-spin-slow");
+  const newtonStop = document.getElementById("newton-stop");
+
+  let discAngle = 0;
+  let discSpeed = 0; // 0 a 100
+  let lastFrameTime = null;
+
+  function updateNewtonUI(speed) {
+    discSpeed = Math.max(0, Math.min(100, Number(speed)));
+
+    if (newtonSpeedInput) newtonSpeedInput.value = String(discSpeed);
+    if (newtonSpeedValue) newtonSpeedValue.textContent = `${discSpeed}%`;
+
+    const rpm = Math.round(discSpeed * 18);
+    // A partir de 60% de velocidade, a persistência retiniana funde as cores no branco
+    const whiteOpacity = discSpeed > 45 ? Math.min(0.88, ((discSpeed - 45) / 55) * 0.88) : 0;
+
+    if (newtonWhiteBlend) {
+      newtonWhiteBlend.style.opacity = whiteOpacity.toFixed(2);
+    }
+
+    if (newtonReadout) {
+      if (discSpeed === 0) {
+        newtonReadout.innerHTML = "Rotação: <strong>0 RPM</strong> (Parado — 7 cores visíveis)";
+      } else if (discSpeed < 60) {
+        newtonReadout.innerHTML = `Rotação: <strong>${rpm} RPM</strong> (Mistura parcial das cores)`;
+      } else {
+        newtonReadout.innerHTML = `Rotação: <strong>${rpm} RPM</strong> (Alta rotação — fusão óptica em luz branca!)`;
+      }
+    }
+  }
+
+  function animateNewtonDisc(timestamp) {
+    if (lastFrameTime === null) lastFrameTime = timestamp;
+    const deltaSeconds = (timestamp - lastFrameTime) / 1000;
+    lastFrameTime = timestamp;
+
+    if (discSpeed > 0 && newtonDisc) {
+      // Velocidade angular proporcional ao controle (até ~2800 graus/segundo)
+      const degreesPerSecond = discSpeed * 28;
+      discAngle = (discAngle + degreesPerSecond * deltaSeconds) % 360;
+      newtonDisc.style.transform = `rotate(${discAngle}deg)`;
+    }
+
+    window.requestAnimationFrame(animateNewtonDisc);
+  }
+
+  if (newtonDisc) {
+    window.requestAnimationFrame(animateNewtonDisc);
+  }
+
+  if (newtonSpeedInput) {
+    newtonSpeedInput.addEventListener("input", (event) => {
+      updateNewtonUI(event.target.value);
+    });
+  }
+
+  if (newtonSpinFast) {
+    newtonSpinFast.addEventListener("click", () => {
+      updateNewtonUI(100);
+      announce("Disco de Newton girando em alta velocidade: fusão das sete cores em luz branca.");
+    });
+  }
+
+  if (newtonSpinSlow) {
+    newtonSpinSlow.addEventListener("click", () => {
+      updateNewtonUI(25);
+      announce("Disco de Newton girando em rotação lenta.");
+    });
+  }
+
+  if (newtonStop) {
+    newtonStop.addEventListener("click", () => {
+      updateNewtonUI(0);
+      announce("Disco de Newton parado.");
+    });
+  }
 });
