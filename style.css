@@ -1,55 +1,52 @@
 /* =========================================================
    BATCOMPUTADOR // ARKHAM KNIGHT
-   Visual Ultra Dark (Batman: Arkham Knight) & Modo Claro (Robin)
+   Tema Escuro (Batman: Arkham Knight) & Tema Claro (Robin Arkham)
    ========================================================= */
 
 :root {
   --font-base: 18px;
-  --font-body: "Inter", Arial, sans-serif;
-  --font-display: "Orbitron", "Rajdhani", Impact, sans-serif;
-  --font-hud: "Rajdhani", "Inter", sans-serif;
+  --font-body: "Plus Jakarta Sans", Arial, sans-serif;
+  --font-display: "Rajdhani", "Arial Narrow", sans-serif;
 
-  /* Tema Escuro: Batman Arkham Knight (Preto abissal, blindagem grafite, ciano holográfico e âmbar alerta) */
-  --page: #050608;
-  --surface: #0b0e14;
-  --surface-raised: #111620;
-  --surface-soft: #171e2b;
-  --header-bg: rgba(5, 6, 8, 0.96);
-  --footer-bg: #030405;
-  --text: #eef2f7;
-  --muted: #a6b4c8;
-  --accent: #38bdf8;           /* Ciano Holográfico Modo Detetive */
-  --accent-alert: #f59e0b;     /* Âmbar/Laranja tático Arkham Knight */
+  /* Tema Escuro: Batman Arkham Knight (Preto noturno, grafite blindado, azul Modo Detetive e laranja Arkham) */
+  --page: #060709;
+  --surface: #0e1117;
+  --surface-raised: #151a23;
+  --surface-soft: #1d2430;
+  --header-bg: rgba(6, 7, 9, 0.96);
+  --footer-bg: #040507;
+  --text: #f1f5f9;
+  --muted: #b0bccd;
+  --accent: #38bdf8;           /* Azul holográfico Modo Detetive */
+  --accent-alert: #f97316;     /* Laranja visor Arkham Knight */
   --accent-strong: #7dd3fc;
-  --accent-contrast: #050608;
-  --border: #233044;
-  --focus: #facc15;            /* Foco amarelo neon de alta visibilidade */
-  --shadow: rgba(0, 0, 0, 0.8);
-  --symbol-color: #dbe4f0;
-  --symbol-glow: drop-shadow(0 0 18px rgba(56, 189, 248, 0.5));
+  --accent-contrast: #060709;
+  --border: #263142;
+  --focus: #facc15;
+  --shadow: rgba(0, 0, 0, 0.75);
+  --logo-filter: invert(1) drop-shadow(0 0 12px rgba(56, 189, 248, 0.45));
   --radius: 8px;
-  --content-width: 1200px;
+  --content-width: 1180px;
 }
 
-/* Tema Claro: Robin Arkham (Base clara, vermelho tático, verde escuro e ouro) */
+/* Tema Claro: Robin Arkham (Base clara, vermelho tático e verde escuro) */
 body.theme-robin {
-  --page: #eef1f5;
+  --page: #f1f4f8;
   --surface: #ffffff;
   --surface-raised: #f8fafc;
   --surface-soft: #e2e8f0;
   --header-bg: rgba(255, 255, 255, 0.97);
-  --footer-bg: #dce3ec;
+  --footer-bg: #dfe6ef;
   --text: #0f172a;
   --muted: #334155;
-  --accent: #b91c1c;
-  --accent-alert: #15803d;
+  --accent: #b91c1c;           /* Vermelho Robin Arkham */
+  --accent-alert: #15803d;     /* Verde tático */
   --accent-strong: #991b1b;
   --accent-contrast: #ffffff;
   --border: #94a3b8;
   --focus: #15803d;
   --shadow: rgba(15, 23, 42, 0.12);
-  --symbol-color: #b91c1c;
-  --symbol-glow: drop-shadow(0 4px 12px rgba(185, 28, 28, 0.25));
+  --logo-filter: drop-shadow(0 3px 8px rgba(185, 28, 28, 0.25));
 }
 
 * {
@@ -59,7 +56,7 @@ body.theme-robin {
 html {
   font-size: var(--font-base);
   scroll-behavior: smooth;
-  scroll-padding-top: 6.5rem;
+  scroll-padding-top: 6rem;
 }
 
 body {
@@ -68,11 +65,8 @@ body {
   color: var(--text);
   background-color: var(--page);
   background-image:
-    radial-gradient(circle at 85% 5%, rgba(56, 189, 248, 0.08), transparent 34rem),
-    radial-gradient(circle at 15% 45%, rgba(245, 158, 11, 0.05), transparent 30rem),
-    linear-gradient(rgba(56, 189, 248, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56, 189, 248, 0.025) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    radial-gradient(circle at 80% 0%, rgba(56, 189, 248, 0.08), transparent 36rem),
+    radial-gradient(circle at 15% 40%, rgba(249, 115, 22, 0.05), transparent 30rem);
   font-family: var(--font-body);
   font-size: 1rem;
   line-height: 1.65;
@@ -81,33 +75,17 @@ body {
 
 body.theme-robin {
   background-image:
-    radial-gradient(circle at 85% 5%, rgba(185, 28, 28, 0.07), transparent 34rem),
-    linear-gradient(rgba(15, 23, 42, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
-  background-size: 100% 100%, 40px 40px, 40px 40px;
+    radial-gradient(circle at 80% 0%, rgba(185, 28, 28, 0.06), transparent 36rem);
 }
 
-/* Cursores táticos SVG */
-body.theme-batman,
-body.theme-batman button,
-body.theme-batman a {
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='22' viewBox='0 0 140 60'%3E%3Cpath fill='%2338bdf8' stroke='%23050608' stroke-width='3' d='M70 6 L75 19 L81 8 L84 21 C99 19 117 11 137 3 C126 17 119 27 120 37 C107 31 96 32 89 39 C83 33 75 36 70 51 C65 36 57 33 51 39 C44 32 33 31 20 37 C21 27 14 17 3 3 C23 11 41 19 56 21 L59 8 L65 19 Z'/%3E%3C/svg%3E") 18 11, auto;
-}
-
-body.theme-robin,
-body.theme-robin button,
-body.theme-robin a {
-  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 36 36'%3E%3Cpolygon points='18,2 33,9 30,27 18,34 6,27 3,9' fill='%23b91c1c' stroke='%23eab308' stroke-width='2'/%3E%3Ctext x='18' y='24' font-size='17' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'%3ER%3C/text%3E%3C/svg%3E") 15 15, auto;
-}
-
-img, svg {
+img {
   max-width: 100%;
   display: block;
 }
 
 a {
   color: var(--accent);
-  text-underline-offset: 0.22em;
+  text-underline-offset: 0.2em;
 }
 
 button, a {
@@ -118,15 +96,12 @@ button {
   font: inherit;
 }
 
-/* Foco altamente visível para navegação por teclado */
 :focus-visible {
   outline: 3px solid var(--focus) !important;
   outline-offset: 3px !important;
-  box-shadow: 0 0 0 6px rgba(0, 0, 0, 0.7) !important;
 }
 
-[hidden],
-.is-hidden {
+[hidden] {
   display: none !important;
 }
 
@@ -150,8 +125,8 @@ button {
   padding: 0.85rem 1.2rem;
   border-radius: 6px;
   background: var(--focus);
-  color: #050608;
-  font-weight: 800;
+  color: #060709;
+  font-weight: 700;
   text-decoration: none;
 }
 
@@ -159,137 +134,62 @@ button {
   top: 1rem;
 }
 
-/* Moldura HUD estilo Batcomputador Arkham Knight */
-.hud-frame {
-  position: relative;
-  border: 1px solid var(--border);
-  box-shadow:
-    inset 0 0 0 1px rgba(56, 189, 248, 0.08),
-    0 20px 50px var(--shadow);
-}
-
-.hud-frame::before {
-  content: "";
-  position: absolute;
-  top: -1px;
-  left: 1.5rem;
-  width: 4.5rem;
-  height: 3px;
-  background: var(--accent);
-}
-
 /* =========================================================
-   CAPA INICIAL — TERMINAL WAYNETECH / ARKHAM KNIGHT
+   CAPA INICIAL MINIMALISTA (APENAS EMBLEMA + TÍTULO PEQUENO + ENTER)
    ========================================================= */
 .intro-screen {
   position: fixed;
   z-index: 1500;
   inset: 0;
-  display: grid;
-  place-items: center;
-  overflow-y: auto;
-  padding: 1.5rem 1rem;
-  background: #030406;
-  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: #050608;
+  color: #f1f5f9;
   text-align: center;
 }
 
-body.theme-robin .intro-screen {
-  background: #e2e8f0;
-}
-
-/* Efeito sutil de chuva noturna de Gotham */
-.intro-rain {
-  position: absolute;
-  inset: 0;
-  background-image: repeating-linear-gradient(
-    105deg,
-    transparent 0px,
-    transparent 28px,
-    rgba(56, 189, 248, 0.04) 29px,
-    transparent 30px
-  );
-  pointer-events: none;
-}
-
-.intro-grid {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at center, rgba(56, 189, 248, 0.14), transparent 68%),
-    linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
-  background-size: 100% 100%, 32px 32px, 32px 32px;
-  pointer-events: none;
-}
-
 .intro-content {
-  position: relative;
-  width: min(800px, 100%);
-  padding: clamp(1.5rem, 4vw, 2.8rem);
-  border: 2px solid var(--accent);
-  border-radius: var(--radius);
-  background: var(--surface);
-}
-
-.hud-top-bar {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding-bottom: 1rem;
-  margin-bottom: 1.25rem;
-  border-bottom: 1px solid var(--border);
-  font-family: var(--font-hud);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--accent-alert);
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  max-width: 420px;
+  width: 100%;
+  padding: 2.2rem 1.5rem;
+  border: 1px solid #263142;
+  border-radius: 10px;
+  background: #0e1117;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
 }
 
 .intro-symbol {
-  width: clamp(150px, 26vw, 240px);
-  height: 92px;
-  margin: 0 auto 1.1rem;
-  color: var(--symbol-color);
-  filter: var(--symbol-glow);
+  width: 150px;
+  height: auto;
+  object-fit: contain;
+  filter: invert(1) drop-shadow(0 0 14px rgba(56, 189, 248, 0.5));
 }
 
 .intro-content h1 {
-  margin: 0.35rem auto 0.85rem;
-  font: 800 clamp(1.85rem, 4.5vw, 3.1rem)/1.08 var(--font-display);
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  color: #b0bccd;
 }
 
-.intro-description {
-  max-width: 56ch;
-  margin: 0 auto 1.5rem;
-  color: var(--muted);
-}
-
-.cover-theme-selector {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.8rem;
-  margin-bottom: 1.5rem;
-}
-
-.cover-theme-btn.is-selected {
-  border: 2px solid var(--accent);
-  background: var(--surface-soft);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
-}
-
-.intro-hint {
-  margin: 1.2rem 0 0;
-  color: var(--muted);
-  font-size: 0.85rem;
+.button-enter {
+  min-width: 180px;
+  min-height: 52px;
+  font-size: 1.1rem;
+  letter-spacing: 0.14em;
 }
 
 /* =========================================================
-   BOTÕES ACESSÍVEIS (ÁREA DE TOQUE >= 48px + CONTRASTE)
+   BOTÕES ACESSÍVEIS
    ========================================================= */
 .button {
   display: inline-flex;
@@ -298,15 +198,15 @@ body.theme-robin .intro-screen {
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  padding: 0.65rem 1.05rem;
+  padding: 0.65rem 1rem;
   border: 2px solid var(--border);
   border-radius: 6px;
   background: var(--surface-raised);
   color: var(--text);
-  font-family: var(--font-hud);
+  font-family: var(--font-display);
   font-size: 0.98rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   line-height: 1.2;
   text-align: center;
@@ -331,33 +231,20 @@ body.theme-robin .intro-screen {
 }
 
 .button-small {
-  min-height: 48px;
-  padding: 0.5rem 0.8rem;
+  min-height: 46px;
+  padding: 0.45rem 0.75rem;
   font-size: 0.88rem;
-}
-
-.btn-tag {
-  font-size: 0.76rem;
-  opacity: 0.85;
 }
 
 .button-primary {
   border-color: var(--accent);
   background: var(--accent);
   color: var(--accent-contrast);
-  font-weight: 800;
 }
 
 .button-primary:hover {
   background: var(--accent-strong);
   color: var(--accent-contrast);
-}
-
-.button-large {
-  min-height: 58px;
-  padding: 1rem 1.8rem;
-  font-size: 1.08rem;
-  letter-spacing: 0.06em;
 }
 
 .mobile-menu-button {
@@ -378,29 +265,29 @@ body.theme-robin .intro-screen {
 
 .header-inner {
   width: min(var(--content-width), calc(100% - 2rem));
-  min-height: 84px;
+  min-height: 78px;
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.5rem 0;
+  padding: 0.45rem 0;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.8rem;
   color: var(--text);
   text-decoration: none;
   flex-shrink: 0;
 }
 
 .brand-symbol {
-  width: 72px;
-  height: 36px;
-  color: var(--symbol-color);
-  filter: var(--symbol-glow);
+  width: 64px;
+  height: 32px;
+  object-fit: contain;
+  filter: var(--logo-filter);
 }
 
 .brand-copy {
@@ -411,7 +298,7 @@ body.theme-robin .intro-screen {
 .eyebrow {
   margin: 0;
   color: var(--accent);
-  font-family: var(--font-hud);
+  font-family: var(--font-display);
   font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -419,9 +306,9 @@ body.theme-robin .intro-screen {
 }
 
 .brand-title {
-  margin-top: 0.2rem;
-  font: 800 1.35rem/1 var(--font-display);
-  letter-spacing: 0.06em;
+  margin-top: 0.15rem;
+  font: 700 1.35rem/1 var(--font-display);
+  letter-spacing: 0.08em;
 }
 
 .accessibility-tools {
@@ -429,16 +316,16 @@ body.theme-robin .intro-screen {
   align-items: center;
   justify-content: flex-end;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  gap: 0.4rem;
 }
 
 .tool-group {
   display: flex;
-  gap: 0.35rem;
+  gap: 0.3rem;
 }
 
 /* =========================================================
-   HERO & TELEMETRIA ARKHAM
+   HERO & SEÇÕES
    ========================================================= */
 .section-shell {
   width: min(var(--content-width), calc(100% - 2rem));
@@ -450,15 +337,15 @@ body.theme-robin .intro-screen {
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   align-items: center;
   gap: clamp(2rem, 4vw, 3.5rem);
-  padding-top: clamp(2.2rem, 5vw, 4.2rem);
-  padding-bottom: clamp(2.2rem, 5vw, 4rem);
+  padding-top: clamp(2.2rem, 5vw, 4rem);
+  padding-bottom: clamp(2.2rem, 5vw, 3.8rem);
 }
 
 .hero-copy h1 {
-  margin: 0.65rem 0 1rem;
-  font: 800 clamp(2.1rem, 4.2vw, 3.4rem)/1.06 var(--font-display);
+  margin: 0.6rem 0 1rem;
+  font: 700 clamp(2rem, 4vw, 3.1rem)/1.08 var(--font-display);
   text-transform: uppercase;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
 }
 
 .hero-lead {
@@ -471,7 +358,6 @@ body.theme-robin .intro-screen {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-bottom: 1.75rem;
 }
 
 .status-dot {
@@ -484,58 +370,29 @@ body.theme-robin .intro-screen {
   box-shadow: 0 0 8px var(--accent-alert);
 }
 
-.hud-telemetry {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.65rem;
-  margin: 0;
-}
-
-.telemetry-item {
-  padding: 0.75rem 0.9rem;
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
-  border-radius: 6px;
-  background: var(--surface);
-}
-
-.telemetry-item dt {
-  font-family: var(--font-hud);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--muted);
-}
-
-.telemetry-item dd {
-  margin: 0.15rem 0 0;
-  font-family: var(--font-hud);
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--accent);
-}
-
 .hero-image-wrap {
   position: relative;
   margin: 0;
+  border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
   background: var(--surface);
+  box-shadow: 0 20px 50px var(--shadow);
 }
 
 .hero-image-wrap::after {
   content: "";
   position: absolute;
   inset: 45% 0 0;
-  background: linear-gradient(transparent, rgba(5, 6, 8, 0.92));
+  background: linear-gradient(transparent, rgba(6, 7, 9, 0.92));
   pointer-events: none;
 }
 
 .hero-image {
   width: 100%;
-  height: 390px;
+  height: 360px;
   object-fit: cover;
-  filter: contrast(1.15) brightness(0.82) saturate(0.75);
+  filter: contrast(1.15) brightness(0.8) saturate(0.75);
 }
 
 body.theme-robin .hero-image {
@@ -548,14 +405,14 @@ body.theme-robin .hero-image {
   left: 1.1rem;
   bottom: 0.9rem;
   color: var(--accent);
-  font-family: var(--font-hud);
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 0.88rem;
   letter-spacing: 0.1em;
 }
 
 /* =========================================================
-   AS 3 ABAS DE CONHECIMENTO
+   AS 3 ABAS DE MATÉRIAS
    ========================================================= */
 .subjects-section,
 .accessibility-section {
@@ -571,7 +428,7 @@ body.theme-robin .hero-image {
 .section-heading h2,
 .libras-section h2 {
   margin: 0.35rem 0 0.5rem;
-  font: 800 clamp(1.8rem, 3.6vw, 2.7rem)/1.08 var(--font-display);
+  font: 700 clamp(1.75rem, 3.4vw, 2.5rem)/1.08 var(--font-display);
   text-transform: uppercase;
 }
 
@@ -591,14 +448,14 @@ body.theme-robin .hero-image {
   display: flex;
   align-items: center;
   gap: 0.85rem;
-  min-height: 70px;
-  padding: 0.9rem 1.1rem;
+  min-height: 66px;
+  padding: 0.85rem 1.1rem;
   border: 2px solid var(--border);
   border-radius: 8px;
   background: var(--surface);
   color: var(--text);
-  font-family: var(--font-hud);
-  font-size: 1.08rem;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -618,14 +475,16 @@ body.theme-robin .hero-image {
 }
 
 .tab-index {
-  font: 800 1.4rem/1 var(--font-display);
+  font-size: 1.35rem;
   opacity: 0.9;
 }
 
 .tab-panel {
   padding: clamp(1.3rem, 3vw, 2.2rem);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
+  box-shadow: 0 18px 40px var(--shadow);
 }
 
 .panel-heading {
@@ -640,7 +499,7 @@ body.theme-robin .hero-image {
 
 .panel-heading h3 {
   margin: 0.25rem 0 0;
-  font: 700 clamp(1.55rem, 3vw, 2.2rem)/1.1 var(--font-display);
+  font: 700 clamp(1.5rem, 3vw, 2.1rem)/1.1 var(--font-display);
   text-transform: uppercase;
 }
 
@@ -650,7 +509,7 @@ body.theme-robin .hero-image {
   border: 1px solid var(--accent-alert);
   border-radius: 4px;
   color: var(--accent-alert);
-  font-family: var(--font-hud);
+  font-family: var(--font-display);
   font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -680,7 +539,7 @@ body.theme-robin .hero-image {
 .study-block h4 {
   margin: 0 0 0.75rem;
   color: var(--accent);
-  font-family: var(--font-hud);
+  font-family: var(--font-display);
   font-size: 1.2rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -701,7 +560,7 @@ body.theme-robin .hero-image {
 
 .subsection-title {
   margin: 2rem 0 1rem;
-  font: 700 1.45rem/1.15 var(--font-display);
+  font: 700 1.4rem/1.15 var(--font-display);
   text-transform: uppercase;
 }
 
@@ -721,7 +580,7 @@ body.theme-robin .hero-image {
 
 .flashcard h5 {
   margin: 0 0 0.45rem;
-  font-family: var(--font-hud);
+  font-family: var(--font-display);
   font-size: 1.12rem;
   text-transform: uppercase;
   color: var(--accent);
@@ -751,12 +610,12 @@ body.theme-robin .hero-image {
 
 .feature-number {
   color: var(--accent);
-  font: 800 1.7rem/1 var(--font-display);
+  font: 700 1.65rem/1 var(--font-display);
 }
 
 .feature-card h3 {
-  margin: 0.8rem 0 0.45rem;
-  font-family: var(--font-hud);
+  margin: 0.75rem 0 0.45rem;
+  font-family: var(--font-display);
   font-size: 1.18rem;
   text-transform: uppercase;
 }
@@ -774,6 +633,7 @@ body.theme-robin .hero-image {
   gap: 2rem;
   margin-bottom: 3.5rem;
   padding: clamp(1.5rem, 4vw, 2.3rem);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
 }
@@ -807,12 +667,12 @@ body.theme-robin .hero-image {
 .footer-title {
   margin: 0;
   color: var(--accent);
-  font: 800 1.25rem var(--font-display);
+  font: 700 1.25rem var(--font-display);
   letter-spacing: 0.08em;
 }
 
 /* =========================================================
-   MODO ALTO CONTRASTE (INDEPENDENTE DOS TEMAS)
+   MODO ALTO CONTRASTE
    ========================================================= */
 body.high-contrast {
   --page: #000000;
@@ -855,13 +715,13 @@ body.high-contrast {
   }
   .mobile-menu-button {
     display: inline-flex;
-    min-height: 48px;
-    padding: 0.55rem 0.9rem;
+    min-height: 46px;
+    padding: 0.5rem 0.9rem;
     border: 2px solid var(--accent);
     border-radius: 6px;
     background: var(--surface);
     color: var(--text);
-    font-family: var(--font-hud);
+    font-family: var(--font-display);
     font-weight: 700;
     text-transform: uppercase;
   }
@@ -874,9 +734,8 @@ body.high-contrast {
   }
   .hero {
     grid-template-columns: 1fr;
-    padding-top: 2.2rem;
+    padding-top: 2rem;
   }
-  .hud-telemetry,
   .tabs,
   .flashcards-grid,
   .feature-grid {
@@ -889,14 +748,5 @@ body.high-contrast {
   .libras-section {
     flex-direction: column;
     align-items: flex-start;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
   }
 }

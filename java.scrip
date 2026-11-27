@@ -1,6 +1,6 @@
 /* =========================================================
    BATCOMPUTADOR // ARKHAM KNIGHT
-   Controle de entrada, temas Arkham, 3 abas e acessibilidade
+   Entrada imediata com ENTER, temas Arkham, 3 abas e acessibilidade
    ========================================================= */
 
 "use strict";
@@ -11,8 +11,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const intro = document.getElementById("intro-screen");
   const enterButton = document.getElementById("enter-site");
-  const coverSelectBatman = document.getElementById("cover-select-batman");
-  const coverSelectRobin = document.getElementById("cover-select-robin");
 
   const fontDecrease = document.getElementById("font-decrease");
   const fontIncrease = document.getElementById("font-increase");
@@ -26,8 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const brandTitle = document.getElementById("brand-title");
   const brandSubtitle = document.getElementById("brand-subtitle");
-  const batmanSymbols = document.querySelectorAll(".symbol-batman");
-  const robinSymbols = document.querySelectorAll(".symbol-robin");
+  const themeImages = document.querySelectorAll(".theme-image");
 
   let currentFontSize = 18;
   const minFontSize = 14;
@@ -48,37 +45,35 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =========================================================
-     1. Entrar no site (libera imediatamente no clique, Enter ou Esc)
+     1. Entrar no site (remove a capa imediatamente)
      ========================================================= */
-  function closeIntro() {
-    if (!intro) return;
-    intro.style.display = "none";
-    intro.classList.add("is-hidden");
-    intro.setAttribute("hidden", "");
-
+  function enterSite() {
+    if (intro) {
+      intro.remove();
+    }
     const main = document.getElementById("main-content");
     if (main) {
       main.focus();
     }
-    announce("Sessão iniciada no Batcomputador Arkham Knight.");
+    announce("Bem-vindo ao Batcomputador Arkham Knight.");
   }
 
   if (enterButton) {
-    enterButton.addEventListener("click", closeIntro);
+    enterButton.focus();
+    enterButton.addEventListener("click", enterSite);
   }
 
   document.addEventListener("keydown", (event) => {
-    const introVisible = intro && !intro.hidden && intro.style.display !== "none";
-    if (!introVisible) return;
-
-    if (event.key === "Escape") {
-      event.preventDefault();
-      closeIntro();
+    if (document.getElementById("intro-screen")) {
+      if (event.key === "Enter" || event.key === "Escape") {
+        event.preventDefault();
+        enterSite();
+      }
     }
   });
 
   /* =========================================================
-     2. Troca de Tema: Arkham Knight (Escuro) / Robin Tático (Claro)
+     2. Troca de Tema: Arkham Knight (Escuro) / Robin (Claro)
      ========================================================= */
   function setTheme(theme) {
     const isRobin = theme === "robin";
@@ -86,11 +81,11 @@ document.addEventListener("DOMContentLoaded", () => {
     body.classList.toggle("theme-robin", isRobin);
     body.classList.toggle("theme-batman", !isRobin);
 
-    batmanSymbols.forEach((el) => {
-      el.hidden = isRobin;
-    });
-    robinSymbols.forEach((el) => {
-      el.hidden = !isRobin;
+    themeImages.forEach((img) => {
+      const nextSrc = isRobin ? img.dataset.robinSrc : img.dataset.batmanSrc;
+      if (nextSrc) {
+        img.src = nextSrc;
+      }
     });
 
     if (brandTitle) {
@@ -105,17 +100,9 @@ document.addEventListener("DOMContentLoaded", () => {
       themeToggle.setAttribute("aria-pressed", String(isRobin));
     }
 
-    if (coverSelectBatman && coverSelectRobin) {
-      coverSelectBatman.classList.toggle("is-selected", !isRobin);
-      coverSelectBatman.setAttribute("aria-pressed", String(!isRobin));
-
-      coverSelectRobin.classList.toggle("is-selected", isRobin);
-      coverSelectRobin.setAttribute("aria-pressed", String(isRobin));
-    }
-
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute("content", isRobin ? "#eef1f5" : "#050608");
+      metaTheme.setAttribute("content", isRobin ? "#f1f4f8" : "#060709");
     }
 
     announce(
@@ -125,12 +112,6 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   }
 
-  if (coverSelectBatman) {
-    coverSelectBatman.addEventListener("click", () => setTheme("batman"));
-  }
-  if (coverSelectRobin) {
-    coverSelectRobin.addEventListener("click", () => setTheme("robin"));
-  }
   if (themeToggle) {
     themeToggle.addEventListener("click", () => {
       setTheme(body.classList.contains("theme-robin") ? "batman" : "robin");
@@ -165,12 +146,12 @@ document.addEventListener("DOMContentLoaded", () => {
       const enabled = body.classList.toggle("high-contrast");
       contrastToggle.setAttribute("aria-pressed", String(enabled));
       contrastToggle.textContent = enabled ? "Desativar Contraste" : "Alto Contraste";
-      announce(enabled ? "Modo de alto contraste ativado." : "Modo de alto contraste desativado.");
+      announce(enabled ? "Alto contraste ativado." : "Alto contraste desativado.");
     });
   }
 
   /* =========================================================
-     5. Leitor de Voz Nativo (Web Speech API)
+     5. Leitor de Voz Nativo (Acessibilidade para Cegos)
      ========================================================= */
   function stopSpeech() {
     if ("speechSynthesis" in window) {
