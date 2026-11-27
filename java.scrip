@@ -1,6 +1,6 @@
 /* =========================================================
-   BATCAVERNA ARKHAM • CENTRAL DE ESTUDOS
-   Correção da entrada na capa, temas Arkham, abas e acessibilidade
+   BATCOMPUTADOR // ARKHAM KNIGHT
+   Controle de entrada, temas Arkham, 3 abas e acessibilidade
    ========================================================= */
 
 "use strict";
@@ -48,19 +48,19 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =========================================================
-     1. Entrar no site (fecha a capa imediatamente sem travar)
+     1. Entrar no site (libera imediatamente no clique, Enter ou Esc)
      ========================================================= */
   function closeIntro() {
     if (!intro) return;
+    intro.style.display = "none";
     intro.classList.add("is-hidden");
     intro.setAttribute("hidden", "");
 
     const main = document.getElementById("main-content");
     if (main) {
-      main.setAttribute("tabindex", "-1");
       main.focus();
     }
-    announce("Você entrou na central de estudos.");
+    announce("Sessão iniciada no Batcomputador Arkham Knight.");
   }
 
   if (enterButton) {
@@ -68,13 +68,17 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && intro && !intro.hidden) {
+    const introVisible = intro && !intro.hidden && intro.style.display !== "none";
+    if (!introVisible) return;
+
+    if (event.key === "Escape") {
+      event.preventDefault();
       closeIntro();
     }
   });
 
   /* =========================================================
-     2. Troca de Tema: Batman Arkham (Escuro) / Robin Arkham (Claro)
+     2. Troca de Tema: Arkham Knight (Escuro) / Robin Tático (Claro)
      ========================================================= */
   function setTheme(theme) {
     const isRobin = theme === "robin";
@@ -90,14 +94,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     if (brandTitle) {
-      brandTitle.textContent = isRobin ? "CENTRAL ROBIN" : "BATCAVERNA";
+      brandTitle.textContent = isRobin ? "ROBIN // ARKHAM" : "ARKHAM KNIGHT";
     }
     if (brandSubtitle) {
-      brandSubtitle.textContent = isRobin ? "PROTOCOLO TIM DRAKE • ARKHAM" : "BATCOMPUTADOR • ARKHAM";
+      brandSubtitle.textContent = isRobin ? "PROTOCOLO TIM DRAKE • HUD" : "WAYNETECH // HUD v8.04";
     }
 
     if (themeToggle) {
-      themeToggle.textContent = isRobin ? "Tema Escuro (Batman)" : "Tema Claro (Robin)";
+      themeToggle.textContent = isRobin ? "Modo Escuro (Batman)" : "Modo Claro (Robin)";
       themeToggle.setAttribute("aria-pressed", String(isRobin));
     }
 
@@ -111,13 +115,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute("content", isRobin ? "#f3f5f8" : "#0b0d10");
+      metaTheme.setAttribute("content", isRobin ? "#eef1f5" : "#050608");
     }
 
     announce(
       isRobin
         ? "Modo claro com tema Robin Arkham ativado."
-        : "Modo escuro com tema Batman Arkham ativado."
+        : "Modo escuro com tema Batman Arkham Knight ativado."
     );
   }
 
@@ -160,13 +164,13 @@ document.addEventListener("DOMContentLoaded", () => {
     contrastToggle.addEventListener("click", () => {
       const enabled = body.classList.toggle("high-contrast");
       contrastToggle.setAttribute("aria-pressed", String(enabled));
-      contrastToggle.textContent = enabled ? "Desativar alto contraste" : "Alto contraste";
-      announce(enabled ? "Alto contraste ativado." : "Alto contraste desativado.");
+      contrastToggle.textContent = enabled ? "Desativar Contraste" : "Alto Contraste";
+      announce(enabled ? "Modo de alto contraste ativado." : "Modo de alto contraste desativado.");
     });
   }
 
   /* =========================================================
-     5. Leitor de Voz Nativo (Acessibilidade para Cegos)
+     5. Leitor de Voz Nativo (Web Speech API)
      ========================================================= */
   function stopSpeech() {
     if ("speechSynthesis" in window) {
@@ -174,14 +178,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     isSpeaking = false;
     if (ttsToggle) {
-      ttsToggle.textContent = "Ouvir página";
+      ttsToggle.textContent = "Ouvir Página";
       ttsToggle.setAttribute("aria-pressed", "false");
     }
   }
 
   function startSpeech() {
     if (!("speechSynthesis" in window)) {
-      announce("Seu navegador não oferece suporte à leitura por voz.");
+      announce("Este navegador não oferece suporte à leitura em voz alta.");
       return;
     }
 
@@ -199,7 +203,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     isSpeaking = true;
     if (ttsToggle) {
-      ttsToggle.textContent = "Parar leitura";
+      ttsToggle.textContent = "Parar Leitura";
       ttsToggle.setAttribute("aria-pressed", "true");
     }
 
@@ -219,7 +223,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =========================================================
-     6. Vinheta Sonora Original (Web Audio API)
+     6. Sinal Sonar Tático (Web Audio API)
      ========================================================= */
   function stopSound() {
     soundOscillators.forEach((oscillator) => {
@@ -229,10 +233,10 @@ document.addEventListener("DOMContentLoaded", () => {
     soundOscillators = [];
     soundActive = false;
     if (soundToggle) {
-      soundToggle.textContent = "Ativar vinheta";
+      soundToggle.textContent = "Sinal Sonar";
       soundToggle.setAttribute("aria-pressed", "false");
     }
-    announce("Vinheta sonora desativada.");
+    announce("Sinal sonoro desativado.");
   }
 
   async function startSound() {
@@ -250,20 +254,20 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const notes = [
-      { frequency: 110, start: 0, duration: 0.34 },
-      { frequency: 146.83, start: 0.38, duration: 0.34 },
-      { frequency: 164.81, start: 0.76, duration: 0.48 }
+      { frequency: 110, start: 0, duration: 0.32 },
+      { frequency: 146.83, start: 0.36, duration: 0.32 },
+      { frequency: 220, start: 0.72, duration: 0.5 }
     ];
 
     notes.forEach((note) => {
       const oscillator = audioContext.createOscillator();
       const gainNode = audioContext.createGain();
 
-      oscillator.type = "triangle";
+      oscillator.type = "sawtooth";
       oscillator.frequency.value = note.frequency;
 
       gainNode.gain.setValueAtTime(0, audioContext.currentTime + note.start);
-      gainNode.gain.linearRampToValueAtTime(0.07, audioContext.currentTime + note.start + 0.04);
+      gainNode.gain.linearRampToValueAtTime(0.05, audioContext.currentTime + note.start + 0.04);
       gainNode.gain.exponentialRampToValueAtTime(
         0.001,
         audioContext.currentTime + note.start + note.duration
@@ -280,19 +284,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
     soundActive = true;
     if (soundToggle) {
-      soundToggle.textContent = "Desativar vinheta";
+      soundToggle.textContent = "Parar Sonar";
       soundToggle.setAttribute("aria-pressed", "true");
     }
-    announce("Vinheta sonora reproduzida.");
+    announce("Sinal sonar do Batcomputador reproduzido.");
 
     window.setTimeout(() => {
       soundOscillators = [];
       soundActive = false;
       if (soundToggle) {
-        soundToggle.textContent = "Ativar vinheta";
+        soundToggle.textContent = "Sinal Sonar";
         soundToggle.setAttribute("aria-pressed", "false");
       }
-    }, 1400);
+    }, 1350);
   }
 
   if (soundToggle) {
@@ -312,7 +316,7 @@ document.addEventListener("DOMContentLoaded", () => {
     mobileMenuButton.addEventListener("click", () => {
       const isOpen = accessibilityTools.classList.toggle("is-open");
       mobileMenuButton.setAttribute("aria-expanded", String(isOpen));
-      announce(isOpen ? "Ferramentas de acessibilidade abertas." : "Ferramentas de acessibilidade fechadas.");
+      announce(isOpen ? "Controles de acessibilidade abertos." : "Controles de acessibilidade fechados.");
     });
   }
 
